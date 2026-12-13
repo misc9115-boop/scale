@@ -278,8 +278,9 @@ Elements the overlay must contain (approved):
 | A brief note on AI assistance and the checking process | D-073 |
 
 **Note (not a decision):** the Round 5 notes say the AI note should describe review
-honestly: AI-researched and owner-approved, not expert-reviewed (D-073, D-067). The last-checked date and checker are
-**not** shown (D-068).
+honestly: AI-researched and owner-approved, not expert-reviewed (D-073, D-067).
+
+**Approved:** the last-checked date and checker are not shown (D-068).
 
 - **Open:** the form of the level switch (UX-Q-13) and where sharing sits (UX-Q-19).
 
@@ -514,7 +515,7 @@ drop-down.
 Dimensions: (c) the panel shows full dimensions or shape axes, where recorded, at
 intermediate and advanced level. (d) The panel shows only the headline size.
 *Recommendation: (a) and (c).* All three levels are visible and one tap away. Showing
-recorded dimensions fits D-013's promise of every value with its uncertainty, while the
+recorded dimensions fits D-013's aim of sourced values with their uncertainty and ranges, while the
 beginner level stays simple.
 
 **UX-Q-14. First visit. (D-045)**
