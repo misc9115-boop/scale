@@ -318,13 +318,16 @@ Version 1.0 is built engine-first in small approved tasks. Every change passes a
 | D-179 | Scale accuracy region | D-121 is reworded: each object's on-screen size matches its headline value within 1% **at the focus depth, inside the central circle** (option (a) of C-3, which refers to the circle in I-010; that circle's radius, ¼ of the screen's longer side, was not discussed separately). Toward the screen edges, and off the focus plane, sizes differ by perspective as measured in C-3. Tests measure those differences too. The 3D perspective view (D-033) is kept. This resolves conflict C-3. |
 | D-180 | DCO sign-off | D-147 is amended: the Developer Certificate of Origin sign-off applies to **human contributors**. Commits written by an AI agent carry a `Co-Authored-By` line instead and merge only with the owner's approval. This resolves conflict C-4. |
 | D-181 | Wikipedia mirrors | D-063 is extended: sites that mirror Wikipedia or Wikidata content, and Wikipedia chapter sites, are never cited either. A named list of these domains is to be added to the data validator. The list is still to be approved by the owner (the question gave wikiwand.com and wikipedia.de only as examples). |
+| D-182 | Merge approval for AI-written internal changes | The owner chose option (b) of C-6: D-154's standing approval counts as the owner's merge approval for internal-only changes, AI-written ones included. They merge once the checks and the independent AI review pass. User-visible changes and content still need the owner's explicit approval (D-154). This clarifies D-180 and resolves C-6. |
+| D-183 | Delegation of the remaining open items | The owner asked the AI to decide the remaining open items of 2026-12-13: build order (C-2), the D-181 domain list, how benchmarks proceed (C-5) and the follow-up on code comments. As under D-176, each choice is recorded in `inferred-decisions.md` as pending owner review. |
+| D-184 | Benchmark computer (D-171, partial) | The owner's computer is an older PC. The owner believes its graphics card is an NVIDIA GeForce GTX 1070 "or something like that"; the exact model is not confirmed. The phone model has not been named. |
 
 ## Implications and notes — Conflict resolutions
 
 - **Everything pushed is public (D-178).** The decision log, documents, data and history can be read by anyone. Personal details stay out of the repository. GitHub Actions minutes stay free and unlimited for a public repository, which fits D-177.
 - **The 1% promise is narrower (D-179).** The guarantee covers the central circle at the focus depth. Elsewhere, objects can be up to about 7% larger in the corners of square screens.
 - **Two kinds of commits (D-180).** Human contributors still sign off with `git commit -s`. AI-written commits are identified by `Co-Authored-By`, and the owner's merge approval stands in place of a sign-off.
-- **New conflict C-6 (D-180 versus D-154).** D-154 lets internal-only changes merge after checks and AI review, without the owner. D-180 says AI-written commits merge only with the owner's approval. Almost all code is AI-written, so both cannot hold as written. Recorded as C-6 in `inferred-decisions.md` for the owner to resolve.
+- **New conflict C-6 (D-180 versus D-154).** D-154 lets internal-only changes merge after checks and AI review, without the owner. D-180 says AI-written commits merge only with the owner's approval. Almost all code is AI-written, so both cannot hold as written. Recorded as C-6 in `inferred-decisions.md` for the owner to resolve. **Resolved by D-182:** option (b).
 - **Mirror ban needs a list (D-181).** The validator can only reject domains it names. Mirrors not on the list are caught only in review.
 
 ## Implications and scientific notes — Round 1
@@ -467,7 +470,7 @@ The Round 14 decisions are consistent with earlier rounds. One trade-off will su
 
 ## Implications and notes — Round 15–16
 
-The Round 15–16 decisions are consistent with the earlier rounds. Approving tasks up front (D-160) fits with merging internal changes automatically (D-154; see C-6 in `inferred-decisions.md`): the owner approves what will be done, then sees only the visible results.
+The Round 15–16 decisions are consistent with the earlier rounds. Approving tasks up front (D-160) fits with merging internal changes automatically (D-154, confirmed for AI-written changes by D-182): the owner approves what will be done, then sees only the visible results.
 
 - **The owner has many approvals to give (D-132, D-154, D-160).** Every task, visible change and object needs a decision. If this becomes a bottleneck, task approvals can still be batched per milestone.
 - **An AI review is not a human code review (D-152).** It lowers risk, but it shares blind spots with code written by AI. This goes in the risk register.
@@ -481,13 +484,13 @@ No contradictions remain after Round 17. These items are unresolved and will be 
 - [x] Exact starting site: UT Austin, near the UT Tower (D-164); the standing point and imagery coverage are checked in the path draft
 - [ ] Exact path stops and Version 1.0 side trips: an AI draft for owner approval (D-165), in progress
 - [x] Gap notes: 3–4 at key thresholds (D-166); the wording comes with the path draft
-- [ ] Benchmark devices: the owner's own (D-171); the exact models are still to be named
+- [ ] Benchmark devices: the owner's own (D-171). Computer: older PC, graphics card believed to be a GTX 1070 (D-184), exact model to be confirmed. Phone: not named. Interim plan in I-038
 - [x] Repository visibility: public during development (D-178)
 - [x] Scale accuracy region: central circle at the focus depth (D-179)
 - [x] DCO sign-off: human contributors only (D-180)
-- [ ] Wikipedia mirrors banned (D-181); the exact list of domains is still to be approved
-- [ ] Build order (conflict C-2): D-157 puts the approved documents before the prototype; the documents (D-162) are still to be written
-- [ ] Merge approval for AI-written internal changes: D-180 versus D-154 (conflict C-6)
+- [x] Wikipedia mirrors banned (D-181); list of domains chosen by the AI under D-183 (I-037), pending owner review
+- [x] Build order (conflict C-2): decided by the AI under D-183 (I-036), pending owner review
+- [x] Merge approval for AI-written internal changes: standing approval under D-154 (D-182)
 - [x] Browsing: ticks on the journey tape (D-168)
 - [x] Label layout: beside objects with leader lines (D-169)
 - [x] Font: Inter (D-170)
@@ -575,7 +578,7 @@ All fourteen items are in the open-questions list above. They are grouped by the
 | Financial | The $0 plan depends on free tiers whose limits can change; large assets press on hosting file-size limits. | Host-agnostic build (D-111); each cost approved item by item (D-141); launch budget decided at launch (D-142). |
 | Legal | Third-party licenses are mixed (AMNH restrictive terms, PDG editions before 2024 non-commercial, ESA mixed). | Openly licensed sources only (D-095). The build refuses to publish any asset without its license or credit (D-135). Third-party licenses are listed per item (D-146), and a complete license manifest is required for 1.0 (D-159). |
 | Legal | The name "Cosmic Scale" may conflict with existing marks; Kokoro's training-data terms are unverified. | Trademark search before launch (D-148); Kokoro re-check (open item). |
-| Operational | A single approver: many approvals, and the project depends on one person. | Small tasks; internal changes merge automatically (see C-6); weekly summary (D-154, D-160). |
+| Operational | A single approver: many approvals, and the project depends on one person. | Small tasks; internal changes merge automatically (D-182); weekly summary (D-154, D-160). |
 
 ### 4. Conflicting requirements
 
@@ -847,6 +850,7 @@ three.js on WebGL 2 is the most mature, widely supported basis, and the 62-order
 
 | Date | Change |
 | --- | --- |
+| 2026-12-13 | D-182 to D-184 recorded: C-6 resolved; remaining open items delegated to the AI (choices I-036 to I-038, pending owner review); benchmark computer partly named. |
 | 2026-12-13 | Conflict resolutions recorded: D-178 to D-181. C-1, C-3 and C-4 resolved; D-012, D-112, D-121 and D-147 amended; D-063 extended. |
 | 2026-12-13 | Round 13 recorded: D-130 to D-140; Round 14: D-141 to D-148; Round 15–16: D-149 to D-160. Interview complete. Final review package added and approved: D-161 to D-163. Round 17 recorded: D-164 to D-174. Resolved the deferred private-preview question (D-138). |
 | 2026-12-13 | Round 12 recorded: D-118 to D-129. Resolved the pacing-versus-duration mismatch (D-129). |

@@ -22,7 +22,7 @@ These rules are mandatory for every agent and every task.
 - Keep `main` working. Nothing merges until all checks pass and an independent AI review passes (D-152).
 - Owner approval is required for user-visible changes and for content objects (D-154).
   Internal-only changes may merge after checks and AI review, and are listed in the weekly summary.
-  D-180 may change this for AI-written changes (conflict C-6); until resolved, ask the owner.
+  This includes AI-written internal changes (D-182).
 - Show precision honestly: never more digits than the uncertainty supports (D-066).
 - Keep every scale accurate to within 1% at the focus depth inside the central circle, and keep the
   scale tests passing (D-121, D-179).
