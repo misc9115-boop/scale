@@ -20,3 +20,305 @@ body,
   overflow: hidden;
   background: var(--bg);
 }
+
+.app,
+.stage {
+  position: fixed;
+  inset: 0;
+}
+.stage {
+  outline: none;
+  touch-action: none;
+}
+.stage:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.cosmic-canvas {
+  position: absolute !important;
+  inset: 0;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.overlay-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.leader {
+  stroke: var(--text-dim);
+  stroke-width: 1;
+}
+.hotspot {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+.gap-ring {
+  fill: none;
+  stroke: var(--panel);
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+.gap-ring-label {
+  fill: var(--text-dim);
+  font-size: 11px;
+}
+.object-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 3px 8px;
+  border: 1px solid rgba(232, 236, 242, 0.18);
+  border-radius: 4px;
+  background: rgba(11, 14, 20, 0.72);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  pointer-events: auto;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.object-label[data-kind='side-trip'] {
+  border-color: rgba(79, 209, 232, 0.5);
+}
+.object-label:focus-visible,
+.object-label:hover {
+  border-color: var(--accent);
+}
+.object-label-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+.object-label-detail {
+  font-size: 11px;
+  color: var(--text-dim);
+}
+
+.hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: max(12px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
+}
+.hud button,
+.hud select,
+.hud input,
+.hud label {
+  pointer-events: auto;
+}
+.hud-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.readout {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.readout-label {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.readout-sci {
+  font-size: 22px;
+  font-weight: 600;
+}
+.readout-human {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.prototype-badge {
+  font-size: 11px;
+  color: var(--text-dim);
+  border: 1px solid var(--panel);
+  border-radius: 4px;
+  padding: 4px 8px;
+  max-width: 220px;
+  text-align: right;
+}
+.gap-notice {
+  position: absolute;
+  top: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(420px, calc(100vw - 32px));
+  box-sizing: border-box;
+  max-width: 420px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-dim);
+  background: rgba(11, 14, 20, 0.7);
+  border: 1px solid var(--panel);
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+.hud-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.scale-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.scale-bar-line {
+  height: 6px;
+  border: 1px solid var(--text);
+  border-top: none;
+}
+.scale-bar-text {
+  font-size: 12px;
+}
+.tape {
+  padding: 14px 0 2px;
+}
+.tape-track {
+  position: relative;
+  height: 22px;
+  border-top: 1px solid var(--text-dim);
+}
+.tape-gap {
+  position: absolute;
+  top: -4px;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, var(--panel) 0 4px, transparent 4px 8px);
+}
+.tape-decade {
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: var(--text-dim);
+}
+.tape-tick {
+  position: absolute;
+  top: -9px;
+  width: 9px;
+  height: 18px;
+  margin-left: -4.5px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+.tape-tick::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 1px;
+  height: 10px;
+  background: var(--text);
+}
+.tape-tick.side-trip::after {
+  background: var(--accent);
+  height: 6px;
+  top: 6px;
+}
+.tape-tick:focus-visible::after,
+.tape-tick:hover::after {
+  width: 3px;
+  left: 3px;
+}
+.tape-marker {
+  position: absolute;
+  top: -11px;
+  width: 2px;
+  height: 22px;
+  margin-left: -1px;
+  background: var(--accent);
+  pointer-events: none;
+}
+.tape-marker.gliding {
+  transition: left 600ms ease-in-out;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.controls button,
+.controls select {
+  font: inherit;
+  font-size: 13px;
+  color: var(--text);
+  background: rgba(42, 49, 64, 0.85);
+  border: 1px solid rgba(232, 236, 242, 0.15);
+  border-radius: 4px;
+  padding: 6px 12px;
+  min-height: 32px;
+  cursor: pointer;
+}
+.controls button.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.controls button:focus-visible,
+.controls select:focus-visible,
+.toggle input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.speed,
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.touring {
+  font-size: 12px;
+  color: var(--accent);
+}
+.unsupported {
+  max-width: 520px;
+  margin: 15vh auto;
+  padding: 0 20px;
+}
+@media (max-width: 600px) {
+  .readout-sci {
+    font-size: 18px;
+  }
+  .prototype-badge {
+    max-width: 140px;
+  }
+  .tape-decade:nth-child(even) {
+    display: none;
+  }
+}
+
+/* Reduced motion: jumps are covered by a short opacity fade instead of a flight (D-127). */
+.cut-fade {
+  position: fixed;
+  inset: 0;
+  background: #0b0e14;
+  pointer-events: none;
+  animation: cut-fade 300ms ease-out forwards;
+}
+
+@keyframes cut-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
