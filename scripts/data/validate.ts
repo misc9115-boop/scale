@@ -196,14 +196,31 @@ export function validateDataset(dir: string): ValidationResult {
         const host = URL.canParse(m.source.url) ? new URL(m.source.url).hostname.replace(/\.$/, '') : '';
         check(!BANNED_SOURCE_HOSTS.test(host), `${where}: ${host} may not be cited as a source (D-063)`);
         // Also catch Wikipedia pages behind archives or redirects (web.archive.org/…/wikipedia.org/…).
-        // Decode percent-escapes byte by byte, several times, so double encoding and invalid
-        // UTF-8 cannot hide the name.
-        let decoded = m.source.url;
-        for (let pass = 0; pass < 4; pass += 1) {
+        // Decode percent-escapes byte by byte until nothing changes, so any depth of encoding and
+        // invalid UTF-8 cannot hide the name. Each pass that changes the text shortens it, so the
+        // loop ends.
+        // URLs over the schema's 2,048-character limit are already errors; skipping them
+        // keeps a crafted URL from making this loop slow (one layer per pass).
+        let decoded = m.source.url.length <= 2048 ? m.source.url : '';
+        for (let prev = ''; prev !== decoded; ) {
+          prev = decoded;
           decoded = decoded.replace(/%([0-9a-f]{2})/gi, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)));
         }
+        // Read the decoded bytes as UTF-8 too, so an encoded "。" is seen as that character.
+        const readings = [decoded];
+        if (![...decoded].some((c) => c.charCodeAt(0) > 0xff)) {
+          readings.push(new TextDecoder().decode(Uint8Array.from(decoded, (c) => c.charCodeAt(0))));
+        }
+        // URL parsers read a backslash as a slash and ideographic or full-width full stops
+        // as dots, so treat them the same here. The name must end the host: it may not be
+        // followed by more host characters (wikipedia.organic.example is fine).
+        const leadsToWikipedia = readings.some((r) =>
+          /(wikipedia\.(org|com)|wikidata\.org|wikimedia\.org|\bw\.wiki)\.?(?![a-z0-9-]|\.[a-z0-9])/i.test(
+            r.replace(/\\/g, '/').replace(/[\u3002\uFF0E\uFF61]/g, '.'),
+          ),
+        );
         check(
-          !/(wikipedia\.(org|com)|wikidata\.org|wikimedia\.org|\bw\.wiki)(?=[/:?#]|$)/i.test(decoded),
+          !leadsToWikipedia,
           `${where}: the source URL leads to Wikipedia or Wikidata, which may not be cited (D-063)`,
         );
       }
@@ -269,16 +286,36 @@ export function validateDataset(dir: string): ValidationResult {
  */
 function uncertaintyStep(m: Measurement): number | null {
   const u = m.uncertainty;
+  if (u.type === 'range') return rangeStep(u.min ?? 0, u.max ?? 0);
   const amount =
-    u.type === 'plus-minus'
-      ? u.amount
-      : u.type === 'asymmetric'
-        ? Math.min(u.plus ?? 0, u.minus ?? 0)
-        : u.type === 'range'
-          ? Number((((u.max ?? 0) - (u.min ?? 0)) / 2).toPrecision(12)) // 3.3 − 1.3 is 0.99999…
-          : null;
+    u.type === 'plus-minus' ? u.amount : u.type === 'asymmetric' ? Math.min(u.plus ?? 0, u.minus ?? 0) : null;
   if (!amount || !(amount > 0)) return null;
   return Math.floor(Math.log10(amount));
+}
+
+/**
+ * Power of ten of a range's half-width, computed exactly from the bounds as written
+ * (shortest round-trip form): each bound becomes an integer times a power of ten, and the
+ * width is an exact BigInt, so floating-point subtraction (3.3 − 1.3 is 0.99999…) cannot
+ * shift the result, whatever the digits or exponents.
+ */
+export function rangeStep(min: number, max: number): number | null {
+  if (!(max > min) || !Number.isFinite(min) || !Number.isFinite(max)) return null;
+  const [a, pa] = asScaledInteger(min);
+  const [b, pb] = asScaledInteger(max);
+  const p = Math.min(pa, pb);
+  const ten = BigInt(10);
+  const width = b * ten ** BigInt(pb - p) - a * ten ** BigInt(pa - p);
+  // The half-width's leading power of ten k: 2·10^k ≤ width < 2·10^(k+1).
+  const n = width.toString().length - 1; // 10^n ≤ width < 10^(n+1)
+  const k = width >= BigInt(2) * ten ** BigInt(n) ? n : n - 1;
+  return k + p;
+}
+
+/** A number as written, as an exact integer and the power of ten of its last digit. */
+function asScaledInteger(value: number): [bigint, number] {
+  const [mantissa = '0'] = value.toExponential().split('e');
+  return [BigInt(mantissa.replace('.', '')), leastSignificantPlace(value)];
 }
 
 function uncertaintyAmounts(m: Measurement): Array<[string, number]> {
