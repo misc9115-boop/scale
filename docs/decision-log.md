@@ -289,7 +289,7 @@ Version 1.0 is built engine-first in small approved tasks. Every change passes a
 | D-168 | Browsing | Every object appears as a small tick on the journey tape; tapping a tick flies there. There is no separate browse panel. |
 | D-169 | Label layout | Labels sit beside their objects with thin leader lines, and move to avoid overlapping each other. |
 | D-170 | Font | Inter (SIL Open Font License), using its tabular digits. |
-| D-171 | Benchmark devices | The owner's own computer and phone. The owner names the exact models before the prototype starts. **Partly answered by D-184.** |
+| D-171 | Benchmark devices | The owner's own computer and phone. The owner names the exact models before the prototype starts. **Answered by D-185.** |
 | D-172 | Network access | The owner allows named official websites in this environment's settings, approving each host. This covers automated checks, imports and the re-check of provisional research, including Kokoro's training-data terms. |
 | D-173 | Trademark search | An AI agent searches the web and app stores, and the owner runs the free official USPTO search. This is not legal advice. |
 | D-174 | Launch budget | D-142 is confirmed: the launch budget, including any domain, is decided at launch. $0 until then. |
@@ -298,7 +298,7 @@ Version 1.0 is built engine-first in small approved tasks. Every change passes a
 
 - **Starting at UT Austin (D-164).** The aerial imagery is public domain, but the university's names and logos are its trademarks. The site must not suggest that the university endorses it, and must not use university branding. A campus with dense buildings also needs building geometry beyond bare terrain; the technical spec will say how that is built.
 - **No expert review, confirmed (D-167).** The owner has accepted this risk. The remaining safeguards are tiered sources, the wording guide, the automated cross-checks, AI disclosure and owner approval.
-- **Benchmark models still needed (D-171).** The phone must be a mid-range model from about 2021 for the 30 fps target to mean what D-123 intends. If the owner's phone is much newer, the target is only partly tested.
+- **Benchmark models still needed (D-171).** The phone must be a mid-range model from about 2021 for the 30 fps target to mean what D-123 intends. If the owner's phone is much newer, the target is only partly tested. **Named in D-185:** see the notes on conflict resolutions.
 - **Settled without a question.** The change-record format goes into the technical spec (D-128, D-133). The free Cloudflare account is an owner action at the start of build step 2 (D-138).
 - **Next step.** Drafting the path list (D-165) needs official sources, so the owner will be asked to allow those hosts (D-172) first.
 
@@ -320,7 +320,8 @@ Version 1.0 is built engine-first in small approved tasks. Every change passes a
 | D-181 | Wikipedia mirrors | D-063 is extended: sites that mirror Wikipedia or Wikidata content, and Wikipedia chapter sites, are never cited either. A named list of these domains is to be added to the data validator. The list is still to be approved by the owner (the question gave wikiwand.com and wikipedia.de only as examples). **The list was delegated to the AI by D-183:** see I-037, pending owner review. |
 | D-182 | Merge approval for AI-written internal changes | The owner chose option (b) of C-6: D-154's standing approval counts as the owner's merge approval for internal-only changes, AI-written ones included. They merge once the checks and the independent AI review pass. User-visible changes and content still need the owner's explicit approval (D-154). This clarifies D-180 and resolves C-6. |
 | D-183 | Delegation of the remaining open items | The owner asked the AI to decide the remaining open items of 2026-12-13: build order (C-2), the D-181 domain list, how benchmarks proceed (C-5) and the follow-up on code comments. As under D-176, each choice is recorded in `inferred-decisions.md` as pending owner review. |
-| D-184 | Benchmark computer (D-171, partial) | The owner's computer is an older PC. The owner does not know its exact parts; the graphics card is "like a 1070 or something like that" (presumably an NVIDIA GeForce GTX 1070, unconfirmed). The phone model has not been named. |
+| D-184 | Benchmark computer (D-171, partial) | The owner's computer is an older PC. The owner does not know its exact parts; the graphics card is "like a 1070 or something like that" (presumably an NVIDIA GeForce GTX 1070, unconfirmed). The phone model has not been named. **Superseded by D-185.** |
+| D-185 | Benchmark devices (D-171) | Computer: Intel Core i5-6600K at 3.5 GHz with an NVIDIA GeForce GTX 1070. Phone: iPhone 14 Pro Max. These are the owner's own devices for the benchmarks of D-123 and D-124. This answers D-171 and resolves C-5. |
 
 ## Implications and notes — Conflict resolutions
 
@@ -328,6 +329,9 @@ Version 1.0 is built engine-first in small approved tasks. Every change passes a
 - **The 1% promise is narrower (D-179).** The guarantee covers the central circle at the focus depth. Elsewhere, objects can be up to about 7% larger in the corners of square screens.
 - **Two kinds of commits (D-180).** Human contributors still sign off with `git commit -s`. AI-written commits are identified by `Co-Authored-By`, and the owner's merge approval stands in place of a sign-off.
 - **New conflict C-6 (D-180 versus D-154).** D-154 lets internal-only changes merge after checks and AI review, without the owner. D-180 says AI-written commits merge only with the owner's approval. Almost all code is AI-written, so both cannot hold as written. Recorded as C-6 in `inferred-decisions.md` for the owner to resolve. **Resolved by D-182:** option (b).
+- **The phone is newer than D-123's reference phone (D-185).** D-123 sets 30 fps on mid-range phones from about 2021. The iPhone 14 Pro Max (2022) is a flagship model, faster than such phones, so reaching 30 fps on it does not show that a 2021 mid-range phone does. The phone target is only partly tested, as the Round 17 note warned. This is unresolved: the owner may accept it or name another device.
+- **Only Apple's browser engine is tested on a real phone (D-185, D-150).** Every browser on an iPhone uses Apple's WebKit engine. Android phones, their browsers and their graphics hardware are covered only by automated tests and emulation.
+- **The computer is a conservative desktop test (D-185).** The i5-6600K and GTX 1070 are 2015–2016 parts. If the 60 fps desktop target holds there, newer desktops with dedicated graphics should generally do at least as well; computers with integrated graphics are not covered.
 - **Mirror ban needs a list (D-181).** The validator can only reject domains it names. Mirrors not on the list are caught only in review.
 
 ## Implications and scientific notes — Round 1
@@ -484,7 +488,7 @@ No contradictions remain after Round 17. These items are unresolved and will be 
 - [x] Exact starting site: UT Austin, near the UT Tower (D-164); the standing point and imagery coverage are checked in the path draft
 - [ ] Exact path stops and Version 1.0 side trips: an AI draft for owner approval (D-165), in progress
 - [x] Gap notes: 3–4 at key thresholds (D-166); the wording comes with the path draft
-- [ ] Benchmark devices: the owner's own (D-171). Computer: older PC, graphics card believed to be a GTX 1070 (D-184), exact model to be confirmed. Phone: not named. Interim plan in I-038
+- [x] Benchmark devices: Intel Core i5-6600K with a GeForce GTX 1070, and an iPhone 14 Pro Max (D-185)
 - [x] Repository visibility: public during development (D-178)
 - [x] Scale accuracy region: central circle at the focus depth (D-179)
 - [x] DCO sign-off: human contributors only (D-180)
@@ -850,6 +854,7 @@ three.js on WebGL 2 is the most mature, widely supported basis, and the 62-order
 
 | Date | Change |
 | --- | --- |
+| 2026-12-13 | D-185 recorded: benchmark devices named; C-5 resolved; I-038 superseded. |
 | 2026-12-13 | D-182 to D-184 recorded: C-6 resolved; remaining open items delegated to the AI (choices I-036 to I-038, pending owner review); benchmark computer partly named. |
 | 2026-12-13 | Conflict resolutions recorded: D-178 to D-181. C-1, C-3 and C-4 resolved; D-012, D-112, D-121 and D-147 amended; D-063 extended. |
 | 2026-12-13 | Round 13 recorded: D-130 to D-140; Round 14: D-141 to D-148; Round 15–16: D-149 to D-160. Interview complete. Final review package added and approved: D-161 to D-163. Round 17 recorded: D-164 to D-174. Resolved the deferred private-preview question (D-138). |

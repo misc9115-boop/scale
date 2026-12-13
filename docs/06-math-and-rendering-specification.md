@@ -152,6 +152,6 @@ is listed under "Open points".
 2. **D-120: levels drawn.** The prototype draws every object whose opacity is above zero.
    It has not been limited to the current scale level and its neighbours. Benchmarks on
    the owner's own devices (D-171) will show whether the limit is needed.
-3. **Benchmarks (D-123, D-124, D-171).** No device measurements exist yet. D-171 says the
-   owner names the exact computer and phone models before the prototype starts. They have
-   not been named, so the prototype was built without them.
+3. **Benchmarks (D-123, D-124, D-171).** No device measurements exist yet. The devices are
+   named in D-185: an Intel Core i5-6600K with a GeForce GTX 1070, and an iPhone 14 Pro Max.
+   The prototype was built before they were named.
