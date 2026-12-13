@@ -6,9 +6,10 @@ everything already decided about what users see and do, and lists what is not de
 How to read it:
 
 - **Approved** statements cite the decision that settled them (D-xxx).
-- **Prototype** statements describe what build step 2 does today. Where the decision log
-  did not fix a detail, the prototype's choice is an inferred decision (I-xxx in
-  `inferred-decisions.md`), still pending owner review.
+- **Prototype** statements describe what the build step 2 code does today. They are not
+  decisions. A few are recorded as inferred decisions (I-xxx in `inferred-decisions.md`,
+  pending owner review) and cited where they are; most are not recorded at all. All of
+  them can change with the answers in section 12.
 - **Open** items are numbered questions (UX-Q-nn), collected in section 12. Each has
   options and a recommendation. **A recommendation is not a decision.** Nothing in
   section 12 applies until the owner answers it.
@@ -19,46 +20,60 @@ Scientific Accuracy Standards (D-071).
 
 ## 1. Principles
 
-- **Exploration first.** The world is the interface. Deep explanations are one step away,
-  never in the way (D-001).
-- **For the curious public.** Teens and adults with no assumed science background (D-002).
-  The interface never assumes the user knows scientific notation; a plain readout sits
-  beside it (D-035, D-036).
-- **Cinematic world, calm instrument.** The camera and environments are film-like; labels
-  and data are precise and calm (D-007). The overlay is a minimal "scientific instrument":
-  thin lines, small precise type, translucent panels (D-087).
-- **Honest at every step.** Every visual shows its provenance (D-008), every value its
-  uncertainty and source (D-013, D-050), and no value shows more digits than its
-  uncertainty supports (D-066). True scale is never faked (D-044, D-126).
-- **Context, not specimens.** Objects appear in their surroundings, not on blank
-  backgrounds (D-013). Comparison mode is the one place objects stand side by side (D-015).
+- **Exploration first.** Deep scientific explanations are always one step away (D-001).
+- **For the curious public:** teens and adults with no assumed science background (D-002).
+- **Cinematic world, calm instrument.** A film-like camera and believable environments;
+  labels and data stay precise and calm (D-007). The overlay is a minimal "scientific
+  instrument": thin lines, small precise type, translucent panels (D-087).
+- **Honest at every step.** Every visual states its provenance (D-008), every value is
+  sourced with its uncertainty and ranges (D-013), and no value shows more digits than its
+  uncertainty supports (D-066).
+- **True scale, within stated limits.** Comparisons are always at true scale (D-044) and
+  sizes are always true (D-126). On screen, an object's size matches its headline value
+  within 1% at the focus depth inside the central circle (D-121, D-179). Toward the
+  screen edges, and off the focus plane, perspective makes sizes differ: up to about 7%
+  larger in the corners of square screens (C-3).
+- **Context, not specimens.** Objects appear in context, not floating on blank backgrounds
+  (D-013). Comparison mode is the separate place for side-by-side views (D-015).
 
 ## 2. Platforms, screens and input
 
 | Topic | Status | Specification |
 | --- | --- | --- |
 | Devices | Approved | Desktop browsers and phones or tablets with touch (D-010). Classroom displays and VR/AR are out of scope. |
+| Browsers tested | Approved | The latest two versions of Chrome, Edge, Firefox, Safari (macOS and iOS) and Samsung Internet (D-150). Today CI runs Chromium only (I-006). |
 | Graphics | Approved | Any device with WebGL 2 is supported (D-123). |
+| Performance | Approved | 60 frames per second on desktop, 30+ on mid-range phones from about 2021, with automatic quality reduction (D-123). |
 | Install and offline | Approved | Installable on phones; the app, data, captions and narration work offline; imagery is cached as viewed (D-115). |
-| Quality | Approved | Automatic quality levels, with a manual override (D-094). |
+| Quality | Approved | Automatic quality levels based on device performance, with a manual override (D-094). |
 | Theme | Approved | Dark interface only (D-089). |
 | Language | Approved | English for Version 1.0; texts are stored so they can be translated later (D-048). |
+| Name | Approved | "Cosmic Scale" is the working name; a name and trademark search comes before public launch (D-148). |
 | Panel layout switch | Open | Where the info panel changes from a side panel to a bottom sheet (D-038). See UX-Q-01. |
-| Devices without WebGL 2 | Open | What they are shown. See UX-Q-22. |
+| Devices without WebGL 2 | Open | See UX-Q-22. |
 
-**Input (approved):** free zoom by scroll wheel, pinch and keys (D-031). The camera angle
-is fixed by the path; users cannot rotate it (D-033).
+**Input (approved):** free zoom by scroll wheel, pinch and keys (D-031). The viewing angle
+is fixed by the path; users cannot rotate the camera (D-033).
 
-**Prototype:** `+`/`=` and `-`/`_` zoom by 0.25 decades; the arrow keys by 0.25, or 1 decade
-with Shift. Keys are ignored while a text field has focus or a Ctrl, Meta or Alt
-combination is held. Zoom in and zoom out buttons exist for pointer and touch users.
+**Prototype:**
 
-**Open:** whether users can drag to pan the view (UX-Q-11).
+- `+` and `=` zoom in, `-` and `_` zoom out, by 0.25 decades. The Up and Down arrow keys
+  zoom by 0.25 decades, or 1 decade with Shift.
+- Keys are ignored while focus is in an input, select or text-area element (the speed
+  selector and the reduced-motion checkbox included), and whenever Ctrl, Meta or Alt is
+  held.
+- On-screen "Zoom in" and "Zoom out" buttons step by 0.5 decades. D-031 does not mention
+  buttons; they give pointer and touch users a way to zoom without scrolling or pinching.
+
+**Open:** whether users can drag to move the view sideways (UX-Q-11).
 
 ## 3. Screen layout
 
-The 3D scene fills the whole screen. The overlay sits on top of it. On every screen size,
-the scene stays visible while panels are open (D-038).
+**Prototype:** the 3D scene fills the whole screen and the overlay sits on top of it. The
+readout is at the top left; the scale bar, zoom and autoplay controls and the journey tape
+run along the bottom. A "prototype" badge marks build step 2 (D-157).
+
+**Approved:** while the info panel is open, the scene stays visible (D-038).
 
 Elements the overlay must contain (approved):
 
@@ -69,21 +84,18 @@ Elements the overlay must contain (approved):
 | Journey tape from Planck length to observable universe, with position marker and a tick per object | D-035, D-168 |
 | Labels for key objects, others on hover or tap | D-037, D-169 |
 | Side-trip hotspot markers and a way back to the path | D-034 |
-| Zoom controls, autoplay and speed control | D-031, D-032 |
+| Autoplay that can be paused or taken over, and a speed control | D-031, D-032 |
 | Visible pause/mute control for sound | D-093 |
 | Manual reduced-motion toggle | D-091 |
 | Manual quality override | D-094 |
 | Observed / present-day toggle | D-030 |
-| Uncertainty range outlines toggle | D-042 |
+| Toggle for uncertainty range outlines | D-042 |
 | Info panel: side panel on desktop, bottom sheet on phones | D-038 |
 | Captions for narration | D-080, D-099 |
 | Brief notice when the provenance type changes | D-039 |
-| Entry to comparison mode | D-015, D-083 |
-| Entry to the About, Glossary and Credits pages | D-073, D-078, D-101 |
-
-**Prototype layout:** readout at the top left; scale bar, zoom and autoplay controls, and
-the journey tape along the bottom. A "prototype" badge marks build step 2 (D-157). The
-badge is removed before Version 1.0.
+| Comparison mode, reached at least through "Add to comparison" | D-015, D-083 |
+| A way to choose between inward paths (one in Version 1.0, more later) | D-014, D-019 |
+| A way to reach the About page and the glossary page | D-073, D-078 |
 
 **Open:** the final position of each region (UX-Q-02), where the toggles and settings live
 (UX-Q-03), and how users reach the pages (UX-Q-04).
@@ -93,34 +105,39 @@ badge is removed before Version 1.0.
 ### 4.1 Field-of-view readout
 
 - **Approved:** the current field-of-view width in scientific notation (D-035). SI units
-  with adaptive prefixes, plus au, light-years and parsecs at astronomical scales; the
-  metre equivalent is always available; no imperial units (D-036). No familiar-comparison
-  text line (D-035).
-- **Prototype (I-035):** two lines. The scientific line shows 2 significant figures in
-  metres (for example "1.2 × 10⁻⁹ m"). The plain line shows 3 significant figures with an
-  adaptive unit: kilometres up to 10⁷ km, astronomical units up to 0.1 light-year, then
-  light-years, then millions and billions of light-years. From 0.1 light-year up, the
-  parsec equivalent (pc, kpc, Mpc) follows on the same line, for example
-  "4.24 ly · 1.30 pc". Below 10⁻³⁰ m the plain line also uses scientific notation.
-- **Open:** whether parsecs stay in the readout (UX-Q-05).
+  with adaptive prefixes (nm, µm, km), plus au, light-years and parsecs at astronomical
+  scales; the metre equivalent is always available; no imperial units (D-036). No
+  familiar-comparison text line (D-035).
+- **Prototype:** two lines.
+  - The scientific line shows at most 2 significant figures in metres, for example
+    "1.2 × 10⁻⁹ m"; trailing zeros are dropped, so 10⁻⁹ m reads "1 × 10⁻⁹ m" (I-035).
+  - The plain line shows at most 3 significant figures with an adaptive unit: kilometres
+    up to 10⁷ km, astronomical units up to 0.1 light-year, then light-years (I-035), then
+    millions and billions of light-years. Below 10⁻³⁰ m it also uses scientific notation
+    (I-035).
+  - From 0.1 light-year up, the parsec equivalent (pc, kpc, Mpc) follows on the plain
+    line, for example "4.24 ly · 1.3 pc".
+- **Open:** whether the plain line and the parsecs stay in the readout (UX-Q-05).
 
 ### 4.2 Scale bar
 
 - **Approved:** a scale bar (D-035).
 - **Prototype:** a horizontal line whose length is a round value (1, 2 or 5 × a power of
-  ten), labelled with that value in the plain unit.
+  ten) no longer than a quarter of the screen, labelled in the plain unit.
 
 ### 4.3 Journey tape
 
 - **Approved:** a tape from the Planck length to the observable universe with a marker for
-  the current position (D-035). Every object is a small tick; tapping a tick flies there
-  (D-168). There is no separate browse panel (D-168). The unknown gap is clearly marked
-  (D-020).
-- **Prototype:** decade marks; ticks for path stops and side trips; the unknown region
-  shaded. In reduced-motion mode the marker glides for 600 ms while the view jumps behind
-  a 300 ms fade (I-013).
-- **Known issue:** ticks crowd together where many objects share a decade. How crowded
-  ticks are shown is open (UX-Q-08).
+  the current position (D-035). Every object appears as a small tick; tapping a tick flies
+  there (D-168). There is no separate browse panel (D-168). The unknown gap is clearly
+  marked (D-020).
+- **Prototype:** power-of-ten labels every 5 decades (every 10 on screens up to 600 px
+  wide); ticks for path stops (off-white) and side trips (cyan); the unknown region shaded
+  with a cool-grey pattern. In reduced-motion mode the marker glides for 600 ms while the
+  view jumps behind a 300 ms fade (I-013).
+- **Known issues:** ticks crowd together where many objects share a decade (UX-Q-08).
+  Each tick's target is 9 px wide, below WCAG's 24 × 24 px minimum (2.5.8). The unknown
+  region's cool-grey pattern is below the 3:1 non-text contrast it needs (section 11.1).
 
 ## 5. Objects in the scene
 
@@ -128,9 +145,9 @@ badge is removed before Version 1.0.
 
 - **Approved:** the key object or objects at each scale are labelled automatically; others
   on hover or tap (D-037). Labels sit beside their objects with thin leader lines and move
-  to avoid overlapping (D-169).
+  to avoid overlapping each other (D-169).
 - **Prototype (I-034):** path objects are labelled from 10 px to 1.6 screen widths across;
-  at most 14 labels at once. Labels clip on narrow screens (known issue).
+  at most 14 labels at once. **Known issue:** labels clip on narrow screens.
 
 ### 5.2 Hotspots, side trips and the return to the path
 
@@ -144,60 +161,80 @@ badge is removed before Version 1.0.
 ### 5.3 Appearing, disappearing and changing representation
 
 - **Approved:** objects fade in when a few pixels across and fade out when much larger than
-  the screen; sizes are always true (D-126). When an object's representation changes, it
+  the screen; sizes are always true (D-126). When the representation changes, it
   crossfades smoothly, with a brief visible notice whenever the provenance type changes
-  (D-039).
+  (D-039). The Round 3 notes add that these notices will be frequent on the inward path,
+  so they must be brief and unobtrusive.
 - **Prototype (I-012):** fade in from 2 to 6 px; fade out between 40× and 200× the screen
   width.
 - **Open:** how the provenance notice looks and how long it stays (UX-Q-09).
 
 ### 5.4 Knowledge status and provenance in the scene
 
-- **Approved:** theoretical, unmeasured or uncertain regions get a distinct visual treatment
-  (D-006). Hypothetical objects carry a status label (Inferred, Hypothesis, Disputed) and a
-  distinct visual treatment (D-024). Every image or model states whether it is a real
-  observation, a scientific reconstruction or an artistic interpretation (D-008).
-  Generated star and galaxy fill is visibly labelled as generated (D-029).
+- **Approved:**
+  - Theoretical, unmeasured or uncertain regions get a distinct visual treatment (D-006).
+  - Hypothetical objects carry an explicit status label (Inferred, Hypothesis, Disputed)
+    and a distinct visual treatment (D-024).
+  - Every image or model visibly states its type: real observation, scientific
+    reconstruction, or artistic interpretation (D-008).
+  - Generated star and galaxy fill is visibly labelled as generated (D-029).
+  - Atoms are shown as electron probability clouds; Bohr and other models only when
+    clearly labelled as simplified or historical (D-040).
 - **Open:** what the distinct treatment and labels look like (UX-Q-07).
 
 ### 5.5 The unknown gap and the horizon
 
-- **Approved:** the roughly 16 orders of magnitude between the quark limit and the Planck
-  length are crossed at the normal pace and never skipped or sped up (D-020, D-032,
-  D-125). They are shown as dark space with scale markers and occasional explanatory text;
-  nothing speculative is drawn (D-041). There are 3–4 notes at key thresholds, worded by
-  the wording guide (D-166, D-071). The outward journey ends at a labelled horizon showing
-  the measured cosmic microwave background map, explained as the limit of what can be seen
-  (D-022, D-100).
-- **Prototype:** a gap notice appears while the view is inside the unknown region. The
-  final note texts are not written yet; they come with the path content.
+- **Approved:**
+  - The roughly 16 orders of magnitude between the quark size limit and the Planck length
+    are crossed at the same pace as the rest of the zoom, clearly marked as unknown, and
+    never skipped or sped up (D-020, D-032, D-125).
+  - They are shown as dark space with scale markers and occasional explanatory text;
+    nothing speculative is drawn (D-041). There are 3–4 notes at key thresholds, worded by
+    the wording guide (D-166, D-071).
+  - The outward journey ends at a labelled horizon showing the measured cosmic microwave
+    background map, explained as the limit of what can be seen, not an edge of the
+    universe (D-022). The map is NASA's WMAP map, credited "NASA/WMAP Science Team"
+    (D-100).
+- **Prototype:** a notice appears while the view is inside the unknown region, and ring
+  markers in cool grey show scale there. The final note texts are not written yet; they
+  come with the path content. **Known issue:** the cool-grey rings are below the 3:1
+  non-text contrast they need (section 11.1).
 
-### 5.6 Atmosphere and atoms
+### 5.6 Atmosphere and starting site
 
-- **Approved:** the atmosphere is scenery only, with no labels or info panel (D-043). Atoms
-  are shown as electron probability clouds; Bohr and other models only when labelled as
-  simplified or historical (D-040).
+- **Approved:** the atmosphere is scenery only, with no labels or info panel (D-043). The
+  journey starts at the University of Texas at Austin campus, near the UT Tower (D-164).
+  The Round 17 notes add that the site must not suggest the university endorses it and
+  must not use university branding.
+
+### 5.7 Observed and present-day views
+
+- **Approved:** the default is the universe as observed (light-travel view). A toggle shows
+  model-based present-day positions, with an explanation (D-030). The Round 12 notes add
+  that present-day values depend on the Planck 2018 parameters (D-122) and are labelled as
+  model outputs.
 
 ## 6. Motion and navigation
 
 - **Approved:**
-  - Free zoom plus an optional autoplay that flies the path and can be paused or taken
-    over at any time (D-031).
+  - Free zoom plus an optional autoplay that flies the path cinematically and can be paused
+    or taken over at any time (D-031).
   - Users can change the zoom speed anywhere (D-032). Speed is constant in orders of
     magnitude per second, multiplied by the speed control (D-125).
   - Autoplay eases gently around key objects (D-125). One shared speed: outward about
-    3 minutes, inward about 3 minutes 50 seconds, of which the unknown gap is about
-    1 minute 50 seconds (D-129).
-  - Two guided tours in Version 1.0, one inward and one outward, following the main paths
-    (D-009, D-075).
+    3 minutes, inward about 3 minutes 50 seconds (the unknown gap about 1 minute
+    50 seconds), before easing (D-129).
+  - Free exploration by default, with optional guided tours (D-009): two in Version 1.0,
+    one inward and one outward, following the main paths (D-075).
   - Travel to distant objects is a fast flight through the intervening scales (D-127).
-  - With reduced motion (the device setting or a manual toggle), flights become short
-    fades and gentle steps, and every feature stays usable (D-091, D-127).
+  - With reduced motion (the device setting or a manual toggle), cinematic flights become
+    short fades and gentle steps, and every feature stays usable (D-091). In reduced-motion
+    mode, travel is a quick fade with the journey tape animating (D-127).
 - **Prototype:**
   - Autoplay slows to half speed within about ±0.35 decades of a key object. Fly-to takes
     1.2–6 s, at 4 decades per second (I-012).
-  - The focus holds on each stop for 30% of the interval either side and glides between
-    stops on a smoothstep curve (I-033).
+  - The focus holds on each stop for the first and last 30% of the interval between stops
+    and glides between them on a smoothstep curve (I-033).
   - In reduced-motion mode the autoplay tour still zooms continuously (I-013).
 - **Open:** whether the info panel pauses autoplay (UX-Q-12).
 
@@ -210,33 +247,36 @@ badge is removed before Version 1.0.
 - **Open:** the switch point (UX-Q-01), what opens the panel (UX-Q-12), and the bottom
   sheet's states (UX-Q-15).
 
-### 7.2 Content, in order of the decisions
+### 7.2 Content
 
 | Part | Decision |
 | --- | --- |
-| Object name, and whether it is a specific individual or a representative type | D-046 |
-| Headline size with its definition named; alternative definitions and their sources | D-028, D-052 |
-| Uncertainty: ±, asymmetric, range or upper limit; variation range and conditions | D-050, D-059 |
+| Object name, and whether it is a specific individual or a representative type, shown to users | D-046 |
+| One headline value with its definition named; every alternative definition and source | D-028 |
+| The headline "characteristic size", plus full dimensions or shape axes where known | D-052 |
+| Numbers, including uncertainty, always in the info panel | D-042 |
+| Typical values of representative types always shown with their range | D-065 |
 | Boundary type (Sharp, Convention-defined, Model-defined, Unknown) with a short explanation | D-058 |
-| Knowledge status label | D-054 |
-| Provenance label for each visual | D-008 |
-| Explanation sections: What it is, How big, How we know, Why it matters | D-055 |
-| Level switch: beginner, intermediate, advanced; the default level is chosen once and remembered on the device | D-003, D-074 |
-| Rounded values at beginner level; full precision with uncertainty at advanced level | D-066 |
+| Knowledge status label | D-024, D-054 |
+| Provenance type of each visual | D-008 |
+| Explanation sections at all three levels: What it is, How big, How we know, Why it matters | D-003, D-055 |
+| Level switch in every info panel; a default level chosen once and remembered on the device | D-074 |
+| Rounded values at beginner level; full precision with uncertainty at advanced level and in sources | D-066 |
 | Formulas and short worked calculations at advanced level only | D-076 |
-| "Common misconception" note where a documented misconception exists | D-077 |
+| Labelled "Common misconception" note where a well-documented misconception exists | D-077 |
 | Marked glossary terms with a short definition on tap | D-078 |
-| Short discovery and measurement history, cited | D-056 |
-| Debated science: the consensus first, then competing positions with citations | D-070 |
+| Short, cited discovery and measurement history | D-056 |
+| Debated science: the consensus where one exists, then competing positions, neutrally, with citations | D-070 |
 | Related concepts and calculated "similar in size" objects from other categories | D-086 |
-| Curated "learn more" links to reputable sources | D-079 |
-| Short citations in the panel (for example "Tully et al., 2014", linked), full references in a Sources section | D-134 |
+| Curated "learn more" links to reputable sources only | D-079 |
+| Short citations (for example "Tully et al., 2014", linked), plus full references in a Sources section | D-134 |
 | "Add to comparison" button | D-083 |
 | "Report an error" link that opens a pre-filled issue on the public repository | D-104 |
 | A brief note on AI assistance and the checking process | D-073 |
-| The cosmological model named where it matters (Planck 2018 ΛCDM), with the Hubble tension at advanced level | D-122 |
 
-The last-checked date and checker are **not** shown (D-068).
+The Round 5 notes add that the AI note must describe review honestly: AI-researched and
+owner-approved, not expert-reviewed (D-073, D-067). The last-checked date and checker are
+**not** shown (D-068).
 
 - **Open:** the form of the level switch (UX-Q-13) and where sharing sits (UX-Q-19).
 
@@ -250,8 +290,9 @@ The last-checked date and checker are **not** shown (D-068).
     D-083).
   - Always true scale. Objects too small to see get a locator marker, and one tap animates
     the zoom between them (D-044).
-  - Minimum and maximum range outlines show in comparison mode (D-042).
-  - Each comparison has a shareable link (D-084).
+  - Minimum and maximum range outlines appear in comparison mode, or when the user turns
+    them on (D-042).
+  - Each comparison has a link that reopens it (D-084).
 - **Open:** the layout on phones and desktop (UX-Q-16).
 
 ## 9. Sound, narration and captions
@@ -271,12 +312,13 @@ The last-checked date and checker are **not** shown (D-068).
 | First visit | Approved | A short, skippable cinematic opening that settles on the human, then light hints on how to zoom (D-045). Length and hint content are open (UX-Q-14). |
 | About page | Approved | States the AI assistance and the checking process (D-073). |
 | Glossary page | Approved | The full glossary (D-078). |
-| Credits | Approved | Every third-party asset with its licence and credit line (D-101, D-135). |
+| Credits | Approved in part | Music is credited in a credits file (D-101), and every third-party asset has a licence and credit entry in the manifest (D-135). Whether users see a credits page, and what it lists, is open (UX-Q-04). |
+| Cosmological model | Approved in part | Planck 2018 ΛCDM is named in the app, and the Hubble tension is explained at advanced level (D-122). Where the model is named is open (UX-Q-04). |
 | Shareable links | Approved | Every view (scale, object or comparison) has a link that reopens exactly that view (D-084). The link format is document 8. |
-| Accounts | Approved | None; preferences stay on the device (D-103). |
+| Accounts | Approved | None; use is anonymous and preferences stay on the device (D-103). |
 | Loading | Open | UX-Q-23. |
 | Offline, image not cached | Open | UX-Q-24. |
-| No WebGL 2 | Open | UX-Q-22. |
+| No WebGL 2 | Prototype | A plain page: "This browser or device does not support WebGL 2, which Cosmic Scale needs." What else it offers is open (UX-Q-22). |
 
 Not in Version 1.0: general search (D-081), favourites and history (D-085), interactive
 demos, quizzes and classroom materials (D-079), VR and AR (D-010).
@@ -287,8 +329,8 @@ demos, quizzes and classroom materials (D-079), VR and AR (D-010).
 
 The approved palette is "Deep Space Neutral" (D-088). Contrast ratios below are calculated
 with the WCAG 2.2 formula. WCAG AA (D-092) requires 4.5:1 for normal text, 3:1 for large
-text (at least 24 px, or about 18.7 px bold), and 3:1 for interface component boundaries and
-meaningful graphics (success criteria 1.4.3 and 1.4.11).
+text (at least 24 px, or about 18.7 px bold), and 3:1 for interface component boundaries
+and meaningful graphics (success criteria 1.4.3 and 1.4.11).
 
 | Role | Colour | On near-black #0B0E14 | On cool grey #2A3140 |
 | --- | --- | --- | --- |
@@ -299,39 +341,63 @@ meaningful graphics (success criteria 1.4.3 and 1.4.11).
 
 What follows from the numbers:
 
-- Off-white text and cyan pass AA on both palette backgrounds, for any text size.
-- Cool grey on near-black (1.48:1) **fails** both text and non-text contrast. Grey can be a
-  surface or a decoration, but not text, an icon, or the only visible edge of a control.
+- Off-white and cyan pass AA on both palette backgrounds, at any text size.
+- Cool grey on near-black (1.48:1) is below both the text and the non-text minimum. Grey
+  can be a surface or a decoration, but not text, an icon, the only visible edge of a
+  control, or a graphic that carries meaning.
+- **Prototype:** two meaningful graphics are cool grey on near-black: the unknown region
+  on the journey tape (D-020) and the ring markers in the unknown gap (D-041). Both need
+  another colour.
 - **Prototype:** secondary text uses #A7B0BE, which is not in D-088. It measures 8.83:1 on
   near-black and 5.95:1 on cool grey. See UX-Q-06.
 
-### 11.2 Translucent panels over the scene
+### 11.2 Text over the scene
 
-Panels are translucent (D-087), so their contrast depends on what is behind them. The
-worst case is a bright scene (for example a sunlit cloud or the Sun). With pure white
-behind a near-black panel, calculated by blending in sRGB as browsers do by default:
+Panels are translucent (D-087), so contrast depends on what is behind them. The worst case
+is a bright scene, for example a sunlit cloud or the Sun. The tables assume pure white
+behind the panel, blended per channel in sRGB as browsers do by default, with each blended
+channel rounded to 8 bits. "Below 4.5" fails AA for normal text but still meets the 3:1
+for large text; "below 3" fails both.
+
+Near-black panel (#0B0E14) at different opacities:
 
 | Panel opacity | Off-white text | #A7B0BE text | Cyan |
 | --- | --- | --- | --- |
-| 60% | 4.30:1 (fails) | 2.33:1 (fails) | 2.82:1 (fails) |
-| 72% (prototype) | 6.70:1 | 3.63:1 (fails) | 4.39:1 (fails for normal text) |
+| 60% | 4.30:1 (below 4.5) | 2.33:1 (below 3) | 2.82:1 (below 3) |
+| 70% (prototype gap notice) | 6.19:1 | 3.36:1 (below 4.5) | 4.06:1 (below 4.5) |
+| 72% (prototype object labels) | 6.70:1 | 3.63:1 (below 4.5) | 4.39:1 (below 4.5) |
 | 80% | 9.03:1 | 4.89:1 | 5.92:1 |
 | 90% | 12.80:1 | 6.94:1 | 8.40:1 |
 
-At 80% opacity or more, every palette text colour passes AA over any scene. The prototype's
-72% fails for secondary text and small cyan text over bright scenes. See UX-Q-06.
+Prototype control buttons use cool grey (#2A3140) at 85%: 6.82:1 for off-white, 3.70:1
+for #A7B0BE (below 4.5) and 4.47:1 for cyan (below 4.5).
+
+**Text with no panel behind it.** In the prototype, the readout, the scale-bar text, the
+journey-tape labels, the speed and reduced-motion labels and "Touring…" sit directly on
+the scene. Over white, off-white text measures 1.19:1, #A7B0BE 2.19:1 and cyan 1.81:1, all
+below 3. This is the larger risk.
+
+At 80% opacity or more, every palette text colour passes AA over any scene. See UX-Q-06.
 
 ### 11.3 Typography
 
-- **Approved:** Inter (SIL Open Font License), using its tabular digits (D-090, D-170).
-- **Prototype:** 11 px for small labels, 13 px for controls, 22 px for the main readout.
+- **Approved:** one openly licensed sans-serif family with tabular digits (D-090): Inter
+  (SIL Open Font License), using its tabular digits (D-170).
+- **Prototype:** 10 px for journey-tape labels; 11 px for small labels and the badge; 12 px
+  for the scale bar and "Touring…"; 13 px for controls, object names and the plain
+  readout; 22 px for the scientific readout (18 px on screens up to 600 px wide).
 - **Open:** the type scale (UX-Q-05).
 
-### 11.4 Lines, shapes and icons
+### 11.4 Lines, shapes and focus
 
 - **Approved:** thin lines, small precise type, translucent panels (D-087).
-- **Prototype:** 1 px borders at 18% off-white; buttons with an accent border on hover and
-  an accent inset ring on focus.
+- **Prototype:**
+  - Object labels have a 1 px border in off-white at 18% (cyan at 50% for side trips), and
+    a cyan border on hover.
+  - Control buttons have a 1 px border in off-white at 15%; the active autoplay button has
+    a cyan border. The gap notice and the prototype badge have a solid cool-grey border.
+  - Keyboard focus: buttons and form controls show a 2 px cyan outline 2 px outside them;
+    the scene shows a 2 px cyan ring inside its edge.
 
 ## 12. Open questions for the owner
 
@@ -347,9 +413,9 @@ the owner approves it.** "WCAG" means WCAG 2.2, which D-092 requires at Level AA
 visible; a touch laptop or a landscape tablet has room for a side panel.
 
 **UX-Q-02. Where does each overlay region sit?**
-(a) Keep the prototype layout: readout top left; scale bar, controls and journey tape
-along the bottom; info panel on the right on desktop. (b) Journey tape vertical along one
-side, so it reads as "up and down" the scale.
+(a) Keep the prototype layout: the scene fills the screen; readout top left; scale bar,
+controls and journey tape along the bottom; info panel on the right on desktop.
+(b) Journey tape vertical along one side, so it reads as "up and down" the scale.
 *Recommendation: (a).* A horizontal tape fits phones in portrait and keeps the right side
 free for the panel. (b) is worth a mock-up if the owner likes the idea.
 
@@ -360,28 +426,38 @@ on screen (D-093). (b) All toggles visible on screen.
 *Recommendation: (a).* It keeps the instrument minimal (D-087); D-093 requires only the
 mute control to be visible.
 
-**UX-Q-04. How do users reach About, Glossary and Credits? (D-073, D-078, D-101)**
-(a) A menu button opens a short list; each page opens over the scene, which pauses.
-(b) Links in a footer line.
-*Recommendation: (a).* A footer line competes with the journey tape at the bottom.
+**UX-Q-04. Pages: how users reach them, and what they hold. (D-073, D-078, D-101, D-122, D-135)**
+Access: (a) a menu button opens a short list; each page opens over the scene, which
+pauses. (b) Links in a footer line.
+Credits: (c) a Credits page in the app listing every third-party asset with its licence
+and credit line, generated from the manifest. (d) Credits only as a file in the
+repository and the downloadable dataset.
+Cosmological model: (e) named on the About page and in the info panels of objects whose
+distances depend on it. (f) Only on the About page.
+*Recommendation: (a), (c) and (e).* A footer line competes with the journey tape. CC BY
+4.0 requires credit in a reasonable manner for the medium, and a page in the app is a
+common way to give it. Naming the model where its numbers appear shows which values are model outputs.
 
 ### Type and colour
 
-**UX-Q-05. Type scale, and when parsecs appear. (D-036, D-087, D-090)**
-Type: (a) minimum 12 px anywhere, 15 px for panel body text, 22 px for the main readout.
-(b) Keep the prototype sizes (11 / 13 / 22 px).
-Parsecs: (c) keep the prototype: beside light-years from 0.1 light-year up. (d) Only in the
-info panel, never in the readout.
-*Recommendation: (a) and (d).* WCAG sets no minimum size, but 11 px is hard to read on
-phones, and a body text size of 15 px suits long explanations. Showing parsecs only in the
-panel keeps the readout to one unit for the public audience (D-002) while still offering
-them (D-036).
+**UX-Q-05. Type scale and the readout's units. (D-035, D-036, D-087, D-090)**
+Type: (a) minimum 12 px anywhere, 15 px for panel body text, 22 px for the scientific
+readout. (b) Keep the prototype sizes (10 to 22 px, section 11.3).
+Readout: (c) keep the prototype's two lines, the plain line with parsecs beside
+light-years. (d) Keep the plain line; show parsecs only in the info panel. (e) Scientific
+line only, with the metre equivalent on demand.
+*Recommendation: (a) and (d).* WCAG sets no minimum size, but 10–11 px is hard to read on
+phones, and 15 px suits long explanations. The plain line serves an audience with no
+assumed science background (D-002); keeping parsecs in the panel keeps the readout to one
+unit while still offering them (D-036).
 
-**UX-Q-06. Secondary text colour and panel opacity. (D-087, D-088, D-092)**
-(a) Add #A7B0BE to the palette as secondary text, and make panels at least 80% opaque
-(section 11.2). (b) Use only off-white text, and keep 72% panels.
-*Recommendation: (a).* At 80% every palette text colour passes AA over any scene; at 72%
-secondary text fails over bright scenes.
+**UX-Q-06. Secondary text colour, panel opacity and text over the scene. (D-087, D-088, D-092)**
+(a) Add #A7B0BE to the palette as secondary text; make panels at least 80% opaque near-black;
+give every piece of text that sits on the scene a backing panel of the same kind; draw
+meaningful graphics in off-white or cyan, not cool grey (section 11). (b) Use only
+off-white text and keep the prototype's panels.
+*Recommendation: (a).* At 80% every palette text colour passes AA over any scene; the
+prototype's surfaces and bare text fail over bright scenes.
 
 **UX-Q-07. What does the "distinct visual treatment" look like? (D-006, D-008, D-024, D-029, D-054)**
 (a) Text badges with a small icon and a word (for example "Hypothesis",
@@ -393,15 +469,16 @@ and the palette has a single accent colour.
 ### Scene and navigation
 
 **UX-Q-08. Crowded journey-tape ticks. (D-168)**
-(a) Ticks that would overlap merge into one, which opens a short list on tap. (b) The tape
-magnifies around the pointer or finger. (c) Leave as is.
-*Recommendation: (a).* It keeps every object reachable with targets large enough for
-touch.
+(a) Ticks that would overlap merge into one, which opens a short list on tap; every tick
+gets at least a 24 × 24 px target. (b) The tape magnifies around the pointer or finger.
+(c) Leave as is.
+*Recommendation: (a).* It keeps every object reachable with targets that meet WCAG 2.5.8.
 
 **UX-Q-09. Provenance-change notice. (D-039)**
 (a) A one-line notice under the readout ("Now showing: scientific reconstruction") for
 about 3 seconds, also announced to screen readers. (b) A badge on the object's label.
-*Recommendation: (a).* It is visible however many labels are on screen.
+*Recommendation: (a).* It is visible however many labels are on screen, and one line for a
+few seconds stays brief and unobtrusive, as the Round 3 notes ask.
 
 **UX-Q-10. Hotspot marker. (D-034)**
 (a) A small cyan ring with a 24 × 24 px minimum target, pulsing once when it first
@@ -409,12 +486,13 @@ appears (not in reduced-motion mode). (b) A cyan dot with no animation.
 *Recommendation: (a).* 24 px is WCAG's minimum target size (2.5.8); a single pulse draws
 attention without constant motion.
 
-**UX-Q-11. Can users drag to pan? (D-033)**
-(a) No: the view stays centred on the path or the chosen side trip; hotspots and the tape
-are the ways to move sideways. (b) Yes, within the current scale, with a "Back to path"
-return.
-*Recommendation: (a).* D-033 fixes the camera to the path, and the 1% guarantee holds in
-the central circle (D-179), so keeping the object of interest centred keeps sizes honest.
+**UX-Q-11. Can users drag to move the view sideways? (D-033)**
+(a) No: the view stays centred on the path or on the chosen side trip; hotspots and the
+tape are the ways to move sideways. (b) Yes, within the current scale, with a "Back to
+path" return.
+*Recommendation: (a).* D-033 fixes the viewing angle, and the 1% guarantee holds only in
+the central circle (D-179), so keeping the object of interest centred keeps its size
+honest.
 
 **UX-Q-12. Opening the info panel, and autoplay. (D-031, D-037, D-038)**
 (a) Tapping or clicking a label or an object opens its panel. Opening a panel pauses
@@ -431,15 +509,16 @@ panel; the first choice also becomes the remembered default. (b) A drop-down.
 **UX-Q-14. First visit. (D-045)**
 (a) An opening of at most 15 seconds, with a visible Skip button (Escape also skips), then
 hints that disappear after the first zoom. (b) Another length.
-*Recommendation: (a).* WCAG 2.2.2 requires a way to stop moving content that lasts more
-than 5 seconds; the Skip button covers it.
+*Recommendation: (a).* WCAG 2.2.2 requires a way to pause, stop or hide moving content
+that starts automatically, lasts more than 5 seconds and is shown alongside other
+content; the Skip button covers it.
 
 **UX-Q-15. Bottom sheet states on phones. (D-038)**
 (a) Three states: peek (name, size and status), half height, full height. Dragging moves
 between them, and buttons do the same for users who cannot drag. (b) Two states, half and
 full.
-*Recommendation: (a).* Peek keeps most of the scene visible. WCAG 2.5.7 requires a
-non-dragging alternative.
+*Recommendation: (a).* Peek keeps most of the scene visible. WCAG 2.5.7 requires a way to
+do anything done by dragging without dragging.
 
 **UX-Q-16. Comparison layout. (D-015, D-044, D-082)**
 (a) Objects in one row at true scale, largest on the right; on phones the row scrolls
@@ -481,9 +560,9 @@ everywhere (WCAG 2.5.8). (b) 24 × 24 px everywhere.
 controls.
 
 **UX-Q-22. Devices without WebGL 2. (D-123)**
-(a) A plain page explaining that the device's browser lacks WebGL 2, suggesting an update,
-with links to the About and Glossary pages. (b) A reduced 2D version.
-*Recommendation: (a).* A 2D version is a new feature, which this document cannot add.
+(a) Keep the prototype's plain page, and add a suggestion to update the browser and links
+to the About and glossary pages. (b) A reduced 2D version.
+*Recommendation: (a).* A 2D version would be a new feature, which this document cannot add.
 
 **UX-Q-23. Loading. (D-087)**
 (a) A thin cyan progress line at the top with the text "Loading" for screen readers; the
@@ -500,7 +579,9 @@ provenance rule tries to prevent.
 
 The prototype (build step 2) covers the scale indicators, zoom, autoplay, speed, reduced
 motion, labels, hotspots, flights and the journey tape. It does not yet have: the info
-panel, comparison mode, sound and narration, the first-visit opening, settings, the About,
-Glossary and Credits pages, sharing, offline install, provenance and status treatments,
-quality levels, and the observed / present-day toggle. These arrive in build steps 3 to 6
-(D-157).
+panel, comparison mode, sound and narration, the first-visit opening, settings, the About
+and glossary pages, credits, sharing, offline install, provenance and status treatments,
+quality levels, the observed / present-day toggle, or a way to choose an inward path.
+D-157 orders the later build steps: outward path (3), inward path (4), panels, education
+and comparison (5), audio, accessibility and polish (6). Quality levels depend on the
+benchmarks of build step 2 (D-124), which the owner has postponed (D-187).
