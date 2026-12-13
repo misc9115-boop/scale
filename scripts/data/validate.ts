@@ -62,6 +62,20 @@ const validateSchema = ajv.compile(schema);
 const BANNED_SOURCE_HOSTS = /(^|\.)(wikipedia\.(org|com)|wikidata\.org|wikimedia\.org|w\.wiki)$/i;
 const BANNED_SOURCE_WORDS = /wikipedia|wikidata|wikimedia/i;
 
+/**
+ * Host names of every URL embedded in a text (after "//"), as the WHATWG URL parser reads
+ * them. The parser applies the same mapping a browser does, so no spelling trick that a
+ * browser would resolve to a banned host can hide it.
+ */
+function embeddedHosts(text: string): string[] {
+  const hosts: string[] = [];
+  for (let i = text.indexOf('//'); i !== -1; i = text.indexOf('//', i + 2)) {
+    const candidate = `https:${text.slice(i)}`;
+    if (URL.canParse(candidate)) hosts.push(new URL(candidate).hostname.replace(/\.$/, ''));
+  }
+  return hosts;
+}
+
 /** Values with no ± figure may show at most this many significant digits (I-028). */
 const MAX_DIGITS_WITHOUT_UNCERTAINTY = 3;
 
@@ -211,13 +225,20 @@ export function validateDataset(dir: string): ValidationResult {
         if (![...decoded].some((c) => c.charCodeAt(0) > 0xff)) {
           readings.push(new TextDecoder().decode(Uint8Array.from(decoded, (c) => c.charCodeAt(0))));
         }
-        // URL parsers read a backslash as a slash and ideographic or full-width full stops
-        // as dots, so treat them the same here. The name must end the host: it may not be
-        // followed by more host characters (wikipedia.organic.example is fine).
-        const leadsToWikipedia = readings.some((r) =>
-          /(wikipedia\.(org|com)|wikidata\.org|wikimedia\.org|\bw\.wiki)\.?(?![a-z0-9-]|\.[a-z0-9])/i.test(
-            r.replace(/\\/g, '/').replace(/[\u3002\uFF0E\uFF61]/g, '.'),
-          ),
+        // URL parsers read a backslash as a slash, ideographic and full-width full stops as
+        // dots, compatibility characters (ｗ, ⓦ) as their plain forms, and drop tabs, line
+        // breaks and invisible characters, so do the same here. The name must end the host:
+        // it may not be followed by more host characters (wikipedia.organic.example is fine).
+        const leadsToWikipedia = readings.some(
+          (r) =>
+            /(wikipedia\.(org|com)|wikidata\.org|wikimedia\.org|\bw\.wiki)\.?(?![a-z0-9_-]|\.[a-z0-9])/i.test(
+              r
+                .normalize('NFKC')
+                .replace(/[\t\n\r\u00AD\u200B-\u200D\u2060\uFEFF]/g, '')
+                .replace(/\u034F/g, '')
+                .replace(/\\/g, '/')
+                .replace(/[\u3002\uFF0E\uFF61]/g, '.'),
+            ) || embeddedHosts(r).some((h) => BANNED_SOURCE_HOSTS.test(h)),
         );
         check(
           !leadsToWikipedia,
