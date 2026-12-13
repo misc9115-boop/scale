@@ -12,13 +12,17 @@ import { PerspectiveCamera, Vector3 } from 'three';
  * Capping the wider direction bounds perspective stretch on every screen shape.
  *
  * Measured by tests (D-121):
- * - Within a circle around the centre whose radius is a quarter of the screen's longer
- *   side, every object is within 1% of its true size. A sphere framed at 30% of the
- *   width at the centre appears 0.3% too wide.
- * - Towards the edges, perspective stretches objects radially, by up to about 3.5% at the
- *   midpoint of the longer edge and more in the corners.
+ * - At the focus depth (in the focus plane, which faces the camera), every object inside a
+ *   circle around the centre whose radius is ¼ of the screen's longer side is within 1% of
+ *   its true size. A sphere framed at 30% of the width at the centre appears 0.3% too wide.
+ * - Towards the edges, perspective stretches objects radially: by about 3.5% at the midpoint
+ *   of the longer edge, and by about 4.5% in the corners.
+ * - Objects nearer to or farther from the camera than the focus plane look larger or smaller
+ *   in proportion to their distance, as in any 3D view. On 1920×1080, an object 0.15 view
+ *   widths "up" the tilted ground appears about 3.6% smaller.
  * A perspective camera is needed for the 3D depth and parallax of D-033, so it cannot be
- * exact everywhere. This conflict is recorded for the owner in docs/inferred-decisions.md.
+ * exact everywhere. This conflict (C-3) is recorded for the owner in
+ * docs/inferred-decisions.md.
  */
 export const MAX_FOV_DEG = 30;
 /** Tilt of the viewing direction away from straight down, for depth and parallax. */

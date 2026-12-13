@@ -84,7 +84,7 @@ describe('scale accuracy of spheres (D-121)', () => {
       expect(checks).toBeGreaterThan(150);
     });
 
-    it(`objects within a quarter of the longer side of the centre are within 1% (${w}×${h})`, () => {
+    it(`objects at the focus depth within a quarter of the longer side of the centre are within 1% (${w}×${h})`, () => {
       // Inferred interpretation of D-121 (I-010, pending owner review): perspective
       // stretches off-axis objects, so the 1% guarantee covers a circle around the centre
       // whose radius is ¼ of the screen's longer side (about 7.6° off axis).
@@ -124,6 +124,20 @@ describe('scale accuracy of spheres (D-121)', () => {
       expect(stretch).toBeLessThan(0.036);
     });
   }
+
+  it('objects off the focus plane change size with depth, as perspective requires (D-033)', () => {
+    // Documents C-3: with the camera tilted 28°, a point 0.15 view widths along world +y is
+    // farther from the camera by 0.15·sin 28°, so it appears smaller by d / (d + 0.15·sin 28°).
+    const [w, h] = [1920, 1080];
+    const camera = new PerspectiveCamera();
+    configureCamera(camera, w / h);
+    const d = 0.5 / Math.tan((15 * Math.PI) / 180);
+    const expectedRatio = d / (d + 0.15 * Math.sin((28 * Math.PI) / 180)); // ≈ 0.964
+    const { width } = sphereExtentPx(camera, new Vector3(0, 0.15, 0), 0.01, w, h);
+    const ratio = width / (0.02 * w);
+    expect(Math.abs(ratio - expectedRatio)).toBeLessThan(0.005);
+    expect(1 - ratio).toBeGreaterThan(0.02);
+  });
 
   it('screen-up in the focus plane points up the screen', () => {
     const camera = new PerspectiveCamera();
