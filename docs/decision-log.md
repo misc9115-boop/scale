@@ -289,7 +289,7 @@ Version 1.0 is built engine-first in small approved tasks. Every change passes a
 | D-168 | Browsing | Every object appears as a small tick on the journey tape; tapping a tick flies there. There is no separate browse panel. |
 | D-169 | Label layout | Labels sit beside their objects with thin leader lines, and move to avoid overlapping each other. |
 | D-170 | Font | Inter (SIL Open Font License), using its tabular digits. |
-| D-171 | Benchmark devices | The owner's own computer and phone. The owner names the exact models before the prototype starts. |
+| D-171 | Benchmark devices | The owner's own computer and phone. The owner names the exact models before the prototype starts. **Partly answered by D-184.** |
 | D-172 | Network access | The owner allows named official websites in this environment's settings, approving each host. This covers automated checks, imports and the re-check of provisional research, including Kokoro's training-data terms. |
 | D-173 | Trademark search | An AI agent searches the web and app stores, and the owner runs the free official USPTO search. This is not legal advice. |
 | D-174 | Launch budget | D-142 is confirmed: the launch budget, including any domain, is decided at launch. $0 until then. |
@@ -316,11 +316,11 @@ Version 1.0 is built engine-first in small approved tasks. Every change passes a
 | --- | --- | --- |
 | D-178 | Repository visibility | The repository misc9115-boop/scale stays **public** during development. This amends D-012 and D-112 and resolves conflict C-1. |
 | D-179 | Scale accuracy region | D-121 is reworded: each object's on-screen size matches its headline value within 1% **at the focus depth, inside the central circle** (option (a) of C-3, which refers to the circle in I-010; that circle's radius, ¼ of the screen's longer side, was not discussed separately). Toward the screen edges, and off the focus plane, sizes differ by perspective as measured in C-3. Tests measure those differences too. The 3D perspective view (D-033) is kept. This resolves conflict C-3. |
-| D-180 | DCO sign-off | D-147 is amended: the Developer Certificate of Origin sign-off applies to **human contributors**. Commits written by an AI agent carry a `Co-Authored-By` line instead and merge only with the owner's approval. This resolves conflict C-4. |
-| D-181 | Wikipedia mirrors | D-063 is extended: sites that mirror Wikipedia or Wikidata content, and Wikipedia chapter sites, are never cited either. A named list of these domains is to be added to the data validator. The list is still to be approved by the owner (the question gave wikiwand.com and wikipedia.de only as examples). |
+| D-180 | DCO sign-off | D-147 is amended: the Developer Certificate of Origin sign-off applies to **human contributors**. Commits written by an AI agent carry a `Co-Authored-By` line instead and merge only with the owner's approval. This resolves conflict C-4. **Clarified by D-182:** for internal-only changes, D-154's standing approval counts. |
+| D-181 | Wikipedia mirrors | D-063 is extended: sites that mirror Wikipedia or Wikidata content, and Wikipedia chapter sites, are never cited either. A named list of these domains is to be added to the data validator. The list is still to be approved by the owner (the question gave wikiwand.com and wikipedia.de only as examples). **The list was delegated to the AI by D-183:** see I-037, pending owner review. |
 | D-182 | Merge approval for AI-written internal changes | The owner chose option (b) of C-6: D-154's standing approval counts as the owner's merge approval for internal-only changes, AI-written ones included. They merge once the checks and the independent AI review pass. User-visible changes and content still need the owner's explicit approval (D-154). This clarifies D-180 and resolves C-6. |
 | D-183 | Delegation of the remaining open items | The owner asked the AI to decide the remaining open items of 2026-12-13: build order (C-2), the D-181 domain list, how benchmarks proceed (C-5) and the follow-up on code comments. As under D-176, each choice is recorded in `inferred-decisions.md` as pending owner review. |
-| D-184 | Benchmark computer (D-171, partial) | The owner's computer is an older PC. The owner believes its graphics card is an NVIDIA GeForce GTX 1070 "or something like that"; the exact model is not confirmed. The phone model has not been named. |
+| D-184 | Benchmark computer (D-171, partial) | The owner's computer is an older PC. The owner does not know its exact parts; the graphics card is "like a 1070 or something like that" (presumably an NVIDIA GeForce GTX 1070, unconfirmed). The phone model has not been named. |
 
 ## Implications and notes — Conflict resolutions
 
@@ -488,8 +488,8 @@ No contradictions remain after Round 17. These items are unresolved and will be 
 - [x] Repository visibility: public during development (D-178)
 - [x] Scale accuracy region: central circle at the focus depth (D-179)
 - [x] DCO sign-off: human contributors only (D-180)
-- [x] Wikipedia mirrors banned (D-181); list of domains chosen by the AI under D-183 (I-037), pending owner review
-- [x] Build order (conflict C-2): decided by the AI under D-183 (I-036), pending owner review
+- [ ] Wikipedia mirrors banned (D-181); list of domains chosen by the AI under D-183 (I-037), pending owner review
+- [ ] Build order (conflict C-2): decided by the AI under D-183 (I-036), pending owner review
 - [x] Merge approval for AI-written internal changes: standing approval under D-154 (D-182)
 - [x] Browsing: ticks on the journey tape (D-168)
 - [x] Label layout: beside objects with leader lines (D-169)

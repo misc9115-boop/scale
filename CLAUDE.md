@@ -5,7 +5,7 @@ These rules are mandatory for every agent and every task.
 
 ## Never
 - Never invent requirements, features, constraints, scientific values, sources, DOIs, URLs or datasets.
-  If something is undecided, stop and ask (or, during an approved overnight delegation, record it as
+  If something is undecided, stop and ask (or, during an approved delegation (D-176, D-183), record it as
   "Inferred, pending owner review" in `docs/inferred-decisions.md`).
 - Never spend money. The budget is **$0** (D-177): no paid services, accounts, trials, purchases or paid APIs.
 - Never add external services, accounts, analytics, trackers or network calls that are not approved.
