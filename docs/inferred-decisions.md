@@ -13,6 +13,8 @@ Each entry gives the choice, why it was made, and how to reverse it.
 | ID | Topic | Situation |
 | --- | --- | --- |
 | C-1 | Public repository | D-012 and D-112 call for private development. The owner chose the existing repository `misc9115-boop/scale`, which is **public** (D-175). Everything pushed there, decision log included, is readable by anyone. The owner's name was removed from the exported decision log for this reason. Options: make the repository private, or keep it public and amend D-012/D-112. Private repositories on the free plan have limited GitHub Actions minutes, so the $0 budget (D-177) affects this choice. |
+| C-3 | 1% scale (D-121) versus 3D perspective (D-033) | D-033 calls for a fully 3D view with depth and parallax, which needs a perspective camera. A perspective camera enlarges objects away from the screen centre. With the wider screen direction capped at 30° (I-009), every object is within 1% inside a central circle (I-010). Objects at the midpoint of the longer edge are up to about 3.5% too large along the radial direction, and more in the corners. Tests measure this, so it is not hidden. Options: (a) accept 1% in the central circle only; (b) narrow the field of view, which shrinks the edge error but flattens depth; (c) use an orthographic (flat) projection, which is exact everywhere but drops the perspective depth D-033 asks for. |
+| C-4 | DCO sign-off (D-147) | D-147 and `LICENSE-CONTENT.md` require a Developer Certificate of Origin sign-off on contributions. A DCO sign-off is a personal legal certification, which an AI agent cannot make. Adding `Signed-off-by` with the owner's name would certify something the owner has not done. Agent commits therefore have no sign-off. Options: the owner signs off when approving each pull request (for example, in the merge commit), or D-147 is amended to cover agent-written code. |
 | C-2 | Build order | D-157 puts "documents approved" before the technical prototype. Development was authorized before the 22 documents (D-162) were written. The prototype (build step 2) was built from the decision log alone. The documents are still to be written. |
 
 ## Process
@@ -21,7 +23,7 @@ Each entry gives the choice, why it was made, and how to reverse it.
 | --- | --- | --- | --- |
 | I-001 | Pull requests are stacked: T-001 → T-002 → T-003, each based on the previous branch. | Each task needs the one before it, and D-153 asks for one branch per task. | None needed. Merge in order. |
 | I-002 | Internal pull requests (scaffold, engine, docs) merge after green CI and an independent AI review. User-visible pull requests (the prototype view) and content stay open for the owner. | This follows D-154. | — |
-| I-003 | Agent commits carry no DCO `Signed-off-by` line. | No decision asks for one, and the owner is the only person contributing. | Add `-s` to commits and a DCO check in CI. |
+| I-003 | Agent commits carry no DCO `Signed-off-by` line. See C-4. | D-147 does require one, but an AI agent cannot make the certification, and signing in the owner's name would be false. | Resolve C-4. |
 | I-004 | The MIT copyright line reads "The Cosmic Scale contributors". | This keeps personal names out of a public repository (C-1). | Change `LICENSE`. |
 
 ## Technology
@@ -37,12 +39,18 @@ Each entry gives the choice, why it was made, and how to reverse it.
 | ID | Choice | Why | To reverse |
 | --- | --- | --- | --- |
 | I-008 | D-118 "a local value plus a power of ten" is implemented as one float64 number of metres per parent-relative offset. Vectors are summed only below the lowest common ancestor. | A float64 already stores a value with a power-of-two exponent and about 15–16 significant digits. It covers the full 10⁻³⁵ to 10²⁷ m range exactly where it matters, and tests confirm precision at both ends. | Store (mantissa, exponent) pairs if a case appears that float64 cannot handle. |
-| I-009 | The camera has a fixed 30° horizontal field of view and a fixed 28° tilt. | With a fixed vertical angle, framed objects came out 2–3% too large on wide screens, which breaks D-121. A fixed horizontal angle makes sizes correct on every aspect ratio. | Change `HORIZONTAL_FOV_DEG` and `CAMERA_TILT_DEG` in `src/scale/camera.ts`. Tests guard accuracy. |
-| I-010 | **D-121 region:** the 1% guarantee applies within a circle around the screen centre whose radius is ¼ of the screen width. That is about 7.6° off the camera axis. | Perspective stretches objects near the edges of the screen. No perspective camera can keep every off-axis object within 1%. Inside this circle, tests confirm sizes within 1%. | Narrow the field of view (which keeps more of the screen within 1%, but flattens depth), or change the definition. |
-| I-011 | **Framing:** a key object fills 30% of the screen width when it is "in view". The zoom range ends when the Planck length, or the 8.8 × 10²⁶ m observable universe, fills 30%. | This makes both ends of the range consistent with every other stop. | Change `FRAMING_FRACTION` in `src/scale/constants.ts`. |
+| I-009 | The wider screen direction always spans 30°: horizontally on landscape screens, vertically on portrait screens. The camera has a fixed 28° tilt. The focus plane is always exactly one screen width across. | A fixed vertical angle made framed objects 2–3% too large on wide screens. A fixed horizontal angle made a portrait phone about 60° tall, with objects at the top edge 15% too tall. Capping the wider direction keeps edge stretch at or below about 3.5% on every screen shape. | Change `MAX_FOV_DEG` and `CAMERA_TILT_DEG` in `src/scale/camera.ts`. Tests guard accuracy. |
+| I-010 | **D-121 region:** the 1% guarantee applies within a circle around the screen centre whose radius is ¼ of the screen's **longer** side, about 7.6° off the camera axis. Beyond it, objects are larger than true, by up to about 3.5% at the edge midpoints (see C-3). | Perspective stretches objects away from the centre, so no perspective camera can keep every off-axis object within 1%. Inside the circle, tests confirm 1%. A separate test bounds the edge stretch. | See C-3. |
+| I-011 | **Framing:** a key object fills 30% of the screen width when it is "in view". The zoom range ends when the Planck length, or the 8.8 × 10²⁶ m observable universe, fills 30% (D-006, Range). The D-129 tour timings depend on this value. | This makes both ends of the range consistent with every other stop. | Change `FRAMING_FRACTION` in `src/scale/constants.ts`. |
 | I-012 | Autoplay easing slows the zoom to half speed within about ±0.35 decades of a key object. Fly-to lasts between 1.2 and 6 s (distance ÷ 4 decades per second). Objects fade in from 2 to 6 px, and fade out between 40× and 200× the screen width. | These are the D-125, D-126 and D-127 wording made concrete. Driven-controller tests confirm the D-129 tour lengths still hold: about 3 min outward, about 3 min 50 s inward, and about 1 min 50 s in the gap. | Constants in `src/scale/zoom.ts` and `src/scale/view.ts`. |
 | I-013 | In reduced-motion mode, the journey tape and "Back to path" jump straight to the target behind a 300 ms fade, while the tape marker glides for 600 ms (D-127). **The autoplay tour still zooms continuously in reduced-motion mode.** | D-127 covers travel to distant objects, not the tour. A continuous zoom has no sudden movement. | Disable or slow autoplay when reduced motion is on. |
 | I-014 | Objects more than 10,000 view widths from the focus are not drawn. | They are far off screen, and their positions would lose precision in the GPU's 32-bit floats (D-118, D-119). | `CULL_VIEW_UNITS` in `src/scene/CosmicCanvas.tsx`. |
+
+## Assets
+
+| ID | Choice | Why | To reverse |
+| --- | --- | --- | --- |
+| I-026 | The asset manifest (D-135) is `assets/manifest.json`. Each entry gives the licence, the credit line and a licence file shipped under `public/licenses/`. A unit test fails if an imported font package is missing from it. The first entry is the Inter typeface (OFL-1.1). | The independent review found that Inter shipped without a licence entry. The fuller manifest and the publishing block come with the Licensing and Attribution Manifest (document 15). | Change the format when document 15 is written. |
 
 ## Object dataset (D-113, until the Object Dataset Specification is written)
 
@@ -69,4 +77,5 @@ Each entry gives the choice, why it was made, and how to reverse it.
 
 - Journey-tape ticks for objects close in size sit within about 2 px of each other and are hard to tap. This is for the UI/UX Specification.
 - three.js prints a deprecation warning for `THREE.Clock`, which comes from @react-three/fiber.
-- The commit message of `T-002: Address independent review` cites D-120 for range-end framing. D-120 is "levels drawn"; the correct reference is I-011 above.
+- The commit message of `T-002: Address independent review` cites D-120 for range-end framing. D-120 is "levels drawn"; the correct reference is D-006 and I-011 above.
+- On narrow phone screens, object labels can be clipped at the left edge of the screen.
