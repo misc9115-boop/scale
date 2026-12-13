@@ -27,9 +27,12 @@ export interface ValidationResult {
 
 interface Measurement {
   value: number;
+  method?: string;
+  headline_reason?: string;
+  boundary: { type: string; explanation?: string };
   uncertainty: { type: string; amount?: number; plus?: number; minus?: number; min?: number; max?: number };
   variation?: { min: number; max: number };
-  source: { url?: string; citation: string };
+  source: { url?: string; citation: string; retrieved?: string };
 }
 
 export interface ObjectRecord {
@@ -41,7 +44,7 @@ export interface ObjectRecord {
   placement: { path: string; role: string; attached_to?: string };
   knowledge_status: string;
   size: { headline: Measurement; other_values?: Measurement[] };
-  review: { verification: string };
+  review: { verification: string; open_issues?: string[] };
 }
 
 // ajv-formats is published as CommonJS; its default export arrives in either shape.
@@ -177,6 +180,22 @@ export function validateDataset(dir: string): ValidationResult {
         );
       }
     });
+
+    // Details D-050, D-058 and D-064 ask for that are still missing.
+    const h = obj.size.headline;
+    const missing = [
+      h.method ? null : 'measurement method (D-050)',
+      h.source.retrieved ? null : 'date retrieved (D-050)',
+      h.boundary.explanation ? null : 'boundary explanation (D-058)',
+      h.headline_reason ? null : 'headline reason (D-064)',
+    ].filter((x): x is string => x !== null);
+    if (missing.length > 0) warnings.push({ file, message: `headline is missing: ${missing.join(', ')}` });
+    measurements.forEach((m, i) => {
+      if (/wikipedia|wikidata/i.test(m.source.citation)) {
+        warnings.push({ file, message: `${i === 0 ? 'headline' : `other_values[${i - 1}]`}: citation passes through Wikipedia or Wikidata; cite the primary source (D-063)` });
+      }
+    });
+    for (const issue of obj.review.open_issues ?? []) warnings.push({ file, message: `open issue: ${issue}` });
 
     if (obj.review.verification !== 'verified-official-page') {
       warnings.push({ file, message: `headline is ${obj.review.verification}; verify before release` });

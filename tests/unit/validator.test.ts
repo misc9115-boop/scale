@@ -12,8 +12,10 @@ const measurement = (value: number, extra: Obj = {}): Obj => ({
   unit: 'm',
   definition: 'diameter',
   uncertainty: { type: 'plus-minus', amount: value / 100 },
+  method: 'test method',
+  headline_reason: 'test reason',
   boundary: { type: 'Sharp', explanation: 'test' },
-  source: { citation: 'Test source', tier: 1 },
+  source: { citation: 'Test source', tier: 1, retrieved: '2026-12-13' },
   ...extra,
 });
 
@@ -67,14 +69,14 @@ describe('dataset validator (D-072)', () => {
   it('rejects Wikipedia and Wikidata as cited sources (D-063)', () => {
     const o = object('a', 1);
     (o.size as { headline: Obj }).headline = measurement(1, {
-      source: { citation: 'x', tier: 1, url: 'https://en.wikipedia.org/wiki/Earth' },
+      source: { citation: 'x', tier: 1, retrieved: '2026-12-13', url: 'https://en.wikipedia.org/wiki/Earth' },
     });
     expect(errorsOf(o).join()).toMatch(/may not be cited/);
   });
 
   it('requires a justification for tier 2 sources (D-063)', () => {
     const o = object('a', 1);
-    (o.size as { headline: Obj }).headline = measurement(1, { source: { citation: 'x', tier: 2 } });
+    (o.size as { headline: Obj }).headline = measurement(1, { source: { citation: 'x', tier: 2, retrieved: '2026-12-13' } });
     expect(errorsOf(o).join()).toMatch(/tier_justification/);
   });
 
@@ -116,6 +118,26 @@ describe('dataset validator (D-072)', () => {
     const r = validateDataset(dataset(o));
     expect(r.errors).toEqual([]);
     expect(r.warnings).toHaveLength(2);
+  });
+
+  it('warns about missing record details, Wikipedia in citations and open issues', () => {
+    const o = object('a', 1, {
+      review: { last_checked: '2026-12-13', checker: 't', verification: 'verified-official-page', open_issues: ['x'] },
+    });
+    (o.size as { headline: Obj }).headline = {
+      value: 1,
+      unit: 'm',
+      definition: 'd',
+      uncertainty: { type: 'upper-limit' },
+      boundary: { type: 'Unknown' },
+      source: { citation: 'as given on Wikipedia', tier: 1 },
+    };
+    const r = validateDataset(dataset(o));
+    expect(r.errors).toEqual([]);
+    const text = r.warnings.map((w) => w.message).join('\n');
+    expect(text).toMatch(/method.*date retrieved.*boundary explanation.*headline reason/);
+    expect(text).toMatch(/passes through Wikipedia/);
+    expect(text).toMatch(/open issue: x/);
   });
 
   it('rejects unknown fields', () => {
