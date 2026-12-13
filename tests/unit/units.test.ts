@@ -28,8 +28,18 @@ describe('formatHuman', () => {
     expect(formatHuman(8.4e-16).text).toBe('840 am');
     expect(formatHuman(1.6e-35).text).toBe('1.6 × 10⁻³⁵ m');
   });
-  it('uses kilometres up to a million km', () => {
+  it('uses kilometres up to 10 million km', () => {
     expect(formatHuman(1.2742e7).text).toBe('12,700 km');
+    expect(formatHuman(1.39e9).text).toBe('1,390,000 km');
+  });
+  it('moves up a prefix instead of showing 1,000', () => {
+    expect(formatHuman(999.9).text).toBe('1 km');
+    expect(formatHuman(9.9996e-7).text).toBe('1 µm');
+  });
+  it('shows a dash for invalid lengths instead of hiding them as zero', () => {
+    expect(formatHuman(-1).text).toBe('—');
+    expect(formatHuman(Number.NaN).text).toBe('—');
+    expect(formatScientific(0)).toBe('—');
   });
   it('uses au, then light-years at astronomical scales', () => {
     expect(formatHuman(AU_M).text).toBe('1 au');

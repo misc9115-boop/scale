@@ -1,5 +1,8 @@
+import { FRAMING_FRACTION } from './constants';
 import type { FrameTree } from './frames';
 import { smoothstep } from './view';
+
+export { FRAMING_FRACTION };
 
 /**
  * Camera focus along a path (D-014, D-125). Each path is a list of stops ordered from
@@ -14,9 +17,6 @@ export interface PathStop {
   readonly sizeM: number;
 }
 
-/** An object is "framed" when its size is this fraction of the view width. */
-export const FRAMING_FRACTION = 0.3;
-
 export interface PathFocus {
   /** Stop whose centre the focus is measured from. */
   anchorId: string;
@@ -24,6 +24,17 @@ export interface PathFocus {
   towardId: string | null;
   /** 0 = at the anchor, 1 = at the next stop. */
   weight: number;
+}
+
+/** Throws unless every stop has a positive, finite size and they ascend. */
+export function assertValidStops(stops: readonly PathStop[]): void {
+  if (stops.length === 0) throw new Error('A path needs at least one stop');
+  let previous = 0;
+  for (const s of stops) {
+    if (!(s.sizeM > 0) || !Number.isFinite(s.sizeM)) throw new Error(`Stop ${s.id} has an invalid size`);
+    if (s.sizeM < previous) throw new Error(`Stops must ascend by size (at ${s.id})`);
+    previous = s.sizeM;
+  }
 }
 
 export function pathFocus(stopsAscending: readonly PathStop[], logWidth: number): PathFocus {
@@ -37,7 +48,7 @@ export function pathFocus(stopsAscending: readonly PathStop[], logWidth: number)
     const la = Math.log10(a.sizeM);
     const lb = Math.log10(b.sizeM);
     if (target < lb) {
-      const t = (target - la) / (lb - la);
+      const t = lb > la ? (target - la) / (lb - la) : 1;
       // Hold still for the first and last 30% of the interval; glide in between.
       return { anchorId: a.id, towardId: b.id, weight: smoothstep((t - 0.3) / 0.4) };
     }
@@ -47,39 +58,39 @@ export function pathFocus(stopsAscending: readonly PathStop[], logWidth: number)
 }
 
 /**
- * Offset of the camera focus from the anchor, in metres. `override` is a side-trip object
- * the camera has flown to (D-127); `overrideWeight` blends towards it.
+ * Position of an object relative to the camera focus, in metres.
+ *
+ * On the path the focus is anchor + w·(toward − anchor). During a flight to a side trip
+ * (D-127) it blends towards the side-trip object with weight b. Each part is measured
+ * from a nearby object, never as the difference of two large vectors, so precision holds
+ * even when the side trip is in another galaxy (D-118).
  */
-export function focusOffsetM(
+export function positionFromFocusM(
   tree: FrameTree,
   focus: PathFocus,
   overrideId: string | null,
   overrideWeight: number,
-): [number, number, number] {
-  const out: [number, number, number] = [0, 0, 0];
-  if (focus.towardId && focus.weight > 0) {
-    const v = tree.vectorBetween(focus.anchorId, focus.towardId);
-    const k = focus.weight * (1 - overrideWeight);
-    out[0] += v[0] * k;
-    out[1] += v[1] * k;
-    out[2] += v[2] * k;
-  }
-  if (overrideId && overrideWeight > 0) {
-    const v = tree.vectorBetween(focus.anchorId, overrideId);
-    out[0] += v[0] * overrideWeight;
-    out[1] += v[1] * overrideWeight;
-    out[2] += v[2] * overrideWeight;
-  }
-  return out;
-}
-
-/** Position of an object relative to the camera focus, in metres. */
-export function positionFromFocusM(
-  tree: FrameTree,
-  anchorId: string,
-  focusOffset: readonly [number, number, number],
   objectId: string,
 ): [number, number, number] {
-  const v = tree.vectorBetween(anchorId, objectId);
-  return [v[0] - focusOffset[0], v[1] - focusOffset[1], v[2] - focusOffset[2]];
+  const b = overrideId ? Math.min(1, Math.max(0, overrideWeight)) : 0;
+  const out: [number, number, number] = [0, 0, 0];
+  if (b < 1) {
+    const v = tree.vectorBetween(focus.anchorId, objectId);
+    if (focus.towardId && focus.weight > 0) {
+      const t = tree.vectorBetween(focus.anchorId, focus.towardId);
+      v[0] -= focus.weight * t[0];
+      v[1] -= focus.weight * t[1];
+      v[2] -= focus.weight * t[2];
+    }
+    out[0] += (1 - b) * v[0];
+    out[1] += (1 - b) * v[1];
+    out[2] += (1 - b) * v[2];
+  }
+  if (b > 0 && overrideId) {
+    const v = tree.vectorBetween(overrideId, objectId);
+    out[0] += b * v[0];
+    out[1] += b * v[1];
+    out[2] += b * v[2];
+  }
+  return out;
 }

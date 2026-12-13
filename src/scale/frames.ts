@@ -1,6 +1,10 @@
 /**
  * Nested scale frames (D-118).
  *
+ * D-118 describes positions as "a local value plus a power of ten". A float64 already
+ * stores exactly that (a 53-bit mantissa and an exponent from 1e-308 to 1e308), so each
+ * offset is a plain float64 in metres. (Recorded as an inferred decision for the owner.)
+ *
  * Every object is placed relative to its parent by an offset in metres, stored as a
  * float64. A float64 easily holds any single value from 1e-35 to 1e27; precision is
  * lost only when very different magnitudes are added together. So the vector between
@@ -28,7 +32,10 @@ export class FrameTree {
       if (this.nodes.has(node.id)) throw new Error(`Duplicate frame id: ${node.id}`);
       this.nodes.set(node.id, node);
     }
+    const roots = [...this.nodes.values()].filter((n) => n.parentId === null);
+    if (roots.length !== 1) throw new Error(`A frame tree needs exactly one root, found ${roots.length}`);
     for (const node of this.nodes.values()) {
+      if (!node.offsetM.every(Number.isFinite)) throw new Error(`Frame ${node.id} has a non-finite offset`);
       if (node.parentId !== null && !this.nodes.has(node.parentId)) {
         throw new Error(`Frame ${node.id} has unknown parent ${node.parentId}`);
       }
@@ -85,8 +92,8 @@ export class FrameTree {
 
   /** Position of `id` relative to its ancestor `ancestorId`, in metres. */
   private offsetFromAncestor(id: string, ancestorId: string): [number, number, number] {
-    // Sum from the ancestor downwards (largest offsets first is not required for
-    // correctness, but summing small terms last keeps their digits).
+    // Only the lowest-common-ancestor step protects precision: below the ancestor the
+    // offsets are of the order of the two objects' separation, so nothing is swamped.
     const chain: FrameNode[] = [];
     let current = this.get(id);
     while (current.id !== ancestorId) {

@@ -38,7 +38,7 @@ export function toSignificant(value: number, sig: number): string {
 
 /** Scientific notation such as "1.6 × 10⁻³⁵ m". */
 export function formatScientific(metres: number, sig = 2): string {
-  if (!(metres > 0) || !Number.isFinite(metres)) return '0 m';
+  if (!(metres > 0) || !Number.isFinite(metres)) return '—';
   let exp = Math.floor(Math.log10(metres));
   let mantissa = metres / 10 ** exp;
   // Rounding can carry the mantissa to 10 (e.g. 9.96 → 10).
@@ -66,17 +66,22 @@ export function formatHuman(metres: number, sig = 3): HumanLength {
     const value = toSignificant(v, sig);
     return { value, unit, text: `${value} ${unit}` };
   };
-  if (!(metres > 0) || !Number.isFinite(metres)) return make(0, 'm');
+  if (!(metres > 0) || !Number.isFinite(metres)) return { value: '—', unit: '', text: '—' };
 
   if (metres < 1e-30) {
     // Below the smallest SI prefix: scientific notation is clearer.
     return { value: formatScientific(metres, sig).replace(/ m$/, ''), unit: 'm', text: formatScientific(metres, sig) };
   }
-  if (metres < 1e9) {
-    let chosen = SI_PREFIXES[0] as { exp: number; symbol: string };
-    for (const prefix of SI_PREFIXES) {
-      if (metres >= 10 ** prefix.exp) chosen = prefix;
-    }
+  if (metres < 1e10) {
+    // Kilometres continue up to 10 million km (Sun, Moon's orbit); then au.
+    let index = 0;
+    SI_PREFIXES.forEach((prefix, i) => {
+      if (metres >= 10 ** prefix.exp) index = i;
+    });
+    let chosen = SI_PREFIXES[index] as { exp: number; symbol: string };
+    // Rounding can reach 1000 (999.9 m → "1,000 m"): move up a prefix instead.
+    const next = SI_PREFIXES[index + 1];
+    if (next && chosen.exp < 3 && Number((metres / 10 ** chosen.exp).toPrecision(sig)) >= 1000) chosen = next;
     return make(metres / 10 ** chosen.exp, `${chosen.symbol}m`);
   }
   if (metres < 0.1 * LIGHT_YEAR_M) return make(metres / AU_M, 'au');

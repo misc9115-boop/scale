@@ -33,11 +33,29 @@ describe('FrameTree', () => {
     expect(v).toEqual([0.3, 0.4, 6.371e6 + 0.9]);
   });
 
-  it('rejects unknown parents and cycles', () => {
-    expect(() => new FrameTree([{ id: 'a', parentId: 'missing', offsetM: [0, 0, 0] }])).toThrow();
+  it('rejects a second root and non-finite offsets', () => {
     expect(
       () =>
         new FrameTree([
+          { id: 'a', parentId: null, offsetM: [0, 0, 0] },
+          { id: 'b', parentId: null, offsetM: [0, 0, 0] },
+        ]),
+    ).toThrow();
+    expect(() => new FrameTree([{ id: 'a', parentId: null, offsetM: [Number.NaN, 0, 0] }])).toThrow();
+  });
+
+  it('rejects unknown parents and cycles', () => {
+    expect(
+      () =>
+        new FrameTree([
+          { id: 'root', parentId: null, offsetM: [0, 0, 0] },
+          { id: 'a', parentId: 'missing', offsetM: [0, 0, 0] },
+        ]),
+    ).toThrow();
+    expect(
+      () =>
+        new FrameTree([
+          { id: 'root', parentId: null, offsetM: [0, 0, 0] },
           { id: 'a', parentId: 'b', offsetM: [0, 0, 0] },
           { id: 'b', parentId: 'a', offsetM: [0, 0, 0] },
         ]),

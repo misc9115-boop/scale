@@ -22,11 +22,14 @@ export const LIGHT_YEAR_M = 9_460_730_472_580_800;
 /** Parsec: 648 000/π au, exact by IAU 2015 Resolution B2. */
 export const PARSEC_M = (648_000 / Math.PI) * AU_M;
 
-/** log10 of the narrowest field of view: a little below the Planck length. */
-export const LOG_WIDTH_MIN = Math.log10(PLANCK_LENGTH_M) - 0.5;
+/** An object is "framed" when its size is this fraction of the view width. */
+export const FRAMING_FRACTION = 0.3;
 
-/** log10 of the widest field of view: a little beyond the observable universe. */
-export const LOG_WIDTH_MAX = Math.log10(OBSERVABLE_UNIVERSE_DIAMETER_M) + 0.3;
+/** log10 of the narrowest field of view: the Planck length framed (the inward end). */
+export const LOG_WIDTH_MIN = Math.log10(PLANCK_LENGTH_M / FRAMING_FRACTION);
+
+/** log10 of the widest field of view: the observable universe framed (the outward end). */
+export const LOG_WIDTH_MAX = Math.log10(OBSERVABLE_UNIVERSE_DIAMETER_M / FRAMING_FRACTION);
 
 /**
  * Base zoom rate in orders of magnitude per second (D-125, D-129).

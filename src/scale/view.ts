@@ -6,7 +6,9 @@ import { LOG_WIDTH_MAX, LOG_WIDTH_MIN } from './constants';
  * always has coordinates of order 1 and float32 on the GPU keeps full precision.
  */
 
+/** Clamps to the zoom range. Not-a-number is a programming error and is rejected. */
 export function clampLogWidth(logWidth: number): number {
+  if (Number.isNaN(logWidth)) throw new Error('logWidth is NaN');
   return Math.min(LOG_WIDTH_MAX, Math.max(LOG_WIDTH_MIN, logWidth));
 }
 
@@ -28,7 +30,7 @@ export function opacityForPixelSize(diameterPx: number, viewportWidthPx: number)
   const fadeInEnd = 6;
   const fadeOutStart = 40 * viewportWidthPx;
   const fadeOutEnd = 200 * viewportWidthPx;
-  if (diameterPx <= fadeInStart || diameterPx >= fadeOutEnd) return 0;
+  if (!(diameterPx > fadeInStart) || diameterPx >= fadeOutEnd) return 0; // also rejects NaN
   if (diameterPx < fadeInEnd) return smoothstep((diameterPx - fadeInStart) / (fadeInEnd - fadeInStart));
   if (diameterPx > fadeOutStart) {
     const t = Math.log(diameterPx / fadeOutStart) / Math.log(fadeOutEnd / fadeOutStart);
