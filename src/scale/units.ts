@@ -85,17 +85,21 @@ export function formatHuman(metres: number, sig = 3): HumanLength {
     return make(metres / 10 ** chosen.exp, `${chosen.symbol}m`);
   }
   if (metres < 0.1 * LIGHT_YEAR_M) return make(metres / AU_M, 'au');
-  if (metres < 1e6 * LIGHT_YEAR_M) return make(metres / LIGHT_YEAR_M, 'ly');
-  if (metres < 1e9 * LIGHT_YEAR_M) return make(metres / (1e6 * LIGHT_YEAR_M), 'million ly');
+  // Choose the band from the rounded value, so 999,999.9 ly reads "1 million ly",
+  // not "1,000,000 ly".
+  const ly = Number((metres / LIGHT_YEAR_M).toPrecision(sig));
+  if (ly < 1e6) return make(metres / LIGHT_YEAR_M, 'ly');
+  if (ly < 1e9) return make(metres / (1e6 * LIGHT_YEAR_M), 'million ly');
   return make(metres / (1e9 * LIGHT_YEAR_M), 'billion ly');
 }
 
 /** Parsec equivalent, shown alongside light-years at astronomical scales (D-036). */
 export function formatParsecs(metres: number, sig = 3): string {
-  const pc = metres / PARSEC_M;
-  if (pc >= 1e6) return `${toSignificant(pc / 1e6, sig)} Mpc`;
-  if (pc >= 1e3) return `${toSignificant(pc / 1e3, sig)} kpc`;
-  return `${toSignificant(pc, sig)} pc`;
+  const pc = Number((metres / PARSEC_M).toPrecision(sig));
+  const exact = metres / PARSEC_M;
+  if (pc >= 1e6) return `${toSignificant(exact / 1e6, sig)} Mpc`;
+  if (pc >= 1e3) return `${toSignificant(exact / 1e3, sig)} kpc`;
+  return `${toSignificant(exact, sig)} pc`;
 }
 
 /** A "nice" scale-bar length (1, 2 or 5 × 10ⁿ m) no longer than maxMetres. */

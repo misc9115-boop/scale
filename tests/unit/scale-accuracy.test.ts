@@ -2,7 +2,7 @@ import { PerspectiveCamera, Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { configureCamera, focusPlaneBasis } from '../../src/scale/camera';
 import { FRAMING_FRACTION, LOG_WIDTH_MAX, LOG_WIDTH_MIN, PLANCK_LENGTH_M } from '../../src/scale/constants';
-import { pathFocus, positionFromFocusM } from '../../src/scale/focus';
+import { framedLogWidth, pathFocus, positionFromFocusM } from '../../src/scale/focus';
 import { FrameTree } from '../../src/scale/frames';
 import { metresToPixels, metresToView } from '../../src/scale/view';
 
@@ -84,14 +84,14 @@ describe('scale accuracy of spheres (D-121)', () => {
       expect(checks).toBeGreaterThan(150);
     });
 
-    it(`objects within a quarter of the screen width of the centre are within 1% (${w}×${h})`, () => {
-      // Inferred interpretation of D-121 (pending owner review): perspective stretches
-      // off-axis objects, so the 1% guarantee covers a circle of radius ¼ of the screen
-      // width around the centre (about 7.6° off axis with a 30° horizontal field of view).
+    it(`objects within a quarter of the longer side of the centre are within 1% (${w}×${h})`, () => {
+      // Inferred interpretation of D-121 (I-010, pending owner review): perspective
+      // stretches off-axis objects, so the 1% guarantee covers a circle around the centre
+      // whose radius is ¼ of the screen's longer side (about 7.6° off axis).
       const camera = new PerspectiveCamera();
       configureCamera(camera, w / h);
       const { right, up } = focusPlaneBasis();
-      const radiusView = 0.25; // the focus plane is 1 view unit wide
+      const radiusView = (0.25 * Math.max(w, h)) / w; // the focus plane is 1 view unit wide
       for (let k = 0; k < 8; k += 1) {
         const a = (k * Math.PI) / 4;
         const centre = right
@@ -103,6 +103,25 @@ describe('scale accuracy of spheres (D-121)', () => {
         expect(Math.abs(width - expectedPx) / expectedPx).toBeLessThan(0.01);
         expect(Math.abs(height - expectedPx) / expectedPx).toBeLessThan(0.01);
       }
+    });
+  }
+
+  for (const [w, h] of VIEWPORTS) {
+    it(`edge stretch is bounded on every screen shape (${w}×${h})`, () => {
+      // Documents the off-axis limit honestly: at the midpoint of the longer edge, a small
+      // sphere appears at most about 3.5% too large along the radial direction.
+      const camera = new PerspectiveCamera();
+      configureCamera(camera, w / h);
+      const { right, up } = focusPlaneBasis();
+      const landscape = w >= h;
+      const halfView = landscape ? 0.5 : (0.5 * h) / w;
+      const centre = (landscape ? right : up).clone().multiplyScalar(halfView * 0.98);
+      const expectedPx = 0.02 * w;
+      const { width, height } = sphereExtentPx(camera, centre, 0.01, w, h);
+      const radial = landscape ? width : height;
+      const stretch = radial / expectedPx - 1;
+      expect(stretch).toBeGreaterThan(0.02);
+      expect(stretch).toBeLessThan(0.036);
     });
   }
 
@@ -145,7 +164,7 @@ describe('full pipeline at the extremes of the range (D-118, D-121)', () => {
       const camera = new PerspectiveCamera();
       configureCamera(camera, w / h);
       for (const { id, sizeM } of stops) {
-        const logWidth = Math.log10(sizeM / FRAMING_FRACTION);
+        const logWidth = framedLogWidth(sizeM);
         const focus = pathFocus(stops, logWidth);
         const m = positionFromFocusM(tree, focus, null, 0, id);
         const centre = new Vector3(metresToView(m[0], logWidth), metresToView(m[1], logWidth), metresToView(m[2], logWidth));
@@ -157,6 +176,33 @@ describe('full pipeline at the extremes of the range (D-118, D-121)', () => {
       }
     });
   }
+
+  it('places both stops exactly while the focus glides between them, at every decade', () => {
+    let checked = 0;
+    for (let i = 0; i < stops.length - 1; i += 1) {
+      const a = stops[i] as { id: string; sizeM: number };
+      const b = stops[i + 1] as { id: string; sizeM: number };
+      const ab = tree.vectorBetween(a.id, b.id);
+      const abLength = Math.hypot(...ab);
+      for (const t of [0.35, 0.5, 0.65]) {
+        const logWidth = framedLogWidth(a.sizeM) + t * (framedLogWidth(b.sizeM) - framedLogWidth(a.sizeM));
+        const focus = pathFocus(stops, logWidth);
+        expect(focus.towardId).toBe(b.id);
+        expect(focus.weight).toBeGreaterThan(0);
+        const pa = positionFromFocusM(tree, focus, null, 0, a.id);
+        const pb = positionFromFocusM(tree, focus, null, 0, b.id);
+        for (let k = 0; k < 3; k += 1) {
+          // The focus sits on the segment from a to b, a fraction `weight` of the way.
+          expect(Math.abs(pa[k] + focus.weight * (ab[k] as number))).toBeLessThan(1e-12 * abLength);
+          expect(Math.abs(pb[k] - (1 - focus.weight) * (ab[k] as number))).toBeLessThan(1e-12 * abLength);
+          // In view units the positions stay finite and exact enough for float32.
+          expect(Number.isFinite(metresToView(pb[k] as number, logWidth))).toBe(true);
+        }
+        checked += 1;
+      }
+    }
+    expect(checked).toBe(3 * (stops.length - 1));
+  });
 
   it('keeps a Planck-scale offset exact while focused deep inside the tree', () => {
     const logWidth = Math.log10(PLANCK_LENGTH_M / FRAMING_FRACTION);

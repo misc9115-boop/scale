@@ -7,25 +7,39 @@ import { PerspectiveCamera, Vector3 } from 'three';
  */
 
 /**
- * Horizontal field of view, fixed for every screen shape. A narrow lens keeps
- * perspective small enough for the 1% scale rule (D-121): a sphere framed at 30% of the
- * width at the centre appears 0.3% too wide; in the central half of the screen any
- * object is within 1%. Towards the screen edges perspective stretches objects radially
- * by up to about 3.5% (recorded as an inferred decision for the owner).
+ * Field of view: the wider of the two screen directions always spans 30°. Landscape
+ * screens therefore have a 30° horizontal view, and portrait screens a 30° vertical view.
+ * Capping the wider direction bounds perspective stretch on every screen shape.
+ *
+ * Measured by tests (D-121):
+ * - Within a circle around the centre whose radius is a quarter of the screen's longer
+ *   side, every object is within 1% of its true size. A sphere framed at 30% of the
+ *   width at the centre appears 0.3% too wide.
+ * - Towards the edges, perspective stretches objects radially, by up to about 3.5% at the
+ *   midpoint of the longer edge and more in the corners.
+ * A perspective camera is needed for the 3D depth and parallax of D-033, so it cannot be
+ * exact everywhere. This conflict is recorded for the owner in docs/inferred-decisions.md.
  */
-export const HORIZONTAL_FOV_DEG = 30;
+export const MAX_FOV_DEG = 30;
 /** Tilt of the viewing direction away from straight down, for depth and parallax. */
 export const CAMERA_TILT_DEG = 28;
 
-/** Distance at which the horizontal width of the focus plane equals 1 view unit. */
-export function focusDistance(horizontalFovDeg = HORIZONTAL_FOV_DEG): number {
-  return 0.5 / Math.tan((horizontalFovDeg * Math.PI) / 360);
+const tanHalf = (deg: number) => Math.tan((deg * Math.PI) / 360);
+const fromTanHalf = (t: number) => (2 * Math.atan(t) * 180) / Math.PI;
+
+/** Horizontal field of view for a screen shape (width ÷ height). */
+export function horizontalFovDeg(aspect: number): number {
+  return aspect >= 1 ? MAX_FOV_DEG : fromTanHalf(tanHalf(MAX_FOV_DEG) * aspect);
 }
 
 /** Vertical field of view (what three.js expects) for a screen shape. */
-export function verticalFovDeg(aspect: number, horizontalFovDeg = HORIZONTAL_FOV_DEG): number {
-  const tanHalfH = Math.tan((horizontalFovDeg * Math.PI) / 360);
-  return (2 * Math.atan(tanHalfH / aspect) * 180) / Math.PI;
+export function verticalFovDeg(aspect: number): number {
+  return aspect >= 1 ? fromTanHalf(tanHalf(MAX_FOV_DEG) / aspect) : MAX_FOV_DEG;
+}
+
+/** Distance at which the focus plane is exactly 1 view unit wide (the screen width). */
+export function focusDistance(aspect: number): number {
+  return 0.5 / tanHalf(horizontalFovDeg(aspect));
 }
 
 /** Unit vector from the focus to the camera. */
@@ -35,7 +49,8 @@ export function viewDirection(tiltDeg = CAMERA_TILT_DEG): Vector3 {
 }
 
 export function configureCamera(camera: PerspectiveCamera, aspect: number): void {
-  const d = focusDistance();
+  if (!(aspect > 0) || !Number.isFinite(aspect)) throw new Error(`Invalid aspect ratio: ${aspect}`);
+  const d = focusDistance(aspect);
   camera.fov = verticalFovDeg(aspect);
   camera.aspect = aspect;
   camera.near = d * 1e-4;

@@ -3,7 +3,7 @@
  * Exact values are definitions; measured values carry their source.
  */
 
-/** Planck length, CODATA 2018 recommended value (relative standard uncertainty 1.1e-5). */
+/** Planck length, CODATA 2022 recommended value (unchanged from 2018; relative standard uncertainty 1.1e-5). */
 export const PLANCK_LENGTH_M = 1.616255e-35;
 
 /**

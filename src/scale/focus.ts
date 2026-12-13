@@ -37,8 +37,15 @@ export function assertValidStops(stops: readonly PathStop[]): void {
   }
 }
 
+/** log10 of the view width at which an object of this size fills FRAMING_FRACTION of it. */
+export function framedLogWidth(sizeM: number): number {
+  if (!(sizeM > 0) || !Number.isFinite(sizeM)) throw new Error(`Invalid size: ${sizeM}`);
+  return Math.log10(sizeM / FRAMING_FRACTION);
+}
+
 export function pathFocus(stopsAscending: readonly PathStop[], logWidth: number): PathFocus {
   if (stopsAscending.length === 0) throw new Error('A path needs at least one stop');
+  if (!Number.isFinite(logWidth)) throw new Error(`Invalid log width: ${logWidth}`);
   const target = logWidth + Math.log10(FRAMING_FRACTION);
   const first = stopsAscending[0] as PathStop;
   if (target <= Math.log10(first.sizeM)) return { anchorId: first.id, towardId: null, weight: 0 };
@@ -72,6 +79,7 @@ export function positionFromFocusM(
   overrideWeight: number,
   objectId: string,
 ): [number, number, number] {
+  if (Number.isNaN(overrideWeight)) throw new Error('Invalid override weight: NaN');
   const b = overrideId ? Math.min(1, Math.max(0, overrideWeight)) : 0;
   const out: [number, number, number] = [0, 0, 0];
   if (b < 1) {

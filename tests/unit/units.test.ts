@@ -32,6 +32,12 @@ describe('formatHuman', () => {
     expect(formatHuman(1.2742e7).text).toBe('12,700 km');
     expect(formatHuman(1.39e9).text).toBe('1,390,000 km');
   });
+  it('moves up a band at the astronomical boundaries too', () => {
+    const LY = LIGHT_YEAR_M;
+    expect(formatHuman(999_999.9 * LY).text).toBe('1 million ly');
+    expect(formatHuman(999.9e6 * LY).text).toBe('1 billion ly');
+    expect(formatParsecs(999.9 * PARSEC_M)).toBe('1 kpc');
+  });
   it('moves up a prefix instead of showing 1,000', () => {
     expect(formatHuman(999.9).text).toBe('1 km');
     expect(formatHuman(9.9996e-7).text).toBe('1 µm');
