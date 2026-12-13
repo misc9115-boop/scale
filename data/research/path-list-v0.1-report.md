@@ -13,7 +13,7 @@ Written up by the lead agent from the research subagent's report on 2026-12-13. 
 3. **There are two candidate outer endpoints:** the CMB last-scattering surface (8.6e26 m) and the particle horizon (8.8e26 m). The approved range end is 8.8e26 m (the particle horizon).
 4. **The quark headline size is a diameter, 8.6e-19 m**, so that it matches the other entries. The limit that was actually published is on the radius, 4.3e-19 m (ZEUS 2016, arXiv:1604.01280, 95% CL).
 
-## Gap notes (draft, D-170: 3–4 notes)
+## Gap notes (draft, D-166: 3–4 notes)
 - **G1, at about 4 × 10⁻¹⁹ m: entering the unknown.** Quarks have no measured size; the only result is an upper limit. Source: ZEUS 2016, arXiv:1604.01280. Verified.
 - **G2, at about 10⁻²⁰ m: the deepest experimental reach.** These are LHC compositeness limits of about 9–36 TeV, from PDG 2024, "Searches for Quark and Lepton Compositeness". The TeV limits are verified. The conversion to metres (ħc/Λ ≈ 7e-21 to 2e-20 m) was derived by the agent and depends on the model, so it is good to an order of magnitude only.
 - **G3, at 10⁻³⁴ to 10⁻³⁵ m: where quantum gravity is expected to matter.** Source: Hossenfelder 2013, Living Rev. Relativity 16, 2 (arXiv:1203.6191). Verified.
