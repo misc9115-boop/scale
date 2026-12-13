@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { stringify } from 'yaml';
-import { embeddedHosts, leastSignificantPlace, rangeStep, significantDigits, validateDataset } from '../../scripts/data/validate';
+import { MIRROR_DOMAINS, embeddedHosts, leastSignificantPlace, rangeStep, significantDigits, validateDataset } from '../../scripts/data/validate';
 
 type Obj = Record<string, unknown>;
 
@@ -185,6 +185,24 @@ describe('dataset validator (D-072)', () => {
     }
   });
 
+  it('rejects Wikipedia mirrors and chapter sites (D-181, I-037)', () => {
+    const sources: { citation: string; tier: number; url?: string }[] = [
+      ...MIRROR_DOMAINS.map((d) => ({ citation: 'x', tier: 1, url: `https://${d}/en/Proton` })),
+      { citation: 'x', tier: 1, url: 'https://www.wikiwand.com./en/Proton' },
+      { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https://www.wikiwand.com/en/Proton' },
+      { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https%3A%2F%2Fdbpedia.org%2Fpage%2FProton' },
+      { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https://wiki%C2%ADwand.com&sa=D' },
+      { citation: 'x', tier: 1, url: 'https://sqid.toolforge.org/#/view?id=Q2225' },
+      { citation: 'Wikiwand, Proton article', tier: 1 },
+      { citation: 'DBpedia resource for Proton', tier: 1 },
+    ];
+    for (const source of sources) {
+      const o = object('a', 1);
+      (o.size as { headline: Obj }).headline = measurement(1, { source });
+      expect(errorsOf(o).join(), source.url ?? source.citation).toMatch(/D-181/);
+    }
+  });
+
   it('rejects source URLs longer than 2,048 characters', () => {
     const o = object('a', 1);
     (o.size as { headline: Obj }).headline = measurement(1, {
@@ -204,6 +222,10 @@ describe('dataset validator (D-072)', () => {
       'https://doi.org/10.1000/wikipedia.2020',
       'https://new.wikidata.organic.example.com/x',
       'https://w.wiki.example.org/x',
+      'https://mywiki2.org/x',
+      'https://thefreedictionary.com/proton',
+      'https://example.org/notes/wiki2.org-mirrors.txt',
+      'https://wikiwand.com.example.org/x',
       'https://example.org/files/wikipedia.org_dump.csv',
       'https://ui.adsabs.harvard.edu/abs/2018A%26A...612L...8L/abstract',
       'https://physics.nist.gov/cgi-bin/cuu/Value?rp%7Csearch_for=proton',

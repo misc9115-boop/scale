@@ -58,9 +58,37 @@ const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false }
 addFormats(ajv);
 const validateSchema = ajv.compile(schema);
 
-/** Hosts that may be used to find sources but never cited (D-063), w.wiki short links included. */
-const BANNED_SOURCE_HOSTS = /(^|\.)(wikipedia\.(org|com)|wikidata\.org|wikimedia\.org|w\.wiki)$/i;
-const BANNED_SOURCE_WORDS = /wikipedia|wikidata|wikimedia/i;
+/**
+ * Sites that copy or serve Wikipedia and Wikidata content, and Wikipedia chapter sites (D-181).
+ * The list is I-037, chosen by the AI and pending owner review; it was not verified online.
+ */
+export const MIRROR_DOMAINS = [
+  'wikiwand.com',
+  'wiki2.org',
+  'wikizero.com',
+  'wikimili.com',
+  'encyclopedia.thefreedictionary.com',
+  'dbpedia.org',
+  'wikipedia.de',
+  'toolforge.org',
+  'wmflabs.org',
+  'wmcloud.org',
+] as const;
+const escapeDomain = (d: string) => d.replace(/\./g, '\\.');
+const MIRRORS = MIRROR_DOMAINS.map(escapeDomain).join('|');
+
+/** Hosts that may be used to find sources but never cited (D-063, D-181), w.wiki short links included. */
+const BANNED_SOURCE_HOSTS = new RegExp(`(^|\\.)(wikipedia\\.(org|com)|wikidata\\.org|wikimedia\\.org|w\\.wiki|${MIRRORS})$`, 'i');
+/**
+ * Banned names anywhere in a decoded URL. A name must end the host: it may not be followed by
+ * more host characters (wikipedia.organic.example is fine). Mirror names also may not follow
+ * other host characters, so mywiki2.org is fine.
+ */
+const BANNED_IN_TEXT = new RegExp(
+  `(wikipedia\\.(org|com)|wikidata\\.org|wikimedia\\.org|\\bw\\.wiki|(?<![a-z0-9_-])(${MIRRORS}))\\.?(?![a-z0-9_-]|\\.[a-z0-9])`,
+  'i',
+);
+const BANNED_SOURCE_WORDS = /wikipedia|wikidata|wikimedia|wikiwand|wikimili|wikizero|dbpedia|\bwiki2\b|\btoolforge\b|\bwmflabs\b|\bwmcloud\b/i;
 
 /**
  * Host names of every URL embedded in a text, as the WHATWG URL parser reads them. A URL
@@ -213,10 +241,10 @@ export function validateDataset(dir: string): ValidationResult {
       }
       if (u.type === 'not-quantified') warnings.push({ file, message: `${where}: uncertainty not yet quantified` });
 
-      // D-063: Wikipedia and Wikidata are pointers, never sources.
+      // D-063: Wikipedia and Wikidata are pointers, never sources; nor are their mirrors (D-181).
       if (m.source.url) {
         const host = URL.canParse(m.source.url) ? new URL(m.source.url).hostname.replace(/\.$/, '') : '';
-        check(!BANNED_SOURCE_HOSTS.test(host), `${where}: ${host} may not be cited as a source (D-063)`);
+        check(!BANNED_SOURCE_HOSTS.test(host), `${where}: ${host} may not be cited as a source (D-063, D-181)`);
         // Also catch Wikipedia pages behind archives or redirects (web.archive.org/…/wikipedia.org/…).
         // Decode percent-escapes byte by byte until nothing changes, so any depth of encoding and
         // invalid UTF-8 cannot hide the name. Each pass that changes the text shortens it, so the
@@ -235,11 +263,10 @@ export function validateDataset(dir: string): ValidationResult {
         }
         // URL parsers read a backslash as a slash, ideographic and full-width full stops as
         // dots, compatibility characters (ｗ, ⓦ) as their plain forms, and drop tabs, line
-        // breaks and invisible characters, so do the same here. The name must end the host:
-        // it may not be followed by more host characters (wikipedia.organic.example is fine).
+        // breaks and invisible characters, so do the same here (see BANNED_IN_TEXT).
         const leadsToWikipedia = readings.some(
           (r) =>
-            /(wikipedia\.(org|com)|wikidata\.org|wikimedia\.org|\bw\.wiki)\.?(?![a-z0-9_-]|\.[a-z0-9])/i.test(
+            BANNED_IN_TEXT.test(
               r
                 .normalize('NFKC')
                 .replace(/[\t\n\r]/g, '')
@@ -250,12 +277,12 @@ export function validateDataset(dir: string): ValidationResult {
         );
         check(
           !leadsToWikipedia,
-          `${where}: the source URL leads to Wikipedia or Wikidata, which may not be cited (D-063)`,
+          `${where}: the source URL leads to Wikipedia, Wikidata or a mirror of them, which may not be cited (D-063, D-181)`,
         );
       }
       check(
         !BANNED_SOURCE_WORDS.test(m.source.citation),
-        `${where}: the citation names Wikipedia or Wikidata, which may not be cited (D-063); cite the primary source`,
+        `${where}: the citation names Wikipedia, Wikidata or a mirror of them, which may not be cited (D-063, D-181); cite the primary source`,
       );
 
       // D-066: no more digits than the uncertainty supports (I-025, I-028).
