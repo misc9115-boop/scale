@@ -44,6 +44,17 @@ Each entry gives the choice, why it was made, and how to reverse it.
 | I-013 | In reduced-motion mode, the journey tape and "Back to path" jump straight to the target behind a 300 ms fade, while the tape marker glides for 600 ms (D-127). **The autoplay tour still zooms continuously in reduced-motion mode.** | D-127 covers travel to distant objects, not the tour. A continuous zoom has no sudden movement. | Disable or slow autoplay when reduced motion is on. |
 | I-014 | Objects more than 10,000 view widths from the focus are not drawn. | They are far off screen, and their positions would lose precision in the GPU's 32-bit floats (D-118, D-119). | `CULL_VIEW_UNITS` in `src/scene/CosmicCanvas.tsx`. |
 
+## Object dataset (D-113, until the Object Dataset Specification is written)
+
+| ID | Choice | Why | To reverse |
+| --- | --- | --- | --- |
+| I-020 | Each object is a YAML file, `data/objects/<id>.yaml`, checked against `data/schema/object.schema.json`. | D-113 allows YAML or JSON. YAML is easier for people to read and review. | Convert to JSON. The schema stays the same. |
+| I-021 | The Planck length uses a third kind, `scale-marker`, alongside D-046's "individual" and "representative type". It must have the knowledge status "Theoretical scale". | The Planck length is not an object, so neither D-046 kind fits it. D-054 already names markers. | Remove the kind and handle markers some other way. |
+| I-022 | An uncertainty can be marked `not-quantified` (with a note) until it has been researched. The validator warns about it but does not fail. | Several draft values have no published uncertainty yet. Making one up would break the rules. | Make it an error before release. |
+| I-023 | Each value records how it was checked: `verified-official-page`, `pointer-only` or `unverified-memory`. Anything below verified produces a warning. | D-068 asks for a last-checked date and checker. The grade shows what is still to do. | — |
+| I-024 | `placement` (path, role, the stop a side trip branches from) is kept separate from `part_of`. | A side trip is not always part of the stop it branches from. For example, a red blood cell is not part of a skin cell. | — |
+| I-025 | Precision rule (D-066): a value may show at most one digit finer than the leading digit of its ± uncertainty. In other words, up to two uncertainty digits, as CODATA does. | This is the usual metrology convention. | Change `uncertaintyStep` in `scripts/data/validate.ts`. |
+
 ## Path list (D-165, approved in advance by D-176)
 
 | ID | Choice | Why | To reverse |
