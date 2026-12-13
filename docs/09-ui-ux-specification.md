@@ -1,7 +1,9 @@
 # 9. UI/UX Specification
 
 **Status: draft for owner approval (D-154, D-157 step 1, D-162). All 24 questions in
-section 12 are answered: the owner accepted every recommendation on 2026-12-13 (D-188).**
+section 12 are answered: the owner accepted every recommendation on 2026-12-13 (D-188).
+Some details of the full recommendations were not in the summary the owner saw; they await
+the owner's confirmation (see section 12).**
 This document collects everything decided about what users see and do.
 
 How to read it:
@@ -9,9 +11,10 @@ How to read it:
 - **Approved** statements cite the decision that settled them (D-xxx).
 - **Prototype** statements describe what the build step 2 code does today. They are not
   decisions. A few are recorded as inferred decisions (I-xxx in `inferred-decisions.md`,
-  pending owner review) and cited where they are; most are not recorded at all. All of
-  them can change with the answers in section 12.
-- **Decided (D-188)** items point to a numbered question (UX-Q-nn) in section 12. Each
+  pending owner review) and cited where they are; most are not recorded at all. Where a
+  D-188 answer differs (for example parsecs in the readout, the 72% panels, 10–11 px
+  text, cool-grey graphics), the prototype is to be changed.
+- **Approved (D-188)** items point to a numbered question (UX-Q-nn) in section 12. Each
   question lists the options that were offered; the owner accepted the recommended option
   of every question (D-188).
 
@@ -50,8 +53,8 @@ Scientific Accuracy Standards (D-071).
 | Theme | Approved | Dark interface only (D-089). |
 | Language | Approved | English for Version 1.0; texts are stored so they can be translated later (D-048). |
 | Name | Approved | "Cosmic Scale" is the working name; a name and trademark search comes before public launch (D-148). |
-| Panel layout switch | Decided (D-188) | Where the info panel changes from a side panel to a bottom sheet (D-038). See UX-Q-01. |
-| Devices without WebGL 2 | Decided (D-188) | See UX-Q-22. |
+| Panel layout switch | Approved (D-188) | Where the info panel changes from a side panel to a bottom sheet (D-038). See UX-Q-01. |
+| Devices without WebGL 2 | Approved (D-188) | See UX-Q-22. |
 
 **Input (approved):** free zoom by scroll wheel, pinch and keys (D-031). The viewing angle
 is fixed by the path; users cannot rotate the camera (D-033).
@@ -66,7 +69,7 @@ is fixed by the path; users cannot rotate the camera (D-033).
 - On-screen "Zoom in" and "Zoom out" buttons step by 0.5 decades. D-031 does not mention
   buttons; they give pointer and touch users a way to zoom without scrolling or pinching.
 
-**Decided (D-188):** whether users can drag to move the view sideways (UX-Q-11).
+**Approved (D-188):** no dragging to move the view sideways (UX-Q-11).
 
 ## 3. Screen layout
 
@@ -98,7 +101,7 @@ Elements the overlay must contain (approved):
 | A way to choose between inward paths, once more than one exists (Version 1.0 has one) | D-014, D-019 |
 | A way to reach the About page and the glossary page | D-073, D-078 |
 
-**Decided (D-188):** the final position of each region (UX-Q-02), where the toggles and settings live
+**Approved (D-188):** the final position of each region (UX-Q-02), where the toggles and settings live
 (UX-Q-03), and how users reach the pages (UX-Q-04).
 
 ## 4. Scale indicators
@@ -118,7 +121,7 @@ Elements the overlay must contain (approved):
     (I-035).
   - From 0.1 light-year up, the parsec equivalent (pc, kpc, Mpc) follows on the plain
     line, for example "4.24 ly · 1.3 pc".
-- **Decided (D-188):** whether the plain line and the parsecs stay in the readout (UX-Q-05).
+- **Approved (D-188):** the plain line stays; parsecs move to the info panel (UX-Q-05).
 
 ### 4.2 Scale bar
 
@@ -158,7 +161,7 @@ Elements the overlay must contain (approved):
 - **Prototype (I-032, I-034):** side trips get a hotspot whenever they are visible, up to
   1.6 screen widths across. Flights follow the van Wijk and Nuij (2003) zoom-and-pan path.
   A "Back to path" button appears whenever the view is off the path.
-- **Decided (D-188):** hotspot appearance (UX-Q-10).
+- **Approved (D-188):** hotspot appearance (UX-Q-10).
 
 ### 5.3 Appearing, disappearing and changing representation
 
@@ -170,7 +173,7 @@ Elements the overlay must contain (approved):
   inward path, so they should be brief and unobtrusive.
 - **Prototype (I-012):** fade in from 2 to 6 px; fade out between 40× and 200× the screen
   width.
-- **Decided (D-188):** how the provenance notice looks and how long it stays (UX-Q-09).
+- **Approved (D-188):** how the provenance notice looks and how long it stays (UX-Q-09).
 
 ### 5.4 Knowledge status and provenance in the scene
 
@@ -183,7 +186,7 @@ Elements the overlay must contain (approved):
   - Generated star and galaxy fill is visibly labelled as generated (D-029).
   - Atoms are shown as electron probability clouds; Bohr and other models only when
     clearly labelled as simplified or historical (D-040).
-- **Decided (D-188):** what the distinct treatment and labels look like (UX-Q-07).
+- **Approved (D-188):** what the distinct treatment and labels look like (UX-Q-07).
 
 ### 5.5 The unknown gap and the horizon
 
@@ -240,7 +243,7 @@ Elements the overlay must contain (approved):
   - The focus holds on each stop for the first and last 30% of the interval between stops
     and glides between them on a smoothstep curve (I-033).
   - In reduced-motion mode the autoplay tour still zooms continuously (I-013).
-- **Decided (D-188):** whether the info panel pauses autoplay (UX-Q-12).
+- **Approved (D-188):** opening the info panel pauses autoplay (UX-Q-12).
 
 ## 7. Info panel
 
@@ -248,7 +251,7 @@ Elements the overlay must contain (approved):
 
 - **Approved:** a side panel on desktop and a bottom sheet on phones; the scene stays
   visible (D-038).
-- **Decided (D-188):** the switch point (UX-Q-01), what opens the panel (UX-Q-12), and the bottom
+- **Approved (D-188):** the switch point (UX-Q-01), what opens the panel (UX-Q-12), and the bottom
   sheet's states (UX-Q-15).
 
 ### 7.2 Content
@@ -283,7 +286,7 @@ honestly: AI-researched and owner-approved, not expert-reviewed (D-073, D-067).
 
 **Approved:** the last-checked date and checker are not shown (D-068).
 
-- **Decided (D-188):** the form of the level switch (UX-Q-13) and where sharing sits (UX-Q-19).
+- **Approved (D-188):** the form of the level switch (UX-Q-13) and where sharing sits (UX-Q-19).
 
 ## 8. Comparison mode
 
@@ -298,7 +301,7 @@ honestly: AI-researched and owner-approved, not expert-reviewed (D-073, D-067).
   - Minimum and maximum range outlines appear in comparison mode, or when the user turns
     them on (D-042).
   - Each comparison has a link that reopens it (D-084).
-- **Decided (D-188):** the layout on phones and desktop (UX-Q-16).
+- **Approved (D-188):** the layout on phones and desktop (UX-Q-16).
 
 ## 9. Sound, narration and captions
 
@@ -307,22 +310,22 @@ honestly: AI-researched and owner-approved, not expert-reviewed (D-073, D-067).
     browsers require, with a visible pause/mute control (D-093).
   - Music is CC0 or CC BY only, credited in a credits file (D-101).
   - Tour narration is Kokoro-82M, pre-recorded, with captions (D-080, D-099).
-- **Decided (D-188):** caption placement and style (UX-Q-17), and which events make interface sounds
+- **Approved (D-188):** caption placement and style (UX-Q-17), and which events make interface sounds
   (UX-Q-18).
 
 ## 10. Other screens and states
 
 | Screen or state | Status | Specification |
 | --- | --- | --- |
-| First visit | Approved | A short, skippable cinematic opening that settles on the human, then light hints on how to zoom (D-045). Length and hint content are open (UX-Q-14). |
+| First visit | Approved | A short, skippable cinematic opening that settles on the human, then light hints on how to zoom (D-045). Length and skipping are decided (UX-Q-14, D-188); the hint wording is not decided yet. |
 | About page | Approved | States the AI assistance and the checking process (D-073). |
 | Glossary page | Approved | The full glossary (D-078). |
-| Credits | Approved in part | Music is credited in a credits file (D-101), and every third-party asset has a licence and credit entry in the manifest (D-114, D-135). Whether users see a credits page, and what it lists,: see UX-Q-04 (D-188). |
+| Credits | Approved in part | Music is credited in a credits file (D-101), and every third-party asset has a licence and credit entry in the manifest (D-114, D-135). Whether users see a credits page, and what it lists: see UX-Q-04 (D-188). |
 | Cosmological model | Approved in part | Planck 2018 ΛCDM is named in the app, and the Hubble tension is explained at advanced level (D-122). Where the model is named: see UX-Q-04 (D-188). |
 | Shareable links | Approved | Every view (scale, object or comparison) has a link that reopens exactly that view (D-084). The link format is document 8. |
 | Accounts | Approved | None; use is anonymous and preferences stay on the device (D-103). |
-| Loading | Decided (D-188) | UX-Q-23. |
-| Offline, image not cached | Decided (D-188) | UX-Q-24. |
+| Loading | Approved (D-188) | UX-Q-23. |
+| Offline, image not cached | Approved (D-188) | UX-Q-24. |
 | No WebGL 2 | Prototype | A plain page: "This browser or device does not support WebGL 2, which Cosmic Scale needs." What else it offers: see UX-Q-22 (D-188). |
 
 Not in Version 1.0: general search (D-081), favourites and history (D-085), interactive
@@ -392,7 +395,7 @@ At 80% opacity or more, every text colour used passes AA over any scene. See UX-
 - **Prototype:** 10 px for journey-tape labels; 11 px for small labels and the badge; 12 px
   for the scale bar and "Touring…"; 13 px for controls, object names and the plain
   readout; 22 px for the scientific readout (18 px on screens up to 600 px wide).
-- **Decided (D-188):** the type scale (UX-Q-05).
+- **Approved (D-188):** the type scale (UX-Q-05).
 
 ### 11.4 Lines, shapes and focus
 
@@ -409,8 +412,11 @@ At 80% opacity or more, every text colour used passes AA over any scene. See UX-
 
 ## 12. Questions answered by the owner (D-188)
 
-Each question lists the options offered. On 2026-12-13 the owner accepted the recommended
-option of every question (D-188); the accepted option is marked **Approved (D-188)**. "WCAG" means WCAG 2.2, which D-092 requires at Level AA.
+Each question lists the options offered. On 2026-12-13 the owner was shown a one-line
+summary of each recommendation, with a link to this text, and accepted them all (D-188). The
+accepted option is marked **Approved (D-188)**; the sentence after it is the reason given
+with the recommendation, not part of the decision. Details of the full text that the summary
+did not show are listed under D-188 in the decision log and await the owner's confirmation. "WCAG" means WCAG 2.2, which D-092 requires at Level AA.
 
 ### Layout
 
@@ -425,7 +431,7 @@ visible; a touch laptop or a landscape tablet has room for a side panel.
 controls and journey tape along the bottom; info panel on the right on desktop.
 (b) Journey tape vertical along one side, so it reads as "up and down" the scale.
 **Approved (D-188): (a).** A horizontal tape fits phones in portrait and keeps the right side
-free for the panel. (b) is worth a mock-up if the owner likes the idea.
+free for the panel.
 
 **UX-Q-03. Where do the toggles live? (D-030, D-042, D-074, D-091, D-094)**
 (a) One settings panel behind a gear button, holding the default level, reduced motion,

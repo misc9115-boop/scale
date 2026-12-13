@@ -324,7 +324,12 @@ Version 1.0 is built engine-first in small approved tasks. Every change passes a
 | D-185 | Benchmark devices (D-171) | Computer: Intel Core i5-6600K at 3.5 GHz with an NVIDIA GeForce GTX 1070. Phone: iPhone 14 Pro Max. These are the owner's own devices for the benchmarks of D-123 and D-124. This answers D-171 and resolves C-5. |
 | D-186 | Phone target coverage | The owner accepts that the iPhone 14 Pro Max (D-185) only partly tests the 30 fps target for mid-range phones from about 2021 (D-123). |
 | D-187 | Benchmark timing | The owner postpones the benchmark tooling and benchmark runs until later; no time was given. (Consequence, not part of the decision: D-157 puts the benchmarks in build step 2, so by D-157 and I-036, build step 3 waits for them unless the owner decides otherwise.) |
-| D-188 | UI/UX questions | The owner accepted the recommended option of all 24 questions in the UI/UX Specification draft (`09-ui-ux-specification.md`, section 12, UX-Q-01 to UX-Q-24). The answers are listed below and given in full there. |
+
+## Approved decisions — UI/UX (2026-12-13)
+
+| ID | Topic | Decision |
+| --- | --- | --- |
+| D-188 | UI/UX questions | The owner accepted the recommended option of all 24 questions in the UI/UX Specification draft (`09-ui-ux-specification.md`, section 12, UX-Q-01 to UX-Q-24). The owner was shown a one-line summary of each recommendation, with a link to the full text, and accepted them all. The answers are listed below. Details that were in the full text but not in the summary await the owner's confirmation. |
 
 ### UI/UX answers (D-188)
 
@@ -354,6 +359,30 @@ Version 1.0 is built engine-first in small approved tasks. Every change passes a
 | UX-Q-22 | Devices without WebGL 2 see a plain page that also suggests updating the browser and links to the About and glossary pages. |
 | UX-Q-23 | Loading shows a thin cyan progress line at the top, with "Loading" for screen readers; the opening starts when the scene is ready. |
 | UX-Q-24 | Offline, an object whose image is not cached is drawn without it, with the note "Image not available offline". |
+
+Details in the full text that the summary did not show (**awaiting the owner's confirmation**):
+
+- UX-Q-02: the info panel sits on the right on desktop.
+- UX-Q-03: the settings panel holds the default level, reduced motion, quality, observed / present-day and uncertainty outlines.
+- UX-Q-04: pages open over the paused scene; the Credits page is generated from the manifest.
+- UX-Q-05: 22 px for the scientific readout; the readout keeps its plain line.
+- UX-Q-06: #A7B0BE joins the palette as secondary text.
+- UX-Q-07: palette colours only.
+- UX-Q-08: every tick has at least a 24 × 24 px target.
+- UX-Q-09: the notice sits under the readout and is announced to screen readers.
+- UX-Q-10: at least a 24 × 24 px target; no pulse in reduced-motion mode.
+- UX-Q-12: tapping or clicking a label or object opens its panel.
+- UX-Q-13: the switch sits at the top of the panel; the first choice becomes the remembered default.
+- UX-Q-14: Escape also skips; hints disappear after the first zoom.
+- UX-Q-15: the peek state shows name, size and status.
+- UX-Q-16: largest object on the right; on phones the row scrolls sideways.
+- UX-Q-17: above the journey tape, on an 80% opaque near-black box, at most two lines.
+- UX-Q-18: the sounds are quiet.
+- UX-Q-19: "Share this view" in the menu.
+- UX-Q-20: the scene is hidden from screen readers; the announcement gives the field of view and the labelled objects; every object is reachable as a button on the tape and in the label list.
+- UX-Q-22: the page suggests updating the browser and links to the About and glossary pages.
+- UX-Q-23: the progress line is cyan; "Loading" for screen readers; the opening starts when the scene is ready.
+- UX-Q-24: the note reads "Image not available offline".
 
 ## Implications and notes — Conflict resolutions
 
