@@ -33,5 +33,6 @@ review:
   open_issues:
   - part_of places the marker inside the quark stop for positioning only; it is a theoretical scale, not
     a part (I-021).
-notes: The draft's kind 'marker' is now 'scale-marker', an approved kind (I-021). Unchanged from CODATA
-  2018. End of inward path after the unknown gap (~16.4 orders of magnitude below the quark radius limit).
+notes: The draft's kind 'marker' is now 'scale-marker', a kind added by I-021 (pending owner review).
+  Unchanged from CODATA 2018. End of inward path after the unknown gap (~16.4 orders of magnitude below
+  the quark radius limit).
