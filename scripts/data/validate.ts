@@ -59,7 +59,7 @@ addFormats(ajv);
 const validateSchema = ajv.compile(schema);
 
 /** Hosts that may be used to find sources but never cited (D-063), w.wiki short links included. */
-const BANNED_SOURCE_HOSTS = /(^|\.)(wikipedia\.org|wikidata\.org|wikimedia\.org|w\.wiki)$/i;
+const BANNED_SOURCE_HOSTS = /(^|\.)(wikipedia\.(org|com)|wikidata\.org|wikimedia\.org|w\.wiki)$/i;
 const BANNED_SOURCE_WORDS = /wikipedia|wikidata|wikimedia/i;
 
 /** Values with no ± figure may show at most this many significant digits (I-028). */
@@ -188,6 +188,17 @@ export function validateDataset(dir: string): ValidationResult {
       if (m.source.url) {
         const host = URL.canParse(m.source.url) ? new URL(m.source.url).hostname.replace(/\.$/, '') : '';
         check(!BANNED_SOURCE_HOSTS.test(host), `${where}: ${host} may not be cited as a source (D-063)`);
+        // Also catch Wikipedia pages behind archives or redirects (web.archive.org/…/wikipedia.org/…).
+        let decoded = m.source.url;
+        try {
+          decoded = decodeURIComponent(m.source.url);
+        } catch {
+          // Keep the raw URL if it is not valid percent-encoding.
+        }
+        check(
+          !/wikipedia\.|wikidata\.|wikimedia\.|\bw\.wiki\//i.test(decoded),
+          `${where}: the source URL leads to Wikipedia or Wikidata, which may not be cited (D-063)`,
+        );
       }
       check(
         !BANNED_SOURCE_WORDS.test(m.source.citation),
@@ -208,11 +219,20 @@ export function validateDataset(dir: string): ValidationResult {
       for (const [label, amount] of uncertaintyAmounts(m)) {
         check(significantDigits(amount) <= 2, `${where}: uncertainty ${label} ${amount} has more than 2 significant digits (D-066)`);
       }
+      if (u.type === 'range' && step !== null) {
+        for (const [label, bound] of [['min', u.min], ['max', u.max]] as const) {
+          check(
+            leastSignificantPlace(bound as number) >= step - 1,
+            `${where}: range ${label} ${bound} has more digits than the range supports (D-066)`,
+          );
+        }
+      }
 
       // Dates may not lie in the future.
       for (const [label, date] of [
         ['check.last_checked', m.check.last_checked],
         ['source.retrieved', m.source.retrieved],
+        ['source.published', m.source.published],
       ] as const) {
         if (date !== undefined) check(date <= today(), `${where}: ${label} ${date} is in the future`);
       }

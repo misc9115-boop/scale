@@ -155,6 +155,9 @@ describe('dataset validator (D-072)', () => {
       { citation: 'Wikipedia, Earth article', tier: 1 },
       { citation: 'x', tier: 1, url: 'https://en.wikipedia.org./wiki/Earth' },
       { citation: 'x', tier: 1, url: 'https://w.wiki/3x' },
+      { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https://en.wikipedia.org/wiki/Proton' },
+      { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FProton' },
+      { citation: 'x', tier: 1, url: 'https://www.wikipedia.com/wiki/Proton' },
     ]) {
       const o = object('a', 1);
       (o.size as { headline: Obj }).headline = measurement(1, { source });
@@ -169,6 +172,11 @@ describe('dataset validator (D-072)', () => {
     const u = object('u', 1.2);
     (u.size as { headline: Obj }).headline = measurement(1.2, { uncertainty: { type: 'plus-minus', amount: 0.1234567 } });
     expect(errorsOf(u).join()).toMatch(/more than 2 significant digits/);
+    const b = object('b', 1.7e-15);
+    (b.size as { headline: Obj }).headline = measurement(1.7e-15, {
+      uncertainty: { type: 'range', min: 1.23456789e-15, max: 2.1e-15 },
+    });
+    expect(errorsOf(b).join()).toMatch(/range min .* more digits/);
   });
 
   it('warns when a value without a ± figure shows more than 3 digits (I-028)', () => {
@@ -184,6 +192,11 @@ describe('dataset validator (D-072)', () => {
       source: { citation: 'x', tier: 1, published: '2024', retrieved: '2099-01-01' },
     });
     expect(errorsOf(o).join()).toMatch(/in the future/);
+    const p = object('p', 1);
+    (p.size as { headline: Obj }).headline = measurement(1, {
+      source: { citation: 'x', tier: 1, published: '2099-01-01', retrieved: '2026-12-13' },
+    });
+    expect(errorsOf(p).join()).toMatch(/source.published 2099-01-01 is in the future/);
   });
 
   it('rejects a side trip on a different path from its stop', () => {
