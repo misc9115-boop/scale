@@ -164,3 +164,50 @@ describe('runtime snapshots', () => {
     expect(count).toBe(idle + 1);
   });
 });
+
+describe('runtime long flights and small cases (I-032)', () => {
+  it('flies 50 decades, from Andromeda to the Planck length, without a jump', () => {
+    const r = newRuntime(true);
+    r.flyToObject('andromeda');
+    r.setReducedMotion(false);
+    r.flyToObject('planck-length');
+    expect(flyAndMeasure(r, 'planck-length')).toBeLessThan(0.3);
+    expect(r.snapshot().offPath).toBe(false);
+  });
+
+  it('flies from a side trip down to the water molecule without a jump', () => {
+    for (const to of ['virus', 'water']) {
+      const r = newRuntime(true);
+      r.flyToObject('andromeda');
+      r.setReducedMotion(false);
+      r.flyToObject(to);
+      expect(flyAndMeasure(r, to)).toBeLessThan(0.3);
+      expect(r.positionM(to)).toEqual([0, 0, 0]);
+    }
+  });
+
+  it('never names a path object as the side trip', () => {
+    const r = newRuntime();
+    r.flyToObject('jupiter');
+    r.zoomBy(0.1);
+    const id = r.overrideId;
+    if (id !== null) expect(r.world.get(id).role).toBe('side-trip');
+    expect(r.snapshot().offPath).toBe(true);
+  });
+
+  it('finishes a plain zoom flight at once when reduced motion is switched on', () => {
+    const r = newRuntime();
+    r.flyToObject('earth');
+    r.tick(DT);
+    r.setReducedMotion(true);
+    expect(r.snapshot().flying).toBe(false);
+  });
+
+  it('does nothing when the side trip on screen is tapped again', () => {
+    const r = newRuntime();
+    r.flyToObject('moon');
+    settle(r);
+    r.flyToObject('moon');
+    expect(r.snapshot().flying).toBe(false);
+  });
+});

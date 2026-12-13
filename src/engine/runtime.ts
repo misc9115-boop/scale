@@ -107,7 +107,9 @@ export class Runtime {
   get overrideId(): string | null {
     const target = this.target;
     const only = target.length === 1 ? target[0] : undefined;
-    return only && only[0] !== null ? only[0] : null;
+    // A frozen view can rest on a single path object; that is not a side trip.
+    if (!only || only[0] === null) return null;
+    return this.world.get(only[0]).role === 'side-trip' ? only[0] : null;
   }
 
   /** The focus the camera is on, or will land on when the current flight ends. */
@@ -229,6 +231,8 @@ export class Runtime {
     const target = this.world.get(id);
     const targetLog = framedLogWidth(target.sizeM);
     const mix: Mix = target.role === 'side-trip' ? [[id, 1]] : PATH_MIX;
+    // Already settled on this side trip at its framing: nothing to do.
+    if (!this.trip && !this.zoom.flight && this.overrideId === id && this.zoom.logWidth === targetLog) return;
     if (this.reducedMotion) {
       this.cut(mix, targetLog);
     } else if (isPathMix(mix) && !this.trip && isPathMix(this.to)) {
@@ -290,6 +294,7 @@ export class Runtime {
     this.reducedMotion = on;
     // Motion switched off mid-flight: finish the flight at once (D-127).
     if (on && this.trip) this.cut(this.trip.landOn, this.trip.path.logWidthAt(this.trip.path.S));
+    else if (on && this.zoom.flight) this.cut(this.to, this.zoom.flight.toLog);
     this.emit();
   }
 

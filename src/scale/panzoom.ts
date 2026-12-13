@@ -70,6 +70,7 @@ export function panZoomPath(fromLog: number, toLog: number, distanceM: number): 
   const r1 = -Math.asinh(b1);
   const S = (r1 - r0) / rho;
   const lnCoshR0 = lnCosh(r0);
+  const lnCoshR1 = lnCosh(r1);
   const lnRho2D = Math.log(rho2 * d);
   return {
     S,
@@ -84,7 +85,15 @@ export function panZoomPath(fromLog: number, toLog: number, distanceM: number): 
       if (s <= 0) return 0;
       // u(s)/u1 = sinh(ρs) / (ρ² d cosh(ρs + r0)): the cancellation-free form of
       // van Wijk and Nuij's cosh(r0)·tanh(ρs + r0) − sinh(r0).
-      return clamp01(Math.exp(lnSinh(rho * s) - lnRho2D - lnCosh(rho * s + r0)));
+      const x = rho * s + r0;
+      const lnF = lnSinh(rho * s) - lnRho2D - lnCosh(x);
+      if (lnF < -Math.LN2) return clamp01(Math.exp(lnF));
+      // Past halfway, compute what is left instead: the log terms are large here, and an
+      // error of 1e-14 in f times a galaxy-scale distance would shake the view. With
+      // r1 − x = ρ(S − s):  1 − f = cosh(r0)·sinh(r1 − x) / (ρ² d cosh(r1) cosh(x)).
+      const rest = r1 - x;
+      if (!(rest > 0)) return 1;
+      return clamp01(1 - Math.exp(lnCoshR0 + lnSinh(rest) - lnRho2D - lnCoshR1 - lnCosh(x)));
     },
   };
 }
