@@ -195,11 +195,36 @@ describe('dataset validator (D-072)', () => {
       { citation: 'x', tier: 1, url: 'https://sqid.toolforge.org/#/view?id=Q2225' },
       { citation: 'Wikiwand, Proton article', tier: 1 },
       { citation: 'DBpedia resource for Proton', tier: 1 },
+      { citation: 'x', tier: 1, url: 'https://WWW.WIKIWAND.COM/en/Proton' },
+      { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https://wiki2%2Eorg/x' },
+      { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https://wikizero%E3%80%82com/x' },
+      { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https://wikimili%EF%BC%8Ecom/x' },
+      { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https:%5C%5Cwikimili.com/x' },
+      { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https://en.%EF%BD%97ikiwand.com/x' },
+      ...['Wiki2', 'Toolforge', 'WMF Labs (wmflabs)', 'wmcloud', 'WikiMili', 'WikiZero', 'encyclopedia.thefreedictionary.com'].map(
+        (name) => ({ citation: `${name}, Proton`, tier: 1 }),
+      ),
     ];
     for (const source of sources) {
       const o = object('a', 1);
       (o.size as { headline: Obj }).headline = measurement(1, { source });
       expect(errorsOf(o).join(), source.url ?? source.citation).toMatch(/D-181/);
+    }
+  });
+
+  it('does not mistake look-alike mirror names for mirrors (D-181)', () => {
+    const sources: { citation: string; tier: number; url?: string }[] = [
+      { citation: 'mywiki2 notes', tier: 1 },
+      { citation: 'CODATA 2018 (NIST)', tier: 1 },
+      { citation: 'x', tier: 1, url: 'https://www.thefreedictionary.com/proton' },
+      // Internationalised names and invisible characters: the host is not the mirror.
+      { citation: 'x', tier: 1, url: 'https://%C3%A9wikiwand.com/x' },
+      { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https://x%E2%80%8Bwikizero.com' },
+    ];
+    for (const source of sources) {
+      const o = object('a', 1);
+      (o.size as { headline: Obj }).headline = measurement(1, { source: { ...source, published: '2024', retrieved: '2026-12-13' } });
+      expect(errorsOf(o), source.url ?? source.citation).toEqual([]);
     }
   });
 

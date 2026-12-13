@@ -82,13 +82,16 @@ const BANNED_SOURCE_HOSTS = new RegExp(`(^|\\.)(wikipedia\\.(org|com)|wikidata\\
 /**
  * Banned names anywhere in a decoded URL. A name must end the host: it may not be followed by
  * more host characters (wikipedia.organic.example is fine). Mirror names also may not follow
- * other host characters, so mywiki2.org is fine.
+ * other host characters, so mywiki2.org is fine. Any non-ASCII character counts as a host
+ * character here: in an internationalised name it is one, and in the byte-by-byte reading it
+ * stands for one. Disguises that a parser drops (invisible characters, full-width dots) are
+ * removed or converted before this test, in the UTF-8 reading.
  */
 const BANNED_IN_TEXT = new RegExp(
-  `(wikipedia\\.(org|com)|wikidata\\.org|wikimedia\\.org|\\bw\\.wiki|(?<![a-z0-9_-])(${MIRRORS}))\\.?(?![a-z0-9_-]|\\.[a-z0-9])`,
+  `(wikipedia\\.(org|com)|wikidata\\.org|wikimedia\\.org|\\bw\\.wiki|(?<![a-z0-9_-]|[^\\x00-\\x7f])(${MIRRORS}))\\.?(?![a-z0-9_-]|\\.[a-z0-9])`,
   'i',
 );
-const BANNED_SOURCE_WORDS = /wikipedia|wikidata|wikimedia|wikiwand|wikimili|wikizero|dbpedia|\bwiki2\b|\btoolforge\b|\bwmflabs\b|\bwmcloud\b/i;
+const BANNED_SOURCE_WORDS = /wikipedia|wikidata|wikimedia|wikiwand|wikimili|wikizero|dbpedia|encyclopedia\.thefreedictionary|\bwiki2\b|\btoolforge\b|\bwmflabs\b|\bwmcloud\b/i;
 
 /**
  * Host names of every URL embedded in a text, as the WHATWG URL parser reads them. A URL
