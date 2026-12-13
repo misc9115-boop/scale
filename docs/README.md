@@ -13,7 +13,7 @@ Until a document is written and approved, the decision log is the authority.
 | 6 | Math and Rendering Specification | Draft for owner approval (D-128) | [`06-math-and-rendering-specification.md`](06-math-and-rendering-specification.md) |
 | 7 | Technical Design and System Architecture | Not yet written | — |
 | 8 | Data and URL Interfaces | Not yet written | — |
-| 9 | UI/UX Specification | Not yet written | — |
+| 9 | UI/UX Specification | Draft for owner approval (D-154), with 24 open questions | [`09-ui-ux-specification.md`](09-ui-ux-specification.md) |
 | 10 | Accessibility Requirements | Not yet written | — |
 | 11 | Security Specification | Not yet written. The baseline (D-151) is in the CI workflow, `vite.config.ts` and `public/_headers` (added by PR #1). | — |
 | 12 | Content Management Plan | Not yet written | — |
