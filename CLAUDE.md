@@ -12,6 +12,7 @@ These rules are mandatory for every agent and every task.
 - Never commit secrets, tokens or `.env` files.
 - Never use AI image generators (D-096). Models and textures are built in code from scientific data.
 - Never cite Wikipedia or Wikidata as a source; they are pointers to primary sources only (D-063).
+  Sites that mirror them, and Wikipedia chapter sites, are banned too (D-181).
 - Never alter real scientific images beyond cropping and scaling (D-098).
 
 ## Always
@@ -21,8 +22,10 @@ These rules are mandatory for every agent and every task.
 - Keep `main` working. Nothing merges until all checks pass and an independent AI review passes (D-152).
 - Owner approval is required for user-visible changes and for content objects (D-154).
   Internal-only changes may merge after checks and AI review, and are listed in the weekly summary.
+  D-180 may change this for AI-written changes (conflict C-6); until resolved, ask the owner.
 - Show precision honestly: never more digits than the uncertainty supports (D-066).
-- Keep every scale accurate to within 1% on screen, and keep the scale tests passing (D-121).
+- Keep every scale accurate to within 1% at the focus depth inside the central circle, and keep the
+  scale tests passing (D-121, D-179).
 - Every third-party asset needs a license and credit entry in the asset manifest (D-135).
 
 ## Commands

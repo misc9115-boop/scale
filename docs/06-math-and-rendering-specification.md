@@ -48,7 +48,7 @@ is listed under "Open points".
 - **Range (D-006).** The zoom range runs from the Planck length framed at 30%
   (L ≈ −34.27) to the 8.8 × 10²⁶ m observable universe framed at 30% (L ≈ 27.47). That is
   61.7 decades.
-- **The 1% guarantee (I-010).** At the focus depth, the guarantee covers every object
+- **The 1% guarantee (D-179, I-010).** At the focus depth, the guarantee covers every object
   inside a circle around the screen centre whose radius is ¼ of the screen's longer side.
   The focus plane is the plane through the focus that faces the camera.
 - **Outside the guarantee.**

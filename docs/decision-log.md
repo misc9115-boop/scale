@@ -315,15 +315,16 @@ Version 1.0 is built engine-first in small approved tasks. Every change passes a
 | ID | Topic | Decision |
 | --- | --- | --- |
 | D-178 | Repository visibility | The repository misc9115-boop/scale stays **public** during development. This amends D-012 and D-112 and resolves conflict C-1. |
-| D-179 | Scale accuracy region | D-121 is reworded: each object's on-screen size matches its headline value within 1% **at the focus depth, inside the central circle** (the region defined in I-010). Toward the screen edges, and off the focus plane, sizes differ by perspective as measured in C-3. Tests measure those differences too. The 3D perspective view (D-033) is kept. This resolves conflict C-3. |
+| D-179 | Scale accuracy region | D-121 is reworded: each object's on-screen size matches its headline value within 1% **at the focus depth, inside the central circle** (option (a) of C-3, which refers to the circle in I-010; that circle's radius, ¼ of the screen's longer side, was not discussed separately). Toward the screen edges, and off the focus plane, sizes differ by perspective as measured in C-3. Tests measure those differences too. The 3D perspective view (D-033) is kept. This resolves conflict C-3. |
 | D-180 | DCO sign-off | D-147 is amended: the Developer Certificate of Origin sign-off applies to **human contributors**. Commits written by an AI agent carry a `Co-Authored-By` line instead and merge only with the owner's approval. This resolves conflict C-4. |
-| D-181 | Wikipedia mirrors | D-063 is extended: sites that mirror Wikipedia or Wikidata content, and Wikipedia chapter sites (for example wikiwand.com and wikipedia.de), are never cited either. The data validator rejects a named list of these domains. The exact list is still to be approved by the owner. |
+| D-181 | Wikipedia mirrors | D-063 is extended: sites that mirror Wikipedia or Wikidata content, and Wikipedia chapter sites, are never cited either. A named list of these domains is to be added to the data validator. The list is still to be approved by the owner (the question gave wikiwand.com and wikipedia.de only as examples). |
 
 ## Implications and notes — Conflict resolutions
 
 - **Everything pushed is public (D-178).** The decision log, documents, data and history can be read by anyone. Personal details stay out of the repository. GitHub Actions minutes stay free and unlimited for a public repository, which fits D-177.
-- **The 1% promise is narrower (D-179).** The guarantee covers the central circle at the focus depth. Elsewhere, objects can be up to about 7% larger in the corners of square screens. Any public wording about accuracy must describe the guarantee this way (D-066).
+- **The 1% promise is narrower (D-179).** The guarantee covers the central circle at the focus depth. Elsewhere, objects can be up to about 7% larger in the corners of square screens.
 - **Two kinds of commits (D-180).** Human contributors still sign off with `git commit -s`. AI-written commits are identified by `Co-Authored-By`, and the owner's merge approval stands in place of a sign-off.
+- **New conflict C-6 (D-180 versus D-154).** D-154 lets internal-only changes merge after checks and AI review, without the owner. D-180 says AI-written commits merge only with the owner's approval. Almost all code is AI-written, so both cannot hold as written. Recorded as C-6 in `inferred-decisions.md` for the owner to resolve.
 - **Mirror ban needs a list (D-181).** The validator can only reject domains it names. Mirrors not on the list are caught only in review.
 
 ## Implications and scientific notes — Round 1
@@ -485,7 +486,8 @@ No contradictions remain after Round 17. These items are unresolved and will be 
 - [x] Scale accuracy region: central circle at the focus depth (D-179)
 - [x] DCO sign-off: human contributors only (D-180)
 - [ ] Wikipedia mirrors banned (D-181); the exact list of domains is still to be approved
-- [ ] Build order: whether the documents (D-162) come before build step 3 (conflict C-2)
+- [ ] Build order (conflict C-2): D-157 puts the approved documents before the prototype; the documents (D-162) are still to be written
+- [ ] Merge approval for AI-written internal changes: D-180 versus D-154 (conflict C-6)
 - [x] Browsing: ticks on the journey tape (D-168)
 - [x] Label layout: beside objects with leader lines (D-169)
 - [x] Font: Inter (D-170)
