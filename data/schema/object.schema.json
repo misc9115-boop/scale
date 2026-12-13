@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Cosmic Scale object",
-  "description": "One object file (D-113). Field rules come from D-046 to D-068. Where the decisions left the exact shape open, the choice is listed in docs/inferred-decisions.md (I-020 to I-024).",
+  "description": "One object file (D-113). Field rules come from D-046 to D-068. Where the decisions left the exact shape open, the choice is listed in docs/inferred-decisions.md (I-020 to I-031).",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,8 +11,7 @@
     "category",
     "placement",
     "knowledge_status",
-    "size",
-    "review"
+    "size"
   ],
   "properties": {
     "id": {
@@ -119,6 +118,16 @@
           "items": {
             "$ref": "#/$defs/measurement"
           }
+        },
+        "dimensions": {
+          "description": "D-052: full dimensions or shape axes where known, each a full measurement record, keyed by axis name (for example equatorial_diameter, polar_diameter).",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/measurement"
+          }
         }
       }
     },
@@ -131,33 +140,11 @@
       }
     },
     "review": {
-      "description": "D-068: internal only, never shown in the app.",
+      "description": "Known problems with this object that are still to fix. Each is reported as a warning.",
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "last_checked",
-        "checker",
-        "verification"
-      ],
       "properties": {
-        "last_checked": {
-          "type": "string",
-          "format": "date"
-        },
-        "checker": {
-          "type": "string",
-          "minLength": 1
-        },
-        "verification": {
-          "description": "How the headline value was checked (I-023).",
-          "enum": [
-            "verified-official-page",
-            "pointer-only",
-            "unverified-memory"
-          ]
-        },
         "open_issues": {
-          "description": "Known problems still to fix. Each one is reported as a warning.",
           "type": "array",
           "items": {
             "type": "string",
@@ -185,7 +172,8 @@
         "definition",
         "uncertainty",
         "boundary",
-        "source"
+        "source",
+        "check"
       ],
       "properties": {
         "value": {
@@ -265,6 +253,33 @@
         },
         "source": {
           "$ref": "#/$defs/source"
+        },
+        "check": {
+          "description": "D-068: when and by whom this value was last checked, and how (I-023). Internal only, never shown in the app.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "last_checked",
+            "checker",
+            "verification"
+          ],
+          "properties": {
+            "last_checked": {
+              "type": "string",
+              "format": "date"
+            },
+            "checker": {
+              "type": "string",
+              "minLength": 1
+            },
+            "verification": {
+              "enum": [
+                "verified-official-page",
+                "pointer-only",
+                "unverified-memory"
+              ]
+            }
+          }
         }
       }
     },

@@ -32,7 +32,8 @@ interface Measurement {
   boundary: { type: string; explanation?: string };
   uncertainty: { type: string; amount?: number; plus?: number; minus?: number; min?: number; max?: number };
   variation?: { min: number; max: number };
-  source: { url?: string; citation: string; retrieved?: string };
+  source: { url?: string; citation: string; retrieved?: string; published?: string };
+  check: { last_checked: string; verification: string };
 }
 
 export interface ObjectRecord {
@@ -43,8 +44,8 @@ export interface ObjectRecord {
   related?: string[];
   placement: { path: string; role: string; attached_to?: string };
   knowledge_status: string;
-  size: { headline: Measurement; other_values?: Measurement[] };
-  review: { verification: string; open_issues?: string[] };
+  size: { headline: Measurement; other_values?: Measurement[]; dimensions?: Record<string, Measurement> };
+  review?: { open_issues?: string[] };
 }
 
 // ajv-formats is published as CommonJS; its default export arrives in either shape.
@@ -57,8 +58,14 @@ const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false }
 addFormats(ajv);
 const validateSchema = ajv.compile(schema);
 
-/** Hosts that may be used to find sources but never cited (D-063). */
-const BANNED_SOURCE_HOSTS = /(^|\.)(wikipedia\.org|wikidata\.org|wikimedia\.org)$/i;
+/** Hosts that may be used to find sources but never cited (D-063), w.wiki short links included. */
+const BANNED_SOURCE_HOSTS = /(^|\.)(wikipedia\.org|wikidata\.org|wikimedia\.org|w\.wiki)$/i;
+const BANNED_SOURCE_WORDS = /wikipedia|wikidata|wikimedia/i;
+
+/** Values with no ± figure may show at most this many significant digits (I-028). */
+const MAX_DIGITS_WITHOUT_UNCERTAINTY = 3;
+
+const today = (): string => new Date().toISOString().slice(0, 10);
 
 export function validateDataset(dir: string): ValidationResult {
   const files = readdirSync(dir)
@@ -152,9 +159,22 @@ export function validateDataset(dir: string): ValidationResult {
       'kind "scale-marker" and knowledge_status "Theoretical scale" must be used together',
     );
 
-    const measurements = [obj.size.headline, ...(obj.size.other_values ?? [])];
-    measurements.forEach((m, i) => {
-      const where = i === 0 ? 'headline' : `other_values[${i - 1}]`;
+    if (attached !== undefined) {
+      const stop = byId.get(attached);
+      if (stop) {
+        check(
+          stop.placement.path === obj.placement.path,
+          `placement.path "${obj.placement.path}" differs from the path of "${attached}" (${stop.placement.path})`,
+        );
+      }
+    }
+
+    const measurements: Array<[string, Measurement]> = [
+      ['headline', obj.size.headline],
+      ...(obj.size.other_values ?? []).map((m, i): [string, Measurement] => [`other_values[${i}]`, m]),
+      ...Object.entries(obj.size.dimensions ?? {}).map(([k, m]): [string, Measurement] => [`dimensions.${k}`, m]),
+    ];
+    for (const [where, m] of measurements) {
       const u = m.uncertainty;
       if (u.type === 'range') {
         check((u.min as number) <= m.value && m.value <= (u.max as number), `${where}: value lies outside its range`);
@@ -162,55 +182,89 @@ export function validateDataset(dir: string): ValidationResult {
       if (m.variation) {
         check(m.variation.min <= m.value && m.value <= m.variation.max, `${where}: value lies outside its variation`);
       }
-      if (u.type === 'not-quantified') {
-        warnings.push({ file, message: `${where}: uncertainty not yet quantified` });
-      }
+      if (u.type === 'not-quantified') warnings.push({ file, message: `${where}: uncertainty not yet quantified` });
+
       // D-063: Wikipedia and Wikidata are pointers, never sources.
       if (m.source.url) {
-        const host = URL.canParse(m.source.url) ? new URL(m.source.url).hostname : '';
+        const host = URL.canParse(m.source.url) ? new URL(m.source.url).hostname.replace(/\.$/, '') : '';
         check(!BANNED_SOURCE_HOSTS.test(host), `${where}: ${host} may not be cited as a source (D-063)`);
       }
-      // D-066: no more digits than the uncertainty supports.
+      check(
+        !BANNED_SOURCE_WORDS.test(m.source.citation),
+        `${where}: the citation names Wikipedia or Wikidata, which may not be cited (D-063); cite the primary source`,
+      );
+
+      // D-066: no more digits than the uncertainty supports (I-025, I-028).
       const step = uncertaintyStep(m);
+      const sig = significantDigits(m.value);
       if (step !== null) {
-        const lsd = leastSignificantPlace(m.value);
-        check(
-          lsd >= step - 1,
-          `${where}: ${m.value} has more digits than its uncertainty supports (D-066)`,
-        );
+        check(leastSignificantPlace(m.value) >= step - 1, `${where}: ${m.value} has more digits than its uncertainty supports (D-066)`);
+      } else if (sig > MAX_DIGITS_WITHOUT_UNCERTAINTY) {
+        warnings.push({
+          file,
+          message: `${where}: ${m.value} shows ${sig} significant digits with no ± figure; check D-066 (I-028)`,
+        });
       }
-    });
-
-    // Details D-050, D-058 and D-064 ask for that are still missing.
-    const h = obj.size.headline;
-    const missing = [
-      h.method ? null : 'measurement method (D-050)',
-      h.source.retrieved ? null : 'date retrieved (D-050)',
-      h.boundary.explanation ? null : 'boundary explanation (D-058)',
-      h.headline_reason ? null : 'headline reason (D-064)',
-    ].filter((x): x is string => x !== null);
-    if (missing.length > 0) warnings.push({ file, message: `headline is missing: ${missing.join(', ')}` });
-    measurements.forEach((m, i) => {
-      if (/wikipedia|wikidata/i.test(m.source.citation)) {
-        warnings.push({ file, message: `${i === 0 ? 'headline' : `other_values[${i - 1}]`}: citation passes through Wikipedia or Wikidata; cite the primary source (D-063)` });
+      for (const [label, amount] of uncertaintyAmounts(m)) {
+        check(significantDigits(amount) <= 2, `${where}: uncertainty ${label} ${amount} has more than 2 significant digits (D-066)`);
       }
-    });
-    for (const issue of obj.review.open_issues ?? []) warnings.push({ file, message: `open issue: ${issue}` });
 
-    if (obj.review.verification !== 'verified-official-page') {
-      warnings.push({ file, message: `headline is ${obj.review.verification}; verify before release` });
+      // Dates may not lie in the future.
+      for (const [label, date] of [
+        ['check.last_checked', m.check.last_checked],
+        ['source.retrieved', m.source.retrieved],
+      ] as const) {
+        if (date !== undefined) check(date <= today(), `${where}: ${label} ${date} is in the future`);
+      }
+
+      // Details D-050, D-058, D-064 and D-068 ask for that are still missing (I-029).
+      const missing = [
+        m.method ? null : 'measurement method (D-050)',
+        m.source.published ? null : 'source date (D-050)',
+        m.source.retrieved ? null : 'date retrieved (D-050)',
+        m.boundary.explanation ? null : 'boundary explanation (D-058)',
+        where !== 'headline' || m.headline_reason ? null : 'headline reason (D-064)',
+      ].filter((x): x is string => x !== null);
+      if (missing.length > 0) warnings.push({ file, message: `${where} is missing: ${missing.join(', ')}` });
+      if (m.check.verification !== 'verified-official-page') {
+        warnings.push({ file, message: `${where} is ${m.check.verification}; verify before release` });
+      }
     }
+    for (const issue of obj.review?.open_issues ?? []) warnings.push({ file, message: `open issue: ${issue}` });
   }
 
   return { objects, errors, warnings };
 }
 
-/** Power of ten of the uncertainty's leading digit, or null when there is no symmetric figure. */
+/**
+ * Power of ten of the uncertainty's leading digit, or null when there is no figure. For a
+ * range the figure is its half-width (I-025).
+ */
 function uncertaintyStep(m: Measurement): number | null {
   const u = m.uncertainty;
-  const amount = u.type === 'plus-minus' ? u.amount : u.type === 'asymmetric' ? Math.min(u.plus ?? 0, u.minus ?? 0) : null;
+  const amount =
+    u.type === 'plus-minus'
+      ? u.amount
+      : u.type === 'asymmetric'
+        ? Math.min(u.plus ?? 0, u.minus ?? 0)
+        : u.type === 'range'
+          ? ((u.max ?? 0) - (u.min ?? 0)) / 2
+          : null;
   if (!amount || !(amount > 0)) return null;
   return Math.floor(Math.log10(amount));
+}
+
+function uncertaintyAmounts(m: Measurement): Array<[string, number]> {
+  const u = m.uncertainty;
+  if (u.type === 'plus-minus') return [['±', u.amount as number]];
+  if (u.type === 'asymmetric') return [['+', u.plus as number], ['−', u.minus as number]];
+  return [];
+}
+
+/** Significant digits of a number as written (shortest round-trip form). */
+export function significantDigits(value: number): number {
+  const mantissa = value.toExponential().split('e')[0] ?? '0';
+  return mantissa.replace('-', '').replace('.', '').length;
 }
 
 /** Power of ten of the last significant digit of a number as written (shortest round-trip form). */

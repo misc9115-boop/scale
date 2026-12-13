@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { stringify } from 'yaml';
-import { leastSignificantPlace, validateDataset } from '../../scripts/data/validate';
+import { leastSignificantPlace, significantDigits, validateDataset } from '../../scripts/data/validate';
 
 type Obj = Record<string, unknown>;
 
@@ -15,7 +15,8 @@ const measurement = (value: number, extra: Obj = {}): Obj => ({
   method: 'test method',
   headline_reason: 'test reason',
   boundary: { type: 'Sharp', explanation: 'test' },
-  source: { citation: 'Test source', tier: 1, retrieved: '2026-12-13' },
+  source: { citation: 'Test source', tier: 1, published: '2024', retrieved: '2026-12-13' },
+  check: { last_checked: '2026-12-13', checker: 'test', verification: 'verified-official-page' },
   ...extra,
 });
 
@@ -28,7 +29,6 @@ const object = (id: string, value: number, extra: Obj = {}): Obj => ({
   placement: { path: 'outward', role: 'path-stop' },
   knowledge_status: 'Observed',
   size: { headline: measurement(value) },
-  review: { last_checked: '2026-12-13', checker: 'test', verification: 'verified-official-page' },
   ...extra,
 });
 
@@ -69,14 +69,16 @@ describe('dataset validator (D-072)', () => {
   it('rejects Wikipedia and Wikidata as cited sources (D-063)', () => {
     const o = object('a', 1);
     (o.size as { headline: Obj }).headline = measurement(1, {
-      source: { citation: 'x', tier: 1, retrieved: '2026-12-13', url: 'https://en.wikipedia.org/wiki/Earth' },
+      source: { citation: 'x', tier: 1, published: '2024', retrieved: '2026-12-13', url: 'https://en.wikipedia.org/wiki/Earth' },
     });
     expect(errorsOf(o).join()).toMatch(/may not be cited/);
   });
 
   it('requires a justification for tier 2 sources (D-063)', () => {
     const o = object('a', 1);
-    (o.size as { headline: Obj }).headline = measurement(1, { source: { citation: 'x', tier: 2, retrieved: '2026-12-13' } });
+    (o.size as { headline: Obj }).headline = measurement(1, {
+      source: { citation: 'x', tier: 2, published: '2024', retrieved: '2026-12-13' },
+    });
     expect(errorsOf(o).join()).toMatch(/tier_justification/);
   });
 
@@ -111,33 +113,86 @@ describe('dataset validator (D-072)', () => {
   });
 
   it('warns about unverified values and unquantified uncertainty without failing', () => {
-    const o = object('a', 1, {
-      review: { last_checked: '2026-12-13', checker: 't', verification: 'pointer-only' },
+    const o = object('a', 1);
+    (o.size as { headline: Obj }).headline = measurement(1, {
+      uncertainty: { type: 'not-quantified', note: 'tbd' },
+      check: { last_checked: '2026-12-13', checker: 't', verification: 'pointer-only' },
     });
-    (o.size as { headline: Obj }).headline = measurement(1, { uncertainty: { type: 'not-quantified', note: 'tbd' } });
     const r = validateDataset(dataset(o));
     expect(r.errors).toEqual([]);
     expect(r.warnings).toHaveLength(2);
   });
 
-  it('warns about missing record details, Wikipedia in citations and open issues', () => {
-    const o = object('a', 1, {
-      review: { last_checked: '2026-12-13', checker: 't', verification: 'verified-official-page', open_issues: ['x'] },
-    });
+  it('warns about missing record details and open issues', () => {
+    const o = object('a', 1, { review: { open_issues: ['x'] } });
     (o.size as { headline: Obj }).headline = {
       value: 1,
       unit: 'm',
       definition: 'd',
       uncertainty: { type: 'upper-limit' },
       boundary: { type: 'Unknown' },
-      source: { citation: 'as given on Wikipedia', tier: 1 },
+      source: { citation: 'A paper', tier: 1 },
+      check: { last_checked: '2026-12-13', checker: 't', verification: 'verified-official-page' },
     };
     const r = validateDataset(dataset(o));
     expect(r.errors).toEqual([]);
     const text = r.warnings.map((w) => w.message).join('\n');
-    expect(text).toMatch(/method.*date retrieved.*boundary explanation.*headline reason/);
-    expect(text).toMatch(/passes through Wikipedia/);
+    expect(text).toMatch(/method.*source date.*date retrieved.*boundary explanation.*headline reason/);
     expect(text).toMatch(/open issue: x/);
+  });
+
+  it('checks other values and dimensions too (D-051, D-052)', () => {
+    const o = object('a', 1);
+    (o.size as Obj).other_values = [measurement(1.0, { source: { citation: 'Wikipedia', tier: 1 } })];
+    (o.size as Obj).dimensions = { polar_diameter: measurement(0.9, { method: undefined }) };
+    const r = validateDataset(dataset(o));
+    expect(r.errors.map((e) => e.message).join()).toMatch(/other_values\[0\]: the citation names Wikipedia/);
+    expect(r.warnings.map((w) => w.message).join()).toMatch(/other_values\[0\] is missing: measurement method|dimensions/);
+  });
+
+  it('rejects Wikipedia in citation text and in disguised URLs (D-063)', () => {
+    for (const source of [
+      { citation: 'Wikipedia, Earth article', tier: 1 },
+      { citation: 'x', tier: 1, url: 'https://en.wikipedia.org./wiki/Earth' },
+      { citation: 'x', tier: 1, url: 'https://w.wiki/3x' },
+    ]) {
+      const o = object('a', 1);
+      (o.size as { headline: Obj }).headline = measurement(1, { source });
+      expect(errorsOf(o).join()).toMatch(/D-063/);
+    }
+  });
+
+  it('checks precision against a range and the digits of the uncertainty itself (D-066)', () => {
+    const r = object('r', 1.23456789);
+    (r.size as { headline: Obj }).headline = measurement(1.23456789, { uncertainty: { type: 'range', min: 1, max: 2 } });
+    expect(errorsOf(r).join()).toMatch(/more digits/);
+    const u = object('u', 1.2);
+    (u.size as { headline: Obj }).headline = measurement(1.2, { uncertainty: { type: 'plus-minus', amount: 0.1234567 } });
+    expect(errorsOf(u).join()).toMatch(/more than 2 significant digits/);
+  });
+
+  it('warns when a value without a ± figure shows more than 3 digits (I-028)', () => {
+    const o = object('a', 4.3123456e-19);
+    (o.size as { headline: Obj }).headline = measurement(4.3123456e-19, { uncertainty: { type: 'upper-limit' } });
+    const r = validateDataset(dataset(o));
+    expect(r.warnings.map((w) => w.message).join()).toMatch(/significant digits with no ± figure/);
+  });
+
+  it('rejects dates in the future', () => {
+    const o = object('a', 1);
+    (o.size as { headline: Obj }).headline = measurement(1, {
+      source: { citation: 'x', tier: 1, published: '2024', retrieved: '2099-01-01' },
+    });
+    expect(errorsOf(o).join()).toMatch(/in the future/);
+  });
+
+  it('rejects a side trip on a different path from its stop', () => {
+    const e = errorsOf(
+      object('big', 10),
+      object('stop', 1, { part_of: 'big', placement: { path: 'inward', role: 'path-stop' } }),
+      object('trip', 0.5, { part_of: 'big', placement: { path: 'outward', role: 'side-trip', attached_to: 'stop' } }),
+    );
+    expect(e.join()).toMatch(/differs from the path/);
   });
 
   it('rejects unknown fields', () => {
@@ -151,5 +206,10 @@ describe('leastSignificantPlace', () => {
     expect(leastSignificantPlace(94)).toBe(0);
     expect(leastSignificantPlace(1.3e3)).toBe(2);
     expect(leastSignificantPlace(0.84075e-15)).toBe(-20);
+  });
+  it('counts significant digits', () => {
+    expect(significantDigits(1391400000)).toBe(5);
+    expect(significantDigits(1.3e3)).toBe(2);
+    expect(significantDigits(0.2)).toBe(1);
   });
 });
