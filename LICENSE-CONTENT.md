@@ -11,5 +11,7 @@ Third-party items keep their own licenses. Each one is listed, with its license 
 credit line, in the asset manifest. The build refuses to publish any asset that lacks a license
 or credit (D-135).
 
-Contributions are accepted under these same licenses with a Developer Certificate of Origin
-sign-off (`git commit -s`); there is no contributor agreement (D-147).
+Contributions are accepted under these same licenses; there is no contributor agreement
+(D-147). Human contributors add a Developer Certificate of Origin sign-off (`git commit -s`).
+Commits written by an AI agent carry a `Co-Authored-By` line instead and are merged only with
+the owner's approval (D-180).
