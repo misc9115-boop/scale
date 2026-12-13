@@ -43,21 +43,29 @@ is listed under "Open points".
 - **Range (D-006).** The zoom range runs from the Planck length framed at 30%
   (L ≈ −34.27) to the 8.8 × 10²⁶ m observable universe framed at 30% (L ≈ 27.47). That is
   61.7 decades.
-- **The 1% guarantee (I-010).** The guarantee covers every object inside a circle around
-  the screen centre. The circle's radius is ¼ of the screen's longer side. Outside it,
-  perspective makes objects larger than true: up to about 3.5% at the midpoint of the
-  longer edge, and more in the corners. This is conflict **C-3**, for the owner to resolve.
+- **The 1% guarantee (I-010).** At the focus depth, the guarantee covers every object
+  inside a circle around the screen centre whose radius is ¼ of the screen's longer side.
+  The focus plane is the plane through the focus that faces the camera.
+- **Outside the guarantee.**
+  - Toward the edges, perspective makes objects larger than true: about 3.5% at the
+    longer-edge midpoints, and about 4.5% in the corners.
+  - Objects nearer to or farther from the camera than the focus plane look larger or
+    smaller with depth, as in any 3D view. An object 0.15 view widths up the tilted ground
+    is about 3.6% smaller.
+  - This is conflict **C-3**, for the owner to resolve.
 - **Tests.** Expected pixel sizes are written out by hand. Measured sizes come from
   projecting sampled points on a sphere's surface through the real camera, after the
   float32 conversion. The tests cover:
   - three screen shapes: 1920×1080, 390×844 and 844×390;
   - every decade of the range, at framings of 1%, 10% and 30%;
-  - eight off-centre directions;
+  - eight off-centre directions at the focus depth, the edge stretch, and the change in size
+    with depth;
   - the full pipeline (frame tree → focus → view units → camera) at both ends of the range;
   - exact positions while the focus glides between path stops.
 
-  Deliberately injected errors (a field of view 1% off, a conversion factor 1.2% off, a
-  flipped axis) make the tests fail.
+  Deliberately injected errors make the tests fail: a field of view 1% off, a conversion
+  factor 1.2% off, a flipped axis, a tilt of 0, or summing offsets above the lowest common
+  ancestor.
 
 ## 4. Focus along a path (D-014, D-125)
 
@@ -114,8 +122,9 @@ is listed under "Open points".
 
 ## Open points for the owner
 
-1. **C-3: 1% everywhere versus 3D perspective.** Choose: (a) 1% in the central circle
-   only, (b) a narrower field of view, or (c) a flat orthographic projection.
+1. **C-3: 1% everywhere versus 3D perspective.** Choose: (a) 1% at the focus depth in the
+   central circle only, (b) a narrower field of view and less tilt, or (c) a flat
+   orthographic projection.
 2. **D-120: levels drawn.** The prototype draws every object whose opacity is above zero.
    It has not been limited to the current scale level and its neighbours. Benchmarks on
    the owner's own devices (D-171) will show whether the limit is needed.
