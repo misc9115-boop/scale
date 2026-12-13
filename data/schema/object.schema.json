@@ -1,0 +1,451 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cosmic Scale object",
+  "description": "One object file (D-113). Field rules come from D-046 to D-068. Where the decisions left the exact shape open, the choice is listed in docs/inferred-decisions.md (I-020 to I-031).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "kind",
+    "category",
+    "placement",
+    "knowledge_status",
+    "size"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "description": "D-046: a specific individual or a representative type. 'scale-marker' is for theoretical scales such as the Planck length, which are not objects (I-021).",
+      "enum": [
+        "individual",
+        "representative-type",
+        "scale-marker"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "minLength": 1
+    },
+    "part_of": {
+      "description": "D-049: the object that contains this one. Null only for the outermost object.",
+      "anyOf": [
+        {
+          "$ref": "#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "related": {
+      "description": "D-049: related concepts (educational links).",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "placement": {
+      "description": "Where the object appears on the journey (D-014, D-034).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "role"
+      ],
+      "properties": {
+        "path": {
+          "enum": [
+            "outward",
+            "inward"
+          ]
+        },
+        "role": {
+          "enum": [
+            "path-stop",
+            "side-trip"
+          ]
+        },
+        "attached_to": {
+          "description": "For a side trip: the path stop it branches from.",
+          "$ref": "#/$defs/id"
+        }
+      },
+      "if": {
+        "properties": {
+          "role": {
+            "const": "side-trip"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "attached_to"
+        ]
+      }
+    },
+    "knowledge_status": {
+      "description": "D-054.",
+      "enum": [
+        "Observed",
+        "Measured indirectly",
+        "Inferred",
+        "Hypothesis",
+        "Disputed",
+        "Theoretical scale"
+      ]
+    },
+    "size": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "headline"
+      ],
+      "properties": {
+        "headline": {
+          "$ref": "#/$defs/measurement"
+        },
+        "other_values": {
+          "description": "D-051: every other credible published value, each with its source. Never averaged.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measurement"
+          }
+        },
+        "dimensions": {
+          "description": "D-052: full dimensions or shape axes where known, each a full measurement record, keyed by axis name (for example equatorial_diameter, polar_diameter).",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9]+(_[a-z0-9]+)*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/measurement"
+          }
+        }
+      }
+    },
+    "external_ids": {
+      "description": "D-047: identifiers in authoritative external records.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "review": {
+      "description": "Known problems with this object that are still to fix. Each is reported as a warning.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "open_issues": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "measurement": {
+      "description": "D-050 measurement record.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit",
+        "definition",
+        "uncertainty",
+        "boundary",
+        "source",
+        "check"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "unit": {
+          "const": "m"
+        },
+        "definition": {
+          "description": "D-052: which characteristic size this is.",
+          "type": "string",
+          "minLength": 1
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "derivation": {
+          "description": "How the value follows from the source when it is not quoted directly (for example 2 × a published radius).",
+          "type": "string",
+          "minLength": 1
+        },
+        "uncertainty": {
+          "$ref": "#/$defs/uncertainty"
+        },
+        "variation": {
+          "description": "D-059: sizes that vary.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max",
+            "conditions"
+          ],
+          "properties": {
+            "min": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "max": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "conditions": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "boundary": {
+          "description": "D-058. A missing explanation is reported as a warning until it is written.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "Sharp",
+                "Convention-defined",
+                "Model-defined",
+                "Unknown"
+              ]
+            },
+            "explanation": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "headline_reason": {
+          "description": "D-064: why this value is the headline.",
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "check": {
+          "description": "D-068: when and by whom this value was last checked, and how (I-023). Internal only, never shown in the app.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "last_checked",
+            "checker",
+            "verification"
+          ],
+          "properties": {
+            "last_checked": {
+              "type": "string",
+              "format": "date"
+            },
+            "checker": {
+              "type": "string",
+              "minLength": 1
+            },
+            "verification": {
+              "enum": [
+                "verified-official-page",
+                "pointer-only",
+                "unverified-memory"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "description": "D-050 uncertainty types. 'not-quantified' marks a value whose uncertainty has not been researched yet; the validator warns about it (I-022).",
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "amount"
+          ],
+          "properties": {
+            "type": {
+              "const": "plus-minus"
+            },
+            "amount": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "confidence": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "plus",
+            "minus"
+          ],
+          "properties": {
+            "type": {
+              "const": "asymmetric"
+            },
+            "plus": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "minus": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "confidence": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "min",
+            "max"
+          ],
+          "properties": {
+            "type": {
+              "const": "range"
+            },
+            "min": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "max": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "upper-limit"
+            },
+            "confidence": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "note"
+          ],
+          "properties": {
+            "type": {
+              "const": "not-quantified"
+            },
+            "note": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "source": {
+      "description": "D-063 source tiers. Tier 2 needs a written justification.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "citation",
+        "tier"
+      ],
+      "properties": {
+        "citation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "doi": {
+          "type": "string",
+          "pattern": "^10\\.\\d{4,9}/\\S+$"
+        },
+        "arxiv": {
+          "type": "string",
+          "pattern": "^(\\d{4}\\.\\d{4,5}|[a-z-]+(\\.[A-Z]{2})?/\\d{7})$"
+        },
+        "tier": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "tier_justification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "published": {
+          "type": "string",
+          "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+        },
+        "retrieved": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "if": {
+        "properties": {
+          "tier": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "tier_justification"
+        ]
+      }
+    }
+  }
+}
