@@ -1,0 +1,38 @@
+# A person standing near the UT Tower: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: human-standing
+name: A person standing near the UT Tower
+kind: representative-type
+category: human scale
+part_of: ut-austin-campus
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 1.7
+    unit: m
+    definition: standing height of a typical adult (US adult mean, men and women together, rounded)
+    uncertainty:
+      type: not-quantified
+      note: published US adult means are about 1.61 m (women) to 1.75 m (men); individual heights vary
+        far more
+    boundary:
+      type: Sharp
+    source:
+      citation: 'US CDC National Center for Health Statistics, Anthropometric Reference Data for Children
+        and Adults: United States, 2015-2018 (Fryar CD et al., Vital and Health Statistics Series 3, No.
+        46, 2021)'
+      tier: 1
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: unverified-memory
+review:
+  open_issues:
+  - No acceptable source yet (D-063); the value must not be published until one is found.
+  - Starting spot (South Mall lawn, about 30.2850 N, 97.7394 W ± 50 m) is an estimate, not checked against
+    imagery (I-019).
+notes: CDC site not reachable from this session; mean values quoted from memory. Re-check before release.
+  Start object of the app.

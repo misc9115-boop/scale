@@ -1,0 +1,32 @@
+# Solar System - orbits of the planets (Neptune's orbit): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: planetary-orbits
+name: Solar System - orbits of the planets (Neptune's orbit)
+kind: individual
+category: planetary system
+part_of: heliosphere
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 9000000000000.0
+    unit: m
+    definition: diameter of Neptune's orbit (2 x semi-major axis 30.0699 au)
+    uncertainty:
+      type: not-quantified
+      note: approximate elements; Neptune's eccentricity 0.009
+    boundary:
+      type: Convention-defined
+    source:
+      citation: E.M. Standish, 'Keplerian Elements for Approximate Positions of the Major Planets', JPL
+        Solar System Dynamics, Table 1
+      tier: 1
+      url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+      retrieved: '2026-12-13'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
+notes: 'Display: ~60 au across.'

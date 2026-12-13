@@ -1,0 +1,31 @@
+# Austin, Texas: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: austin
+name: Austin, Texas
+kind: individual
+category: city
+part_of: texas
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Observed
+size:
+  headline:
+    value: 29000.0
+    unit: m
+    definition: square root of total city area (845.66 km2, US Census 2019 Gazetteer) - equivalent square
+      side
+    uncertainty:
+      type: not-quantified
+      note: a characteristic scale only; city limits are irregular and change by annexation
+    boundary:
+      type: Convention-defined
+    source:
+      citation: 'US Census Bureau, 2019 Gazetteer Files (Austin city, TX: 326.51 sq mi total area)'
+      tier: 1
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
+notes: Area seen only on Wikipedia (citing the Census Gazetteer); census.gov not reachable. Size derived
+  in this draft.

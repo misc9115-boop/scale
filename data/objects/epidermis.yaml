@@ -1,0 +1,40 @@
+# Epidermis (outer skin layer): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: epidermis
+name: Epidermis (outer skin layer)
+kind: representative-type
+category: tissue
+part_of: fingertip
+placement:
+  path: inward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 9.0e-05
+    unit: m
+    definition: thickness of the epidermis (typical body site)
+    uncertainty:
+      type: not-quantified
+      note: 31 µm (thinnest site) to 597 µm (sole of foot); glabrous fingertip skin is at the thick end
+        - site-specific value not found
+    variation:
+      min: 3.1e-05
+      max: 0.000597
+      conditions: by body site, from the thinnest site to the sole of the foot; no fingertip-specific
+        value found yet
+    boundary:
+      type: Convention-defined
+    source:
+      citation: 'Lintzeri D.A., Karimian N., Blume-Peytavi U., Kottner J. 2022, ''Epidermal thickness
+        in healthy humans: a systematic review and meta-analysis'', J Eur Acad Dermatol Venereol 36(8):1191-1200,
+        doi:10.1111/jdv.18123'
+      tier: 1
+      url: https://doi.org/10.1111/jdv.18123
+      doi: 10.1111/jdv.18123
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
+notes: Seen only on Wikipedia citing this meta-analysis; paper not opened (publisher blocked). A fingertip-specific
+  value should be taken from the meta-analysis tables.

@@ -1,0 +1,32 @@
+# DNA double helix: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: dna-double-helix
+name: DNA double helix
+kind: representative-type
+category: molecule
+part_of: nucleosome
+placement:
+  path: inward
+  role: path-stop
+knowledge_status: Observed
+size:
+  headline:
+    value: 2.0e-09
+    unit: m
+    definition: diameter of B-DNA (2 x 10 A helix radius)
+    uncertainty:
+      type: not-quantified
+      note: 2.0 nm in the crystal/fibre model; 2.2-2.6 nm measured in solution (Mandelkern et al. 1981)
+    boundary:
+      type: Model-defined
+    source:
+      citation: Watson J.D., Crick F.H.C. 1953, 'Molecular structure of nucleic acids', Nature 171:737;
+        Drew H.R. et al. 1981, 'Structure of a B-DNA dodecamer', PNAS 78:2179 (PDB 1BNA)
+      tier: 1
+      url: https://www.rcsb.org/structure/1BNA
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
+notes: '2.0 nm seen only on Wikipedia. Consistency check in this draft: PDB 1BNA atom-centre extents across
+  the helix are 2.1-2.3 nm.'

@@ -1,0 +1,37 @@
+# Earth: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: earth
+name: Earth
+kind: individual
+category: planet
+part_of: earth-moon-system
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 12756273.2
+    unit: m
+    definition: equatorial diameter (2 x equatorial radius 6378.1366 km)
+    derivation: 2 × the equatorial radius 6378.1366 km ± 0.0001 km
+    uncertainty:
+      type: plus-minus
+      amount: 0.2
+    boundary:
+      type: Convention-defined
+    source:
+      citation: 'JPL Solar System Dynamics, Planetary Physical Parameters (radius from Archinal B.A. et
+        al. 2018, Report of the IAU WG on Cartographic Coordinates and Rotational Elements: 2015, Celest.
+        Mech. Dyn. Astr. 130:22). IAU 2015 Resolution B3 nominal equatorial radius 6.3781e6 m (exact,
+        nominal).'
+      tier: 1
+      url: https://ssd.jpl.nasa.gov/planets/phys_par.html
+      retrieved: '2026-12-13'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
+notes: 'Display value: 12,756 km. Mean radius 6371.0084 km on same page. Boundary = reference ellipsoid
+  surface (convention). Uncertainty as written in the draft: ±0.2 m on the diameter (±0.0001 km on radius);
+  polar diameter is 43 km smaller.'

@@ -1,0 +1,34 @@
+# Jupiter: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: jupiter
+name: Jupiter
+kind: individual
+category: planet
+part_of: planetary-orbits
+placement:
+  path: outward
+  role: side-trip
+  attached_to: planetary-orbits
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 142984000.0
+    unit: m
+    definition: equatorial diameter at 1-bar level (2 x 71,492 km)
+    derivation: 2 × the equatorial radius 71,492 ± 4 km
+    uncertainty:
+      type: plus-minus
+      amount: 8000
+    boundary:
+      type: Convention-defined
+    source:
+      citation: JPL Solar System Dynamics, Planetary Physical Parameters; IAU 2015 Resolution B3 nominal
+        jovian equatorial radius 7.1492e7 m
+      tier: 1
+      url: https://ssd.jpl.nasa.gov/planets/phys_par.html
+      retrieved: '2026-12-13'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
+notes: A gas giant has no solid surface; the 1-bar pressure level is the convention.

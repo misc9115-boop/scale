@@ -1,0 +1,37 @@
+# Nucleosome (DNA wrapped around histone proteins): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: nucleosome
+name: Nucleosome (DNA wrapped around histone proteins)
+kind: individual
+category: protein-DNA complex
+part_of: chromatin-fibre
+placement:
+  path: inward
+  role: path-stop
+knowledge_status: Observed
+size:
+  headline:
+    value: 1.1e-08
+    unit: m
+    definition: diameter of the nucleosome core particle (disc ~11 nm across, ~5.5 nm high)
+    uncertainty:
+      type: not-quantified
+      note: about ±1 nm depending on definition; PDB 1KX5 atom coordinates including flexible histone
+        tails span ~16 x 13 x 7 nm (derived in this draft)
+    boundary:
+      type: Model-defined
+    source:
+      citation: 'Structure: Davey C.A., Sargent D.F., Luger K., Maeder A.W., Richmond T.J. 2002, ''Solvent
+        mediated interactions in the structure of the nucleosome core particle at 1.9 A resolution'',
+        J Mol Biol 319:1097, doi:10.1016/S0022-2836(02)00386-8 (PDB 1KX5). Dimension 11 x 5.5 nm: Luger
+        K. et al. 1997, Nature 389:251 (not yet seen directly).'
+      tier: 1
+      url: https://www.rcsb.org/structure/1KX5
+      doi: 10.1016/S0022-2836(02
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
+notes: PDB entry and its citation verified on files.rcsb.org; the 11 nm figure itself only seen on Wikipedia.
+  This is the inward path's 'protein from the PDB' (histone octamer + 147 bp DNA). Part of this citation
+  was located through Wikipedia, which is a pointer only (D-063); see the research draft.

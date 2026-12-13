@@ -1,0 +1,36 @@
+# Proton: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: proton
+name: Proton
+kind: individual
+category: hadron
+part_of: carbon-12-nucleus
+placement:
+  path: inward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 1.6815e-15
+    unit: m
+    definition: 2 x rms charge radius (r_p = 0.84075 fm)
+    derivation: 2 × the CODATA 2022 rms charge radius 0.84075(64) fm
+    uncertainty:
+      type: plus-minus
+      amount: 1.3e-18
+    boundary:
+      type: Model-defined
+    source:
+      citation: 'CODATA 2022 (Mohr P.J., Newell D.B., Taylor B.N., Tiesinga E., ''CODATA Recommended Values
+        of the Fundamental Physical Constants: 2022'', arXiv:2409.03787), NIST Reference on Constants,
+        Units and Uncertainty'
+      tier: 1
+      url: https://physics.nist.gov/cgi-bin/cuu/Value?rp
+      arxiv: '2409.03787'
+      retrieved: '2026-12-13'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
+notes: 'Unchanged from CODATA 2018. A proton has no hard edge; the charge radius is a defined average.
+  Neutron: similar size (not separately listed).'

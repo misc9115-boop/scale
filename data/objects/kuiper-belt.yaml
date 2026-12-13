@@ -1,0 +1,31 @@
+# Kuiper Belt (main region): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: kuiper-belt
+name: Kuiper Belt (main region)
+kind: individual
+category: small-body region
+part_of: heliosphere
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Observed
+size:
+  headline:
+    value: 15000000000000.0
+    unit: m
+    definition: diameter of the outer edge of the main Kuiper Belt (2 x ~50 au)
+    uncertainty:
+      type: not-quantified
+      note: edge is approximate; scattered disk continues to nearly 1,000 au
+    boundary:
+      type: Model-defined
+    source:
+      citation: 'NASA Science, ''Kuiper Belt: Facts'' (main region from ~30 au to ~50 au from the Sun)'
+      tier: 1
+      url: https://science.nasa.gov/solar-system/kuiper-belt/facts/
+      retrieved: '2026-12-13'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
+notes: 'Display: ~100 au across.'

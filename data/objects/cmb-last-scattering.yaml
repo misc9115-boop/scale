@@ -1,0 +1,39 @@
+# Cosmic microwave background - the limit of what can be seen: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: cmb-last-scattering
+name: Cosmic microwave background - the limit of what can be seen
+kind: individual
+category: cosmological horizon
+part_of: observable-universe
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Inferred
+size:
+  headline:
+    value: 8.6e+26
+    unit: m
+    definition: comoving diameter of the last-scattering surface (2 x 14.0 Gpc)
+    uncertainty:
+      type: not-quantified
+      note: model-dependent; ~1% level. Planck 2018 base-LCDM gives D_M = r*/theta* = 144.43 Mpc / 0.0104110
+        = 13.87 Gpc radius (diameter 8.56e26 m, derived in this draft)
+    boundary:
+      type: Model-defined
+    source:
+      citation: 'Gott J.R. III et al. 2005, ''A Map of the Universe'', ApJ 624, 463 (arXiv:astro-ph/0310571);
+        cross-check: Planck Collaboration 2020, ''Planck 2018 results. VI. Cosmological parameters'',
+        A&A 641, A6 (arXiv:1807.06209) and PDG 2024 Astrophysical Constants (r* = 144.43(26) Mpc)'
+      tier: 1
+      url: https://arxiv.org/abs/astro-ph/0310571
+      arxiv: astro-ph/0310571
+      retrieved: '2026-12-13'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
+review:
+  open_issues:
+  - Second outer endpoint next to the observable universe; owner to decide whether it stays (I-018).
+notes: 'Label: ''limit of what can be seen'' - before this the universe was opaque to light. Gott''s 14.0
+  Gpc uses WMAP-era parameters.'

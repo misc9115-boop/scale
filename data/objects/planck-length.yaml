@@ -1,0 +1,38 @@
+# Planck length (theoretical scale): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: planck-length
+name: Planck length (theoretical scale)
+kind: scale-marker
+category: theoretical scale
+part_of: quark
+placement:
+  path: inward
+  role: path-stop
+knowledge_status: Theoretical scale
+size:
+  headline:
+    value: 1.616255e-35
+    unit: m
+    definition: NOT an object size. l_P = sqrt(hbar G / c^3)
+    uncertainty:
+      type: plus-minus
+      amount: 1.8e-40
+    boundary:
+      type: Unknown
+    source:
+      citation: 'CODATA 2022, NIST Reference on Constants, Units and Uncertainty: Planck length (also
+        PDG 2024 Astrophysical Constants)'
+      tier: 1
+      url: https://physics.nist.gov/cgi-bin/cuu/Value?plkl
+      retrieved: '2026-12-13'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
+review:
+  open_issues:
+  - part_of places the marker inside the quark stop for positioning only; it is a theoretical scale, not
+    a part (I-021).
+notes: The draft's kind 'marker' is now 'scale-marker', a kind added by I-021 (pending owner review).
+  Unchanged from CODATA 2018. End of inward path after the unknown gap (~16.4 orders of magnitude below
+  the quark radius limit).

@@ -1,0 +1,37 @@
+# UT Austin main campus: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: ut-austin-campus
+name: UT Austin main campus
+kind: individual
+category: place
+part_of: austin
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Observed
+size:
+  headline:
+    value: 1300.0
+    unit: m
+    definition: square root of campus area (431 acres = 1.74 km2) - an "equivalent square side", not a
+      measured width
+    uncertainty:
+      type: not-quantified
+      note: a characteristic scale only; true extent is irregular, about 1-2 km
+    boundary:
+      type: Convention-defined
+    source:
+      citation: The University of Texas at Austin, campus size 431 acres (institutional figure; the primary
+        university page has not been located yet)
+      tier: 2
+      tier_justification: 'None yet: the figure was only seen in a Wikipedia infobox. A university or
+        land-survey source is needed.'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
+review:
+  open_issues:
+  - No acceptable source yet (D-063); the value must not be published until one is found.
+notes: 'Size derived in this draft from area. Better: measure the campus outline on NAIP imagery. Part
+  of this citation was located through Wikipedia, which is a pointer only (D-063); see the research draft.'

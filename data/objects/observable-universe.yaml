@@ -1,0 +1,34 @@
+# Observable universe (particle horizon): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: observable-universe
+name: Observable universe (particle horizon)
+kind: individual
+category: cosmological horizon
+part_of: null
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Inferred
+size:
+  headline:
+    value: 8.8e+26
+    unit: m
+    definition: comoving diameter of the particle horizon (2 x 14.3 Gpc)
+    uncertainty:
+      type: not-quantified
+      note: model-dependent (depends on H0 and density parameters); ~1-2%
+    boundary:
+      type: Model-defined
+    source:
+      citation: Gott J.R. III et al. 2005, 'A Map of the Universe', ApJ 624, 463 (arXiv:astro-ph/0310571)
+      tier: 1
+      url: https://arxiv.org/abs/astro-ph/0310571
+      arxiv: astro-ph/0310571
+      retrieved: '2026-12-13'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
+notes: 'Only ~2% larger than the CMB surface; the shell between them cannot be seen with light. App design
+  choice: either end at cmb-last-scattering (8.6e26 m) or show this as a dashed outer limit. Wikipedia''s
+  14.26 Gpc / 8.8e26 m figure cites a textbook (Bars & Terning 2009), not checked.'

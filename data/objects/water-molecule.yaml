@@ -1,0 +1,38 @@
+# Water molecule: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: water-molecule
+name: Water molecule
+kind: individual
+category: molecule
+part_of: fingertip
+placement:
+  path: inward
+  role: side-trip
+  attached_to: dna-double-helix
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 2.8e-10
+    unit: m
+    definition: approximate effective diameter (~O-O nearest-neighbour distance in liquid water)
+    uncertainty:
+      type: not-quantified
+      note: about ±10% depending on definition; O-H bond ~0.096 nm, H-O-H angle 104.48 deg (gas phase)
+    boundary:
+      type: Model-defined
+    source:
+      citation: 'No source verified for the diameter. Bond angle 104.48 deg: Hoy A.R., Bunker P.R. 1979,
+        J. Mol. Spectrosc. 74:1 (not yet seen directly).'
+      tier: 2
+      tier_justification: 'None yet: no source was found for the diameter in draft v0.1.'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: unverified-memory
+review:
+  open_issues:
+  - No acceptable source yet (D-063); the value must not be published until one is found.
+  - 'Moved off the main path: smaller than the carbon atom it would follow (I-016).'
+notes: Needs a proper source (e.g. a liquid-water X-ray/neutron diffraction paper). About the same size
+  as one carbon atom. Part of this citation was located through Wikipedia, which is a pointer only (D-063);
+  see the research draft.
