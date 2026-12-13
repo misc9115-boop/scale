@@ -110,6 +110,12 @@ function World({ runtime, overlayContainer }: Props) {
         continue;
       }
       runtime.viewPosition(obj.id, tmp);
+      // Cull objects far outside the view before the GPU's float32 conversion, which
+      // would lose their precision anyway (D-118, D-119).
+      if (Math.abs(tmp[0]) > CULL_VIEW_UNITS || Math.abs(tmp[1]) > CULL_VIEW_UNITS || Math.abs(tmp[2]) > CULL_VIEW_UNITS) {
+        r.root.visible = false;
+        continue;
+      }
       const radius = (diameterPx / w) / 2; // view units
       r.root.visible = true;
       r.root.position.set(tmp[0], tmp[1], tmp[2]);
@@ -153,6 +159,9 @@ function World({ runtime, overlayContainer }: Props) {
 
   return <group ref={groupRef} />;
 }
+
+/** Objects farther than this from the focus, in view widths, are not drawn. */
+const CULL_VIEW_UNITS = 1e4;
 
 function describeSize(shape: string, sizeM: number, placeholder: boolean): string {
   const tag = placeholder ? ' · placeholder' : '';

@@ -39,4 +39,13 @@ test.describe('technical prototype (build step 2)', () => {
     await page.getByRole('button', { name: 'Pause' }).click();
     await expect(page.getByText('Touring…')).toBeHidden();
   });
+
+  test('with reduced motion, the journey tape cuts straight to the target behind a fade (D-127)', async ({ page }) => {
+    await page.goto('/');
+    await page.getByLabel('Reduce motion').check();
+    await page.getByTestId('tick-planck-length').click({ force: true });
+    await expect(page.getByTestId('cut-fade')).toBeAttached();
+    // No flight: the readout shows the target at once, far sooner than a flight takes.
+    await expect(page.getByTestId('fov-scientific')).toContainText('10⁻³⁵', { timeout: 1_000 });
+  });
 });

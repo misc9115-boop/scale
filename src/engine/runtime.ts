@@ -1,4 +1,4 @@
-import { FRAMING_FRACTION, focusOffsetM, pathFocus, positionFromFocusM, type PathFocus } from '../scale/focus';
+import { FRAMING_FRACTION, pathFocus, positionFromFocusM, type PathFocus } from '../scale/focus';
 import { metresToView, smoothstep } from '../scale/view';
 import { ZoomController, type AutoplayDirection } from '../scale/zoom';
 import type { World } from './world';
@@ -12,6 +12,8 @@ export interface RuntimeSnapshot {
   overrideId: string | null;
   inGap: boolean;
   reducedMotion: boolean;
+  /** Increases on every reduced-motion jump, so the interface can play a short fade (D-127). */
+  cutCount: number;
 }
 
 type Listener = (s: RuntimeSnapshot) => void;
@@ -24,13 +26,14 @@ export class Runtime {
   readonly world: World;
   readonly zoom: ZoomController;
   focus: PathFocus;
-  focusOffset: [number, number, number] = [0, 0, 0];
   /** Side-trip object the camera has flown to (D-034, D-127), or null on the main path. */
   overrideId: string | null = null;
   overrideWeight = 0;
   private overrideTarget = 0;
   private flightTargetLog: number | null = null;
   reducedMotion: boolean;
+  /** Reduced-motion jumps so far; see RuntimeSnapshot.cutCount. */
+  cutCount = 0;
   private listeners = new Set<Listener>();
   private sinceEmit = Infinity;
 
@@ -78,12 +81,11 @@ export class Runtime {
 
   private recompute(): void {
     this.focus = pathFocus(this.world.pathStops, this.zoom.logWidth);
-    this.focusOffset = focusOffsetM(this.world.tree, this.focus, this.overrideId, smoothstep(this.overrideWeight));
   }
 
   /** Position of an object in view units, relative to the camera focus. */
   viewPosition(id: string, out: [number, number, number]): [number, number, number] {
-    const m = positionFromFocusM(this.world.tree, this.focus.anchorId, this.focusOffset, id);
+    const m = positionFromFocusM(this.world.tree, this.focus, this.overrideId, smoothstep(this.overrideWeight), id);
     const L = this.zoom.logWidth;
     out[0] = metresToView(m[0], L);
     out[1] = metresToView(m[1], L);
@@ -94,7 +96,21 @@ export class Runtime {
   flyToObject(id: string): void {
     const target = this.world.get(id);
     const targetLog = Math.log10(target.sizeM / FRAMING_FRACTION);
-    if (target.role === 'side-trip') {
+    const sideTrip = target.role === 'side-trip';
+    if (this.reducedMotion) {
+      // Reduced motion: no flight. Cut straight to the target behind a short fade (D-127).
+      this.zoom.stopAutoplay();
+      this.zoom.jumpTo(targetLog);
+      this.overrideId = sideTrip ? id : null;
+      this.overrideTarget = sideTrip ? 1 : 0;
+      this.overrideWeight = this.overrideTarget;
+      this.flightTargetLog = null;
+      this.cutCount += 1;
+      this.recompute();
+      this.emit();
+      return;
+    }
+    if (sideTrip) {
       this.overrideId = id;
       this.overrideTarget = 1;
       this.overrideWeight = 0;
@@ -103,13 +119,19 @@ export class Runtime {
       this.overrideTarget = 0;
       this.flightTargetLog = null;
     }
-    this.zoom.flyTo(targetLog, this.reducedMotion);
+    this.zoom.flyTo(targetLog);
     this.emit();
   }
 
   returnToPath(): void {
     this.overrideTarget = 0;
     this.flightTargetLog = null;
+    if (this.reducedMotion && this.overrideId) {
+      this.overrideWeight = 0;
+      this.overrideId = null;
+      this.cutCount += 1;
+      this.recompute();
+    }
     this.emit();
   }
 
@@ -148,6 +170,7 @@ export class Runtime {
       overrideId: this.overrideId,
       inGap: this.inGap,
       reducedMotion: this.reducedMotion,
+      cutCount: this.cutCount,
     };
   }
 

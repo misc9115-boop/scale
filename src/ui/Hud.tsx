@@ -37,6 +37,7 @@ export function Hud({ runtime }: { runtime: Runtime }) {
   const touring = snap.autoplay !== null;
   return (
     <div className="hud">
+      {snap.cutCount > 0 && <div key={snap.cutCount} className="cut-fade" aria-hidden="true" data-testid="cut-fade" />}
       <header className="hud-top">
         <div className="readout" role="status" aria-live="off">
           <span className="readout-label">Field of view</span>
