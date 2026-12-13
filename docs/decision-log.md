@@ -375,7 +375,7 @@ Details in the full text that the summary did not show (**awaiting the owner's c
 - UX-Q-10: at least a 24 × 24 px target; no pulse in reduced-motion mode.
 - UX-Q-11: the view stays centred on the path or the chosen side trip; hotspots and the tape are the ways to move sideways.
 - UX-Q-12: tapping or clicking a label or object opens its panel.
-- UX-Q-13: the switch sits at the top of the panel; the first choice becomes the remembered default; where full dimensions are not recorded, the panel shows the shape axes, where recorded.
+- UX-Q-13: the switch sits at the top of the panel; the first choice becomes the remembered default; the panel shows "full dimensions or shape axes, where recorded" (the summary said only full dimensions).
 - UX-Q-14: Escape also skips; hints disappear after the first zoom.
 - UX-Q-15: the three states are named peek, half and full; the peek state shows name, size and status.
 - UX-Q-16: largest object on the right; on phones the row scrolls sideways.
