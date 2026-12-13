@@ -1,9 +1,8 @@
 # 9. UI/UX Specification
 
-**Status: draft for owner approval (D-154, D-157 step 1, D-162). All 24 questions in
-section 12 are answered: the owner accepted every recommendation on 2026-12-13 (D-188).
-Some details of the full recommendations were not in the summary the owner saw; they await
-the owner's confirmation (see section 12).**
+**Status: approved by the owner on 2026-12-13 (D-189; D-154, D-157 step 1, D-162). All 24
+questions in section 12 are answered: the owner accepted every recommendation (D-188) and
+then confirmed the details that the summary did not show (D-189).**
 This document collects everything decided about what users see and do.
 
 How to read it:
@@ -121,8 +120,8 @@ Elements the overlay must contain (approved):
     (I-035).
   - From 0.1 light-year up, the parsec equivalent (pc, kpc, Mpc) follows on the plain
     line, for example "4.24 ly · 1.3 pc".
-- **Approved (D-188):** parsecs move to the info panel (UX-Q-05). That the readout keeps
-  its plain line awaits the owner's confirmation (see D-188 in the decision log).
+- **Approved (D-188, D-189):** the plain line stays; parsecs move to the info panel
+  (UX-Q-05).
 
 ### 4.2 Scale bar
 
@@ -261,7 +260,7 @@ Elements the overlay must contain (approved):
 | --- | --- |
 | Object name, and whether it is a specific individual or a representative type, shown to users | D-046 |
 | One headline value with its definition named; every alternative definition and source | D-028 |
-| The headline "characteristic size" for display (full dimensions or shape axes are recorded where known; the panel shows them at intermediate and advanced level, UX-Q-13, D-188; shape axes await the owner's confirmation) | D-052 |
+| The headline "characteristic size" for display (full dimensions or shape axes are recorded where known; the panel shows them at intermediate and advanced level, UX-Q-13, D-188, D-189) | D-052 |
 | Numbers, including uncertainty, always in the info panel | D-042 |
 | Typical values of representative types always shown with their range | D-065 |
 | Boundary type (Sharp, Convention-defined, Model-defined, Unknown) with a short explanation | D-058 |
@@ -417,7 +416,7 @@ Each question lists the options offered. On 2026-12-13 the owner was shown a one
 summary of each recommendation, with a link to this text, and accepted them all (D-188). The
 accepted option is marked **Approved (D-188)**; the sentence after it is the reason given
 with the recommendation, not part of the decision. Details of the full text that the summary
-did not show are listed under D-188 in the decision log and await the owner's confirmation. "WCAG" means WCAG 2.2, which D-092 requires at Level AA.
+did not show are listed under D-188 in the decision log; the owner confirmed them (D-189). "WCAG" means WCAG 2.2, which D-092 requires at Level AA.
 
 ### Layout
 

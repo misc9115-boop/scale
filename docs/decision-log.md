@@ -6,7 +6,7 @@ Dec 13, 2026
 
 ## Status
 
-Round 1 (Product vision and core experience), Round 2 (Scientific scope), Round 3 (Core visualization), Round 4 (Object database), Round 5 (Scientific accuracy), Round 6 (Education), Round 7 (Exploration), Round 8–9 (Visual design and assets), Round 10 (Accounts and community), Round 11 (Architecture), Round 12 (Math and rendering), Round 13 (Content management), Round 14 (Financial and operational) and Round 15–16 (Testing, development and release) are complete. Rounds 8–9 and 15–16 were merged. The interview is finished. The owner approved the final review package (D-161). Round 17 settled the open questions (D-164 to D-174). The owner authorized development on 2026-12-13 (D-175 to D-177), and work is under way in misc9115-boop/scale. Conflicts C-1, C-3 and C-4 were resolved the same day (D-178 to D-180), and Wikipedia mirrors were banned (D-181). The owner then settled the remaining open items, named the benchmark devices and postponed the benchmarks (D-182 to D-187). The owner answered the 24 UI/UX questions (D-188).
+Round 1 (Product vision and core experience), Round 2 (Scientific scope), Round 3 (Core visualization), Round 4 (Object database), Round 5 (Scientific accuracy), Round 6 (Education), Round 7 (Exploration), Round 8–9 (Visual design and assets), Round 10 (Accounts and community), Round 11 (Architecture), Round 12 (Math and rendering), Round 13 (Content management), Round 14 (Financial and operational) and Round 15–16 (Testing, development and release) are complete. Rounds 8–9 and 15–16 were merged. The interview is finished. The owner approved the final review package (D-161). Round 17 settled the open questions (D-164 to D-174). The owner authorized development on 2026-12-13 (D-175 to D-177), and work is under way in misc9115-boop/scale. Conflicts C-1, C-3 and C-4 were resolved the same day (D-178 to D-180), and Wikipedia mirrors were banned (D-181). The owner then settled the remaining open items, named the benchmark devices and postponed the benchmarks (D-182 to D-187). The owner answered the 24 UI/UX questions (D-188), then confirmed the remaining details and approved the UI/UX Specification (D-189).
 
 - Only decisions the project owner has explicitly approved are recorded as approved.
 - Undecided items stay listed as open. They are never filled in with defaults.
@@ -329,11 +329,12 @@ Version 1.0 is built engine-first in small approved tasks. Every change passes a
 
 | ID | Topic | Decision |
 | --- | --- | --- |
-| D-188 | UI/UX questions | The owner accepted the recommended option of all 24 questions in the UI/UX Specification draft (`09-ui-ux-specification.md`, section 12, UX-Q-01 to UX-Q-24). The owner was shown a one-line summary of each recommendation, with a link to the full text, and accepted them all. The answers are listed below. Details that were in the full text but not in the summary await the owner's confirmation. |
+| D-188 | UI/UX questions | The owner accepted the recommended option of all 24 questions in the UI/UX Specification draft (`09-ui-ux-specification.md`, section 12, UX-Q-01 to UX-Q-24). The owner was shown a one-line summary of each recommendation, with a link to the full text, and accepted them all. The answers are listed below. Details that were in the full text but not in the summary were confirmed by D-189. |
+| D-189 | UI/UX details and document approval | The owner confirmed every detail listed below as not shown in the summary ("yes confirm all"), and approved the UI/UX Specification (`09-ui-ux-specification.md`) for merging (D-154). |
 
 ### UI/UX answers (D-188)
 
-Each answer gives the full recommended option. Where it says more than the summary the owner saw, or less, the difference is listed below the table and awaits the owner's confirmation.
+Each answer gives the full recommended option. Where it says more than the summary the owner saw, or less, the difference is listed below the table; the owner confirmed these (D-189).
 
 | Question | Answer |
 | --- | --- |
@@ -362,7 +363,7 @@ Each answer gives the full recommended option. Where it says more than the summa
 | UX-Q-23 | Loading shows a thin cyan progress line at the top, with "Loading" for screen readers; the opening starts when the scene is ready. |
 | UX-Q-24 | Offline, an object whose image is not cached is drawn without it, with the note "Image not available offline". |
 
-Details in the full text that the summary did not show (**awaiting the owner's confirmation**):
+Details in the full text that the summary did not show (**confirmed by the owner, D-189**):
 
 - UX-Q-02: the info panel sits on the right on desktop.
 - UX-Q-03: the settings panel holds the default level, reduced motion, quality, observed / present-day and uncertainty outlines.
@@ -921,6 +922,7 @@ three.js on WebGL 2 is the most mature, widely supported basis, and the 62-order
 
 | Date | Change |
 | --- | --- |
+| 2026-12-13 | D-189 recorded: the D-188 details confirmed; the UI/UX Specification approved. |
 | 2026-12-13 | D-188 recorded: all 24 UI/UX recommendations accepted. |
 | 2026-12-13 | D-186 and D-187 recorded: partial phone coverage accepted; benchmarks postponed. |
 | 2026-12-13 | D-185 recorded: benchmark devices named; C-5 resolved; I-038 superseded. |
