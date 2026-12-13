@@ -1,0 +1,8 @@
+# Security headers for static hosting (D-151). Cloudflare reads this file.
+# The Content-Security-Policy must start with CONTENT_SECURITY_POLICY from vite.config.ts (checked by a unit test).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
