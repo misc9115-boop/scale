@@ -80,6 +80,14 @@ Each entry gives the choice, why it was made, and how to reverse it.
 | I-027 | Each object's `part_of` names the smallest listed object that encloses it. Examples: person → campus, Earth → Earth–Moon system, red blood cell → fingertip, E. coli → person, SARS-CoV-2 → Earth, Crab Nebula → Milky Way. The cell nucleus is placed in the epidermis, because corneocytes have no nucleus. | D-049 needs containment for nesting checks and positions. The research draft gave only the stop each side trip branches from. | Edit `part_of` in the object files. |
 | I-019 | The starting point is the South Mall lawn, about 120 m south of the Main Building at about 30.2850 N, 97.7394 W (±50 m). | D-164 puts the start on the University of Texas at Austin campus, near the UT Tower. The spot is an estimate and **has not been checked against imagery**. The USGS map services cannot be reached from the build environment. | Pick a different spot. |
 
+## Engine details recorded with the Math and Rendering Specification (D-128)
+
+| ID | Choice | Why | To reverse |
+| --- | --- | --- | --- |
+| I-033 | **Focus glide:** between two path stops the focus holds on the smaller stop for the first 30% of the interval (in log view width), holds on the larger stop for the last 30%, and glides between them on a smoothstep curve. | The object being looked at stays centred while it fills the view, and the glide has no sudden start or stop. | `pathFocus` in `src/scale/focus.ts`. |
+| I-034 | **Labels:** path objects are labelled between 10 px and 1.6 screen widths across. Side trips get a hotspot whenever they are visible, up to 1.6 screen widths across. At most 14 labels are shown at once. | D-037 and D-034 made concrete: small enough to read, and gone once an object fills the screen. | `src/scene/CosmicCanvas.tsx` and `POOL` in `src/ui/overlay.ts`. |
+| I-035 | **Number display:** the scientific readout shows 2 significant figures and the human readout 3. Kilometres run up to 10⁷ km, astronomical units up to 0.1 light-year, then light-years. Below 10⁻³⁰ m the human readout uses scientific notation. | D-035, D-036 and D-066 made concrete: few enough digits that no placeholder or rounded value looks more precise than it is. Kilometres reach the Sun and the Moon's orbit; au cover the solar system. | `src/scale/units.ts`. |
+
 ## Known issues (not decisions)
 
 - Journey-tape ticks for objects close in size sit within about 2 px of each other and are hard to tap. This is for the UI/UX Specification.
