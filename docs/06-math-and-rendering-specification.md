@@ -3,7 +3,9 @@
 **Status: draft for owner approval (D-128).** This document describes what the prototype
 engine does (PRs #2 and #3). Numbers that the decision log does not fix are inferred
 decisions (I-xxx in `inferred-decisions.md`), marked where they are used. I-033 to I-035
-were added with this document to cover numbers that had no entry before.
+were added with this document to cover numbers that had no entry before. I-032 (flights to
+side trips) is recorded in PR #3, together with the code it describes, so this document
+should merge after PR #3.
 The owner approves the technical details as a whole (D-128). Anything a user would notice
 is listed under "Open points".
 
@@ -88,8 +90,8 @@ is listed under "Open points".
 ## 5. Motion (D-031, D-032, D-125, D-127, D-129)
 
 - **Free zoom.** The wheel, a pinch, the keys or the + and − buttons move L directly. Any
-  of these ends a flight. During a flight to or between side trips, the camera stops where
-  it is and "Back to path" stays on offer (I-032).
+  of these ends a flight. During a flight to, between or back from side trips, the camera
+  stops where it is and "Back to path" stays on offer (I-032).
 - **Autoplay.**
   - **Pace.** The tour moves at a constant 0.15 decades per second, times the speed
     setting (0.25× to 4×).
@@ -126,9 +128,9 @@ is listed under "Open points".
 
 ## 7. Display of numbers (D-035, D-036, D-066)
 
-- **Scientific readout (I-035).** Two significant figures and a superscript exponent, for
-  example 4.2 × 10⁷ m.
-- **Human readout (I-035).** Three significant figures.
+- **Scientific readout (I-035).** At most two significant figures (trailing zeros are
+  dropped, so 10⁷ m reads "1 × 10⁷ m") and a superscript exponent, for example 4.2 × 10⁷ m.
+- **Human readout (I-035).** At most three significant figures.
   - Below 10⁻³⁰ m, scientific notation (smaller than the smallest SI prefix).
   - SI prefixes from quecto to kilo, then kilometres up to 10⁷ km.
   - Then astronomical units up to 0.1 light-year, then light-years, million ly and
@@ -138,6 +140,8 @@ is listed under "Open points".
     (999.9 m reads "1 km"), and the light-year bands work the same way (999,999.9 ly reads
     "1 million ly"). Kilometres and astronomical units can read 1,000 or more, for example
     "1,000 km" or "1,000 au".
+- **Object labels** give sizes in the human form with at most two significant figures, and
+  the Planck-length marker with four (its relative uncertainty is about 10⁻⁵, D-066).
 - **Invalid lengths** show a dash, never zero.
 
 ## Open points for the owner
