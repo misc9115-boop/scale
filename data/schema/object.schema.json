@@ -405,7 +405,8 @@
         },
         "url": {
           "type": "string",
-          "format": "uri"
+          "format": "uri",
+          "maxLength": 2048
         },
         "doi": {
           "type": "string",

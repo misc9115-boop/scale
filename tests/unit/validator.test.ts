@@ -161,6 +161,9 @@ describe('dataset validator (D-072)', () => {
       { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https%3A%2F%2Fen.%2577ikipedia.org%2Fwiki%2FProton' },
       { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https://en.%77ikipedia.org/wiki/Proton?x=%C3%28' },
       { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https://en.wikipedia.org./wiki/Proton' },
+      { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https://en.wikipedia.org%5Cwiki/Proton' },
+      { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https://en.wikipedia%E3%80%82org/wiki/Proton' },
+      { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https://en.wikipedia.org&sa=D' },
       { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https%3A%2F%2Fen.%25252525252577ikipedia.org%2Fwiki%2FProton' },
     ]) {
       const o = object('a', 1);
@@ -169,12 +172,32 @@ describe('dataset validator (D-072)', () => {
     }
   });
 
+  it('rejects source URLs longer than 2,048 characters', () => {
+    const o = object('a', 1);
+    (o.size as { headline: Obj }).headline = measurement(1, {
+      source: { citation: 'x', tier: 1, url: `https://example.org/${'a'.repeat(2100)}` },
+    });
+    expect(errorsOf(o).join()).toMatch(/2048|longer/);
+  });
+
   it('does not mistake other URLs for Wikipedia', () => {
     const o = object('a', 1);
     (o.size as { headline: Obj }).headline = measurement(1, {
       source: { citation: 'x', tier: 1, published: '2024', retrieved: '2026-12-13', url: 'https://example.org/data/wikipedia.csv' },
     });
     expect(errorsOf(o)).toEqual([]);
+    for (const url of [
+      'https://example.org/papers/wikipedia.org-study.pdf',
+      'https://doi.org/10.1000/wikipedia.2020',
+      'https://new.wikidata.organic.example.com/x',
+      'https://w.wiki.example.org/x',
+    ]) {
+      const p = object('p', 1);
+      (p.size as { headline: Obj }).headline = measurement(1, {
+        source: { citation: 'x', tier: 1, published: '2024', retrieved: '2026-12-13', url },
+      });
+      expect(errorsOf(p)).toEqual([]);
+    }
   });
 
   it('checks precision against a range and the digits of the uncertainty itself (D-066)', () => {
@@ -203,6 +226,12 @@ describe('dataset validator (D-072)', () => {
       (f.size as { headline: Obj }).headline = measurement(value, { uncertainty: { type: 'range', min, max } });
       expect(errorsOf(f).join()).toMatch(/more digits/);
     }
+    // A value exactly at the limit passes.
+    const ok = object('ok', 9.3201e-10);
+    (ok.size as { headline: Obj }).headline = measurement(9.3201e-10, {
+      uncertainty: { type: 'range', min: 9.319e-10, max: 9.321e-10 },
+    });
+    expect(errorsOf(ok).join()).not.toMatch(/more digits/);
     const z = object('z', 1.5);
     (z.size as { headline: Obj }).headline = measurement(1.5, { uncertainty: { type: 'range', min: 1.5, max: 1.5 } });
     expect(errorsOf(z).join()).toMatch(/min below max/);
@@ -251,6 +280,12 @@ describe('rangeStep', () => {
     expect(rangeStep(1, 2)).toBe(-1);
     expect(rangeStep(100, 300)).toBe(2);
     expect(rangeStep(2, 2)).toBeNull();
+    // Bounds near double resolution, far-apart exponents and large finest digits.
+    expect(rangeStep(5029102.930822965, 5029102.930822984)).toBe(-9);
+    expect(rangeStep(4.420388487587261e34, 4.420388487587281e34)).toBe(20);
+    expect(rangeStep(1e-300, 1e300)).toBe(299);
+    expect(rangeStep(1e25, 3e25)).toBe(25);
+    expect(rangeStep(1e-35, 8.8e26)).toBe(26);
   });
 });
 
