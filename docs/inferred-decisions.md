@@ -99,7 +99,7 @@ Each entry gives the choice, why it was made, and how to reverse it.
 
 ## Known issues (not decisions)
 
-- Journey-tape ticks for objects close in size sit within about 2 px of each other and are hard to tap. This is for the UI/UX Specification.
+- Journey-tape ticks for objects close in size sit within about 2 px of each other and are hard to tap. Answered by UX-Q-08 (D-188): overlapping ticks merge into one; the prototype is still to be changed.
 - three.js prints a deprecation warning for `THREE.Clock`, which comes from @react-three/fiber.
 - The commit message of `T-002: Address independent review` cites D-120 for range-end framing. D-120 is "levels drawn"; the correct reference is D-006 and I-011 above.
 - On narrow phone screens, object labels can be clipped at the left edge of the screen.

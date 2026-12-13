@@ -6,7 +6,7 @@ Dec 13, 2026
 
 ## Status
 
-Round 1 (Product vision and core experience), Round 2 (Scientific scope), Round 3 (Core visualization), Round 4 (Object database), Round 5 (Scientific accuracy), Round 6 (Education), Round 7 (Exploration), Round 8–9 (Visual design and assets), Round 10 (Accounts and community), Round 11 (Architecture), Round 12 (Math and rendering), Round 13 (Content management), Round 14 (Financial and operational) and Round 15–16 (Testing, development and release) are complete. Rounds 8–9 and 15–16 were merged. The interview is finished. The owner approved the final review package (D-161). Round 17 settled the open questions (D-164 to D-174). The owner authorized development on 2026-12-13 (D-175 to D-177), and work is under way in misc9115-boop/scale. Conflicts C-1, C-3 and C-4 were resolved the same day (D-178 to D-180), and Wikipedia mirrors were banned (D-181). The owner then settled the remaining open items, named the benchmark devices and postponed the benchmarks (D-182 to D-187).
+Round 1 (Product vision and core experience), Round 2 (Scientific scope), Round 3 (Core visualization), Round 4 (Object database), Round 5 (Scientific accuracy), Round 6 (Education), Round 7 (Exploration), Round 8–9 (Visual design and assets), Round 10 (Accounts and community), Round 11 (Architecture), Round 12 (Math and rendering), Round 13 (Content management), Round 14 (Financial and operational) and Round 15–16 (Testing, development and release) are complete. Rounds 8–9 and 15–16 were merged. The interview is finished. The owner approved the final review package (D-161). Round 17 settled the open questions (D-164 to D-174). The owner authorized development on 2026-12-13 (D-175 to D-177), and work is under way in misc9115-boop/scale. Conflicts C-1, C-3 and C-4 were resolved the same day (D-178 to D-180), and Wikipedia mirrors were banned (D-181). The owner then settled the remaining open items, named the benchmark devices and postponed the benchmarks (D-182 to D-187). The owner answered the 24 UI/UX questions (D-188), then confirmed the remaining details and approved the UI/UX Specification (D-189).
 
 - Only decisions the project owner has explicitly approved are recorded as approved.
 - Undecided items stay listed as open. They are never filled in with defaults.
@@ -324,6 +324,70 @@ Version 1.0 is built engine-first in small approved tasks. Every change passes a
 | D-185 | Benchmark devices (D-171) | Computer: Intel Core i5-6600K at 3.5 GHz with an NVIDIA GeForce GTX 1070. Phone: iPhone 14 Pro Max. These are the owner's own devices for the benchmarks of D-123 and D-124. This answers D-171 and resolves C-5. |
 | D-186 | Phone target coverage | The owner accepts that the iPhone 14 Pro Max (D-185) only partly tests the 30 fps target for mid-range phones from about 2021 (D-123). |
 | D-187 | Benchmark timing | The owner postpones the benchmark tooling and benchmark runs until later; no time was given. (Consequence, not part of the decision: D-157 puts the benchmarks in build step 2, so by D-157 and I-036, build step 3 waits for them unless the owner decides otherwise.) |
+
+## Approved decisions — UI/UX (2026-12-13)
+
+| ID | Topic | Decision |
+| --- | --- | --- |
+| D-188 | UI/UX questions | The owner accepted the recommended option of all 24 questions in the UI/UX Specification draft (`09-ui-ux-specification.md`, section 12, UX-Q-01 to UX-Q-24). The owner was shown a one-line summary of each recommendation, with a link to the full text, and accepted them all. The answers are listed below. Details that were in the full text but not in the summary were confirmed by D-189. |
+| D-189 | UI/UX details and document approval | The owner confirmed every detail listed below as not shown in the summary ("yes confirm all"), and approved the UI/UX Specification (`09-ui-ux-specification.md`) for merging (D-154). |
+
+### UI/UX answers (D-188)
+
+Each answer gives the full recommended option. Where it says more than the summary the owner saw, or less, the difference is listed below the table; the owner confirmed these (D-189).
+
+| Question | Answer |
+| --- | --- |
+| UX-Q-01 | The info panel becomes a bottom sheet below 768 CSS px of width. |
+| UX-Q-02 | The prototype layout stays: the scene fills the screen; readout top left; scale bar, controls and journey tape along the bottom; info panel on the right on desktop. |
+| UX-Q-03 | One settings panel behind a gear button holds the default level, reduced motion, quality, observed / present-day and uncertainty outlines. The mute control stays visible. |
+| UX-Q-04 | A menu button opens the pages, each over the paused scene. A Credits page in the app lists every third-party asset with its licence and credit line, generated from the manifest. The cosmological model is named on the About page and in the panels of objects whose distances depend on it. |
+| UX-Q-05 | Text is at least 12 px anywhere, 15 px for panel body text, 22 px for the scientific readout. The readout keeps its plain line; parsecs move to the info panel. |
+| UX-Q-06 | #A7B0BE joins the palette as secondary text. Panels are at least 80% opaque near-black, every text on the scene gets such a backing, and meaningful graphics use off-white or cyan, not cool grey. |
+| UX-Q-07 | Status and provenance are shown as text badges with a small icon and a word, in palette colours, plus a dashed outline in the scene for Inferred, Hypothesis and Disputed objects. |
+| UX-Q-08 | Journey-tape ticks that would overlap merge into one that opens a short list; every tick has at least a 24 × 24 px target. |
+| UX-Q-09 | A provenance change shows a one-line notice under the readout for about 3 seconds, also announced to screen readers. |
+| UX-Q-10 | Hotspots are small cyan rings with at least a 24 × 24 px target, pulsing once when they appear (not in reduced-motion mode). |
+| UX-Q-11 | No dragging to move the view sideways; hotspots and the tape move it. |
+| UX-Q-12 | Tapping or clicking a label or object opens its panel; this pauses autoplay, and a "Resume tour" button continues it. |
+| UX-Q-13 | The level switch is a three-part segmented control at the top of the panel; the first choice becomes the remembered default. The panel shows full dimensions or shape axes, where recorded, at intermediate and advanced level. |
+| UX-Q-14 | The first-visit opening lasts at most 15 seconds, with a visible Skip button (Escape also skips); hints disappear after the first zoom. |
+| UX-Q-15 | The phone bottom sheet has three states (peek, half, full), reachable by dragging or by buttons. |
+| UX-Q-16 | Comparison shows the objects in one row at true scale, largest on the right; on phones the row scrolls sideways. |
+| UX-Q-17 | Captions sit bottom centre above the journey tape, at least 16 px, on an 80% opaque near-black box, at most two lines. |
+| UX-Q-18 | Interface sounds play only for button presses and arrival at a path stop, quietly. |
+| UX-Q-19 | A share button sits in each info panel and in comparison mode, plus "Share this view" in the menu. |
+| UX-Q-20 | The scene is hidden from screen readers; the view is announced politely when it settles, and every object is reachable as a button on the tape and in the label list. |
+| UX-Q-21 | Primary controls on touch screens are at least 44 × 44 px; every target is at least 24 × 24 px. |
+| UX-Q-22 | Devices without WebGL 2 see a plain page that also suggests updating the browser and links to the About and glossary pages. |
+| UX-Q-23 | Loading shows a thin cyan progress line at the top, with "Loading" for screen readers; the opening starts when the scene is ready. |
+| UX-Q-24 | Offline, an object whose image is not cached is drawn without it, with the note "Image not available offline". |
+
+Details in the full text that the summary did not show (**confirmed by the owner, D-189**):
+
+- UX-Q-02: the info panel sits on the right on desktop.
+- UX-Q-03: the settings panel holds the default level, reduced motion, quality, observed / present-day and uncertainty outlines.
+- UX-Q-04: pages open over the paused scene; the Credits page lists every third-party asset with its licence and credit line, generated from the manifest; the cosmological model is also named on the About page.
+- UX-Q-05: 22 px for the scientific readout; the readout keeps its plain line.
+- UX-Q-06: #A7B0BE joins the palette as secondary text; panels are at least 80% opaque, in near-black; every text on the scene gets such a backing.
+- UX-Q-07: palette colours only; the dashed outline is only for Inferred, Hypothesis and Disputed objects.
+- UX-Q-08: every tick has at least a 24 × 24 px target.
+- UX-Q-09: the notice sits under the readout and is announced to screen readers.
+- UX-Q-10: at least a 24 × 24 px target; no pulse in reduced-motion mode.
+- UX-Q-11: the view stays centred on the path or the chosen side trip; hotspots and the tape are the ways to move sideways.
+- UX-Q-12: tapping or clicking a label or object opens its panel.
+- UX-Q-13: the switch sits at the top of the panel; the first choice becomes the remembered default; the panel shows "full dimensions or shape axes, where recorded" (the summary said only full dimensions).
+- UX-Q-14: Escape also skips; hints disappear after the first zoom.
+- UX-Q-15: the three states are named peek, half and full; the peek state shows name, size and status.
+- UX-Q-16: largest object on the right; on phones the row scrolls sideways.
+- UX-Q-17: above the journey tape, on an 80% opaque near-black box, at most two lines.
+- UX-Q-18: the sounds are quiet.
+- UX-Q-19: "Share this view" in the menu.
+- UX-Q-20: the scene is hidden from screen readers; the announcement is polite (it does not interrupt) and gives the field of view and the labelled objects; every object is reachable as a button on the tape and in the label list.
+- UX-Q-21: the 44 × 44 px minimum applies on touch screens only (the summary did not give this condition).
+- UX-Q-22: the page suggests updating the browser and links to the About and glossary pages.
+- UX-Q-23: the progress line is cyan and sits at the top; "Loading" for screen readers; the opening starts when the scene is ready.
+- UX-Q-24: the note reads "Image not available offline".
 
 ## Implications and notes — Conflict resolutions
 
@@ -858,6 +922,8 @@ three.js on WebGL 2 is the most mature, widely supported basis, and the 62-order
 
 | Date | Change |
 | --- | --- |
+| 2026-12-13 | D-189 recorded: the D-188 details confirmed; the UI/UX Specification approved. |
+| 2026-12-13 | D-188 recorded: all 24 UI/UX recommendations accepted. |
 | 2026-12-13 | D-186 and D-187 recorded: partial phone coverage accepted; benchmarks postponed. |
 | 2026-12-13 | D-185 recorded: benchmark devices named; C-5 resolved; I-038 superseded. |
 | 2026-12-13 | D-182 to D-184 recorded: C-6 resolved; remaining open items delegated to the AI (choices I-036 to I-038, pending owner review); benchmark computer partly named. |
