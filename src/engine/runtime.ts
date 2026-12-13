@@ -1,4 +1,4 @@
-import { FRAMING_FRACTION, pathFocus, positionFromFocusM, type PathFocus } from '../scale/focus';
+import { FRAMING_FRACTION, framedLogWidth, pathFocus, positionFromFocusM, type PathFocus } from '../scale/focus';
 import { metresToView, smoothstep } from '../scale/view';
 import { ZoomController, type AutoplayDirection } from '../scale/zoom';
 import type { World } from './world';
@@ -40,7 +40,7 @@ export class Runtime {
   constructor(world: World, reducedMotion = false) {
     this.world = world;
     this.reducedMotion = reducedMotion;
-    this.zoom = new ZoomController(Math.log10(world.start.sizeM / FRAMING_FRACTION));
+    this.zoom = new ZoomController(framedLogWidth(world.start.sizeM));
     this.zoom.setKeySizes(world.pathStops.map((s) => s.sizeM));
     this.focus = pathFocus(world.pathStops, this.zoom.logWidth);
     this.recompute();
@@ -95,7 +95,7 @@ export class Runtime {
 
   flyToObject(id: string): void {
     const target = this.world.get(id);
-    const targetLog = Math.log10(target.sizeM / FRAMING_FRACTION);
+    const targetLog = framedLogWidth(target.sizeM);
     const sideTrip = target.role === 'side-trip';
     if (this.reducedMotion) {
       // Reduced motion: no flight. Cut straight to the target behind a short fade (D-127).

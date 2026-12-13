@@ -67,7 +67,8 @@ function World({ runtime, overlayContainer }: Props) {
   const overlayRef = useRef<OverlayLayer | null>(null);
 
   useEffect(() => {
-    configureCamera(camera, size.width / size.height);
+    // The canvas can briefly measure 0 × 0 while the page lays out.
+    if (size.width > 0 && size.height > 0) configureCamera(camera, size.width / size.height);
   }, [camera, size.width, size.height]);
 
   useEffect(() => {

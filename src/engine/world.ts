@@ -1,5 +1,5 @@
 import { FrameTree } from '../scale/frames';
-import type { PathStop } from '../scale/focus';
+import { assertValidStops, type PathStop } from '../scale/focus';
 import type { Scene, SceneObject } from '../scene/model';
 
 /** Prepared, immutable view of a scene for the renderer and the interface. */
@@ -20,6 +20,7 @@ export class World {
       .filter((o) => o.role === 'path')
       .map((o) => ({ id: o.id, sizeM: o.sizeM }))
       .sort((a, b) => a.sizeM - b.sizeM);
+    assertValidStops(this.pathStops);
     const start = this.byId.get(scene.startId);
     if (!start) throw new Error(`Unknown start object ${scene.startId}`);
     this.start = start;

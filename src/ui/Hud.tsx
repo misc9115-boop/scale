@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { Runtime, RuntimeSnapshot } from '../engine/runtime';
 import { LOG_WIDTH_MAX, LOG_WIDTH_MIN, LIGHT_YEAR_M, PLANCK_LENGTH_M } from '../scale/constants';
-import { FRAMING_FRACTION } from '../scale/focus';
+import { framedLogWidth } from '../scale/focus';
 import { formatHuman, formatParsecs, formatScientific, niceScaleBarLength, superscript } from '../scale/units';
 import { SPEED_MAX, SPEED_MIN } from '../scale/zoom';
 
@@ -142,9 +142,8 @@ function JourneyTape({ runtime, logWidth, cutCount }: { runtime: Runtime; logWid
   }, [gliding, cutCount]);
   const span = LOG_WIDTH_MAX - LOG_WIDTH_MIN;
   const pct = (log: number) => ((log - LOG_WIDTH_MIN) / span) * 100;
-  const framedLog = (sizeM: number) => Math.log10(sizeM / FRAMING_FRACTION);
-  const gapFrom = pct(framedLog(PLANCK_LENGTH_M));
-  const gapTo = pct(framedLog(runtime.world.gapUpperM));
+  const gapFrom = pct(framedLogWidth(PLANCK_LENGTH_M));
+  const gapTo = pct(framedLogWidth(runtime.world.gapUpperM));
   const decades = [];
   for (let n = -35; n <= 25; n += 5) decades.push(n);
   return (
@@ -163,7 +162,7 @@ function JourneyTape({ runtime, logWidth, cutCount }: { runtime: Runtime; logWid
               key={o.id}
               type="button"
               className={`tape-tick ${o.role}`}
-              style={{ left: `${pct(framedLog(o.sizeM))}%` }}
+              style={{ left: `${pct(framedLogWidth(o.sizeM))}%` }}
               onClick={() => runtime.flyToObject(o.id)}
               aria-label={`Fly to ${o.name}`}
               title={o.name}
