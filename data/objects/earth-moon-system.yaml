@@ -1,0 +1,32 @@
+# Earth-Moon system: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: earth-moon-system
+name: Earth-Moon system
+kind: individual
+category: planetary system
+part_of: inner-solar-system
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 768800000.0
+    unit: m
+    definition: diameter of the Moon's orbit (2 x semi-major axis 384,400 km)
+    uncertainty:
+      type: not-quantified
+      note: orbit distance varies between ~363,300 km (perigee) and ~405,500 km (apogee)
+    boundary:
+      type: Model-defined
+    source:
+      citation: 'NASA NSSDC, Moon Fact Sheet (D.R. Williams), last updated 11 January 2024: semimajor
+        axis 0.3844 x 10^6 km'
+      tier: 1
+      url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+notes: 'Display: ~770,000 km across.'

@@ -1,0 +1,38 @@
+# Nearest stars - Alpha Centauri: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: alpha-centauri
+name: Nearest stars - Alpha Centauri
+kind: individual
+category: star system
+part_of: solar-neighbourhood
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 8.22e+16
+    unit: m
+    definition: diameter of a Sun-centred sphere reaching Alpha Centauri AB (2 x distance 1.3319 pc)
+    derivation: 2 × the distance 1.3319 ± 0.0007 pc
+    uncertainty:
+      type: plus-minus
+      amount: 43000000000000.0
+    boundary:
+      type: Convention-defined
+    source:
+      citation: Akeson R., Beichman C., Kervella P., Fomalont E., Benedict G.F. 2021, 'Precision Millimeter
+        Astrometry of the alpha Centauri AB System', AJ, doi:10.3847/1538-3881/abfaff (arXiv:2104.10086)
+      tier: 1
+      url: https://arxiv.org/abs/2104.10086
+      doi: 10.3847/1538-3881/abfaff
+      arxiv: '2104.10086'
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+notes: 'Proxima Centauri is slightly closer: 1.3008 ± 0.0006 pc (Benedict et al. 1999, as adopted in Kervella,
+  Thevenin & Lovis 2017, A&A 598, L7, arXiv:1611.03495 - seen). Proxima orbits AB at ~13,000 au (Kervella
+  2017). Gaia DR3 Proxima parallax 768.07 mas is from memory (SIMBAD was unavailable). Display: ~4.3-4.4
+  ly away.'

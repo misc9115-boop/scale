@@ -1,0 +1,32 @@
+# Hydrogen atom (ground state): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: hydrogen-atom
+name: Hydrogen atom (ground state)
+kind: individual
+category: atom
+part_of: water-molecule
+placement:
+  path: inward
+  role: side-trip
+  attached_to: carbon-atom
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 1.06e-10
+    unit: m
+    definition: 2 x Bohr radius (a0 = 5.29177210544e-11 m), a conventional size for the 1s electron cloud
+    uncertainty:
+      type: not-quantified
+      note: a0 known to 1.6e-10 relative; the cloud itself has no edge
+    boundary:
+      type: Model-defined
+    source:
+      citation: 'CODATA 2022, NIST Reference on Constants, Units and Uncertainty: Bohr radius'
+      tier: 1
+      url: https://physics.nist.gov/cgi-bin/cuu/Value?bohrrada0
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+notes: Its nucleus is a single proton - links to the proton entry.

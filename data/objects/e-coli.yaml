@@ -1,0 +1,36 @@
+# Bacterium (Escherichia coli): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: e-coli
+name: Bacterium (Escherichia coli)
+kind: representative-type
+category: cell
+part_of: human-standing
+placement:
+  path: inward
+  role: side-trip
+  attached_to: cell-nucleus
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 2.0e-06
+    unit: m
+    definition: cell length (rod-shaped; 0.25-1.0 µm wide)
+    uncertainty:
+      type: not-quantified
+      note: length ~2 µm typical; varies strongly with growth rate
+    boundary:
+      type: Sharp
+    source:
+      citation: 'Encyclopaedia Britannica, ''Bacteria: Diversity of structure of bacteria'' (as cited
+        on Wikipedia)'
+      tier: 2
+      tier_justification: 'None yet: an encyclopedia entry seen only through Wikipedia. A microbiology
+        source is needed.'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: pointer-only
+  open_issues:
+  - No acceptable source yet (D-063); the value must not be published until one is found.
+notes: Weak source; replace with a peer-reviewed measurement (e.g. Taheri-Araghi et al. 2015 Curr Biol
+  - from memory, not checked).

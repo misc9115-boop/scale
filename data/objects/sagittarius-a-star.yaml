@@ -1,0 +1,41 @@
+# Sagittarius A* (black hole at the Galactic Centre): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: sagittarius-a-star
+name: Sagittarius A* (black hole at the Galactic Centre)
+kind: individual
+category: black hole
+part_of: suns-galactic-orbit
+placement:
+  path: outward
+  role: side-trip
+  attached_to: suns-galactic-orbit
+knowledge_status: Inferred
+size:
+  headline:
+    value: 25400000000.0
+    unit: m
+    definition: event-horizon diameter for a non-spinning black hole of mass 4.297e6 solar masses (2 x
+      Schwarzschild radius) - derived in this draft
+    uncertainty:
+      type: not-quantified
+      note: mass ±0.012e6 Msun (stat); spin unknown, which would shrink the horizon
+    boundary:
+      type: Model-defined
+    source:
+      citation: 'Mass: GRAVITY Collaboration 2022, ''The mass distribution in the Galactic Centre from
+        interferometric astrometry of multiple stellar orbits'', A&A 657, L12, doi:10.1051/0004-6361/202142465
+        (arXiv:2112.07478). Solar Schwarzschild radius 2.9532501 km: PDG 2024 Astrophysical Constants.'
+      tier: 1
+      url: https://arxiv.org/abs/2112.07478
+      doi: 10.1051/0004-6361/202142465
+      arxiv: '2112.07478'
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+  open_issues:
+  - Size is derived in this draft from the verified mass and the Schwarzschild radius; spin would make
+    the horizon smaller.
+notes: 'Inputs verified; the diameter is computed here (2 x 2.9532501 km x 4.297e6). Mass in the abstract:
+  4.30e6 Msun. About 0.17 au across.'

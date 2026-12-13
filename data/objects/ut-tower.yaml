@@ -1,0 +1,32 @@
+# UT Tower (Main Building), University of Texas at Austin: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: ut-tower
+name: UT Tower (Main Building), University of Texas at Austin
+kind: individual
+category: building
+part_of: ut-austin-campus
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Observed
+size:
+  headline:
+    value: 94
+    unit: m
+    definition: height of the tower (307 ft = 93.6 m)
+    uncertainty:
+      type: not-quantified
+      note: about ±1 m (rounded figure; roof vs. top of lantern not stated)
+    boundary:
+      type: Sharp
+    source:
+      citation: The University of Texas at Austin, 'History of the UT Tower', tower.utexas.edu
+      tier: 2
+      url: https://tower.utexas.edu/history/
+      tier_justification: 'The university''s own page about its building (D-063 tier 2: university resource).'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: pointer-only
+notes: '307 ft seen only in Wikipedia''s infobox (which cites the UT page). Coordinates on Wikipedia:
+  30.2861 N, 97.7393 W. Could be checked independently with 3DEP lidar later.'

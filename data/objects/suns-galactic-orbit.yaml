@@ -1,0 +1,37 @@
+# The Sun's orbit around the Galactic Centre: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: suns-galactic-orbit
+name: The Sun's orbit around the Galactic Centre
+kind: individual
+category: galactic structure
+part_of: milky-way
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 5.107e+20
+    unit: m
+    definition: diameter = 2 x Sun-Galactic Centre distance R0 (8.275 kpc)
+    uncertainty:
+      type: not-quantified
+      note: R0 = 8.275 ± 0.009 (stat) ± 0.033 (sys) kpc
+    boundary:
+      type: Model-defined
+    source:
+      citation: GRAVITY Collaboration 2021, 'Improved GRAVITY astrometric accuracy from modeling of optical
+        aberrations', A&A 647, A59, doi:10.1051/0004-6361/202040208 (arXiv:2101.12098); adopted in PDG
+        2024 Astrophysical Constants and Parameters (Groom & Scott, rev. Aug 2023)
+      tier: 1
+      url: https://arxiv.org/abs/2101.12098
+      doi: 10.1051/0004-6361/202040208
+      arxiv: '2101.12098'
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+notes: 'Value seen both in the paper (R0 = 8275 ± 9 stat ± 33 sys pc) and in the PDG 2024 table. Later
+  GRAVITY paper (A&A 657, L12, arXiv:2112.07478) gives 8277 ± 9 (stat) pc, systematics ~30 pc. Diameter
+  derived in this draft. Display: ~54,000 ly across.'

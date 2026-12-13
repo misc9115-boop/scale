@@ -1,0 +1,36 @@
+# Virus (SARS-CoV-2): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: sars-cov-2
+name: Virus (SARS-CoV-2)
+kind: representative-type
+category: virus
+part_of: earth
+placement:
+  path: inward
+  role: side-trip
+  attached_to: chromatin-fibre
+knowledge_status: Observed
+size:
+  headline:
+    value: 1.0e-07
+    unit: m
+    definition: virion diameter (roughly spherical, excluding ~9-12 nm spikes)
+    uncertainty:
+      type: range
+      min: 6.0e-08
+      max: 1.4e-07
+      note: range 60–140 nm, as quoted by the source
+    boundary:
+      type: Sharp
+    source:
+      citation: Bar-On Y.M., Flamholz A.I., Phillips R., Milo R. 2020, 'SARS-CoV-2 (COVID-19) by the numbers'
+        (arXiv:2003.12886; published in eLife 2020 - journal reference from memory)
+      tier: 1
+      url: https://arxiv.org/abs/2003.12886
+      arxiv: '2003.12886'
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+notes: 'Primary measurement: Zhu N. et al. 2020, NEJM 382:727 (quoted inside Bar-On et al.; not opened).'

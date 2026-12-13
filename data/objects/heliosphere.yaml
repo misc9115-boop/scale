@@ -1,0 +1,38 @@
+# Heliosphere (to the heliopause): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: heliosphere
+name: Heliosphere (to the heliopause)
+kind: individual
+category: plasma boundary
+part_of: oort-cloud
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 36000000000000.0
+    unit: m
+    definition: approximate diameter = 2 x heliopause distance in the upwind direction (~120 au)
+    uncertainty:
+      type: not-quantified
+      note: heliopause crossed by Voyager 1 at ~122 au (2012) and Voyager 2 at ~119 au (2018); downwind
+        (tail) extent unknown
+    boundary:
+      type: Model-defined
+    source:
+      citation: 'Dialynas K., Krimigis S.M., Decker R.B., Mitchell D.G. et al. 2019, ''Plasma pressures
+        in the heliosheath from Cassini ENA and Voyager 2 measurements: Validation by the Voyager 2 heliopause
+        crossing'', Geophysical Research Letters, doi:10.1029/2019GL083924 (arXiv:1907.03425)'
+      tier: 1
+      url: https://arxiv.org/abs/1907.03425
+      doi: 10.1029/2019GL083924
+      arxiv: '1907.03425'
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+notes: Crossings measured in situ at two points; the overall shape and size are inferred (the heliosphere
+  is not a sphere). Dates of crossings confirmed on NASA Voyager mission pages (25 Aug 2012; 5/10 Dec
+  2018 per NASA pages).

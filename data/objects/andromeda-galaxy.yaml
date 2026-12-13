@@ -1,0 +1,36 @@
+# Andromeda Galaxy (M31): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: andromeda-galaxy
+name: Andromeda Galaxy (M31)
+kind: individual
+category: galaxy
+part_of: local-group
+placement:
+  path: outward
+  role: side-trip
+  attached_to: local-group
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 1.41e+21
+    unit: m
+    definition: D25 isophotal diameter, 45.7 kpc (RC3 angular diameter 204 arcmin at Cepheid distance
+      0.77 Mpc)
+    uncertainty:
+      type: not-quantified
+      note: not stated; distance uncertainty ~5% and isophote definition dominate
+    boundary:
+      type: Convention-defined
+    source:
+      citation: Goodwin S.P., Gribbin J., Hendry M.A. 1997/98, 'The Milky Way is just an average spiral',
+        arXiv:astro-ph/9704216, Table 1 (from RC3, de Vaucouleurs et al. 1991)
+      tier: 1
+      url: https://arxiv.org/abs/astro-ph/9704216
+      arxiv: astro-ph/9704216
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+notes: Same D25 convention as the Milky Way entry, so the two are directly comparable (M31 ~1.7x larger).
+  Wikipedia quotes 46.56 kpc (via NED/RC3). Stellar halo extends much further.

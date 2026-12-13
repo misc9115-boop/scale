@@ -1,0 +1,34 @@
+# Solar neighbourhood (stars within 100 parsecs): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: solar-neighbourhood
+name: Solar neighbourhood (stars within 100 parsecs)
+kind: individual
+category: stellar neighbourhood
+part_of: suns-galactic-orbit
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Observed
+size:
+  headline:
+    value: 6.17e+18
+    unit: m
+    definition: diameter of the 100 pc sphere used by the Gaia Catalogue of Nearby Stars (2 x 100 pc)
+    uncertainty:
+      type: not-quantified
+      note: exact by definition (a chosen radius, not a physical edge)
+    boundary:
+      type: Convention-defined
+    source:
+      citation: 'Gaia Collaboration, Smart R.L. et al. 2021, ''Gaia Early Data Release 3: The Gaia Catalogue
+        of Nearby Stars'', A&A 649, A6, doi:10.1051/0004-6361/202039498 (arXiv:2012.02061)'
+      tier: 1
+      url: https://arxiv.org/abs/2012.02061
+      doi: 10.1051/0004-6361/202039498
+      arxiv: '2012.02061'
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+notes: 'Display: ~650 light-years across. Radius chosen by the catalogue; there is no physical boundary.'

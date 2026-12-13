@@ -1,0 +1,32 @@
+# Carbon atom (electron cloud): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: carbon-atom
+name: Carbon atom (electron cloud)
+kind: representative-type
+category: atom
+part_of: dna-double-helix
+placement:
+  path: inward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 3.4e-10
+    unit: m
+    definition: van der Waals diameter (2 x 1.70 A)
+    uncertainty:
+      type: not-quantified
+      note: no sharp edge; other definitions give smaller sizes (covalent radius ~0.76 A)
+    boundary:
+      type: Model-defined
+    source:
+      citation: Bondi A. 1964, 'van der Waals Volumes and Radii', J. Phys. Chem. 68:441-451, doi:10.1021/j100785a001
+      tier: 1
+      url: https://doi.org/10.1021/j100785a001
+      doi: 10.1021/j100785a001
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: pointer-only
+notes: 'Seen only on Wikipedia. Note for designers: a water molecule (~0.28 nm) is about the same size
+  as one carbon atom, so water is placed as a side trip rather than between DNA and atom.'

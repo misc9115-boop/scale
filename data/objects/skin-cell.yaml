@@ -1,0 +1,40 @@
+# Skin cell (keratinocyte, as a surface corneocyte): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: skin-cell
+name: Skin cell (keratinocyte, as a surface corneocyte)
+kind: representative-type
+category: cell
+part_of: epidermis
+placement:
+  path: inward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 4.0e-05
+    unit: m
+    definition: diameter of a flattened corneocyte (terminally differentiated keratinocyte) at the skin
+      surface; ~1 µm thick
+    uncertainty:
+      type: range
+      min: 3.0e-05
+      max: 5.0e-05
+      note: published range 30–50 µm; the headline is its centre (D-065)
+    boundary:
+      type: Sharp
+    source:
+      citation: 'Pierard G.E., Courtois J., Ritacco C., Humbert P., Fanian F., Pierard-Franchimont C.
+        2015, ''From observational to analytical morphology of the stratum corneum: progress avoiding
+        hazardous animal and human testings'', Clin Cosmet Investig Dermatol 8:113-125, doi:10.2147/CCID.S77027'
+      tier: 1
+      url: https://doi.org/10.2147/CCID.S77027
+      doi: 10.2147/CCID.S77027
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: pointer-only
+  open_issues:
+  - Corneocytes (outer skin cells) have no nucleus, but the next path stop is a cell nucleus. Consider
+    a living keratinocyte instead; its size needs a source.
+notes: Seen only on Wikipedia ('Corneocyte'). Living basal keratinocytes are smaller (roughly 10 µm -
+  from memory, unsourced). NCBI Bookshelf/PMC blocked by a reCAPTCHA page.

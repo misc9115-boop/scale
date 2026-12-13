@@ -1,0 +1,33 @@
+# Chromatin fibre ("30-nanometre fibre"): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: chromatin-fibre
+name: Chromatin fibre ("30-nanometre fibre")
+kind: representative-type
+category: macromolecular assembly
+part_of: cell-nucleus
+placement:
+  path: inward
+  role: path-stop
+knowledge_status: Disputed
+size:
+  headline:
+    value: 3.0e-08
+    unit: m
+    definition: diameter of the compact chromatin fibre seen in vitro
+    uncertainty:
+      type: not-quantified
+      note: ~30 nm in vitro; whether it exists in living cells is debated
+    boundary:
+      type: Model-defined
+    source:
+      citation: Maeshima K., Ide S., Babokhov M. 2019, 'Dynamic chromatin organization without the 30-nm
+        fiber', Current Opinion in Cell Biology 58:95-104, doi:10.1016/j.ceb.2019.02.003
+      tier: 1
+      url: https://doi.org/10.1016/j.ceb.2019.02.003
+      doi: 10.1016/j.ceb.2019.02.003
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: pointer-only
+notes: Seen only on Wikipedia ('Chromatin'). Good teaching example of a Disputed status. 'Beads-on-a-string'
+  fibre is ~10-11 nm.

@@ -1,0 +1,38 @@
+# Atomic nucleus (carbon-12): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: carbon-12-nucleus
+name: Atomic nucleus (carbon-12)
+kind: individual
+category: nucleus
+part_of: carbon-atom
+placement:
+  path: inward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 4.94e-15
+    unit: m
+    definition: 2 x rms charge radius (2.4717 fm, electron scattering)
+    uncertainty:
+      type: not-quantified
+      note: ±0.0042 fm on the radius (electron scattering); muonic-atom value 2.4829(19) fm differs by
+        ~2.4 sigma
+    boundary:
+      type: Model-defined
+    source:
+      citation: Muller P., Heinz M., Imgram P., Konig K., Maass B. et al. 2025, 'The nuclear charge radius
+        of 13C', Nature Communications 16, 6234, doi:10.1038/s41467-025-60280-9 (arXiv:2507.05680), Table
+        II (12C reference values)
+      tier: 1
+      url: https://arxiv.org/abs/2507.05680
+      doi: 10.1038/s41467-025-60280-9
+      arxiv: '2507.05680'
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+notes: Value read from Table II of the arXiv PDF; table layout in text extraction was ambiguous - confirm
+  column assignment. Standard compilation (Angeli & Marinova 2013, ADNDT 99:69) gives 2.4702(22) fm -
+  from memory, not seen.

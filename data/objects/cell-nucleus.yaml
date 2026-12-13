@@ -1,0 +1,35 @@
+# Cell nucleus: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: cell-nucleus
+name: Cell nucleus
+kind: representative-type
+category: organelle
+part_of: epidermis
+placement:
+  path: inward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 6.0e-06
+    unit: m
+    definition: diameter of a typical human cell nucleus
+    uncertainty:
+      type: not-quantified
+      note: approximate; varies by cell type (several µm to >10 µm)
+    boundary:
+      type: Sharp
+    source:
+      citation: Alberts B., Johnson A., Lewis J., Morgan D., Raff M., Roberts K., Walter P. 2015, Molecular
+        Biology of the Cell, 6th ed., Garland Science, p. 179
+      tier: 2
+      tier_justification: 'Standard textbook (D-063 tier 2: textbook); no standards body publishes this
+        value.'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: pointer-only
+  open_issues:
+  - Contained in the epidermis rather than in the skin-cell stop, because corneocytes have no nucleus
+    (see skin-cell).
+notes: Seen only on Wikipedia citing Alberts. Nuclear envelope gives a sharp edge.

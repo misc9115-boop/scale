@@ -1,0 +1,36 @@
+# Red blood cell: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: red-blood-cell
+name: Red blood cell
+kind: representative-type
+category: cell
+part_of: fingertip
+placement:
+  path: inward
+  role: side-trip
+  attached_to: skin-cell
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 7.2e-06
+    unit: m
+    definition: disc diameter (centre of the published range 6.2-8.2 µm)
+    uncertainty:
+      type: range
+      min: 6.2e-06
+      max: 8.2e-06
+      note: published range 6.2–8.2 µm
+    boundary:
+      type: Sharp
+    source:
+      citation: 'Turgeon M.L. 2004, Clinical Hematology: Theory and Procedures, 4th ed., Lippincott Williams
+        & Wilkins, p. 100'
+      tier: 2
+      tier_justification: 'Standard textbook (D-063 tier 2: textbook); no standards body publishes this
+        value.'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: pointer-only
+notes: Seen only on Wikipedia. Frequently quoted mean ~7.8 µm (Evans & Fung 1972, Microvasc Res 4:335)
+  is from memory.

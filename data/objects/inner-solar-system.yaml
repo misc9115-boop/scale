@@ -1,0 +1,33 @@
+# Inner Solar System (orbit of Mars): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: inner-solar-system
+name: Inner Solar System (orbit of Mars)
+kind: individual
+category: planetary system
+part_of: planetary-orbits
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 455900000000.0
+    unit: m
+    definition: diameter of Mars's orbit (2 x semi-major axis 1.52371 au)
+    uncertainty:
+      type: not-quantified
+      note: elements are approximate fits valid 1800-2050 AD; Mars's orbit eccentricity 0.093 means distance
+        varies ±9%
+    boundary:
+      type: Convention-defined
+    source:
+      citation: E.M. Standish, 'Keplerian Elements for Approximate Positions of the Major Planets', JPL
+        Solar System Dynamics, Table 1
+      tier: 1
+      url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+notes: 'Display: ~3.05 au across. ''Inner Solar System'' boundary is a convention.'

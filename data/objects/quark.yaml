@@ -1,0 +1,39 @@
+# Quark: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: quark
+name: Quark
+kind: representative-type
+category: elementary particle
+part_of: proton
+placement:
+  path: inward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 4.3e-19
+    unit: m
+    definition: upper limit on the effective quark radius
+    uncertainty:
+      type: upper-limit
+      confidence: 95% CL
+    boundary:
+      type: Unknown
+    source:
+      citation: ZEUS Collaboration (Abramowicz H. et al.) 2016, 'Limits on the effective quark radius
+        from inclusive ep scattering at HERA', Phys. Lett. B (arXiv:1604.01280, DESY-16-035)
+      tier: 1
+      url: https://arxiv.org/abs/1604.01280
+      arxiv: '1604.01280'
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+  open_issues:
+  - Shown as an upper limit on the effective radius (I-017). The draft headline of 8.6e-19 m was 2 × this
+    limit.
+notes: 'Display text: ''no measured size; smaller than 4 x 10^-19 m (radius)''. Draw as a point/blur,
+  never a sized sphere. Journal volume (PLB 757, 468) is from memory; the arXiv page only says ''accepted
+  by Phys. Lett. B''. LHC contact-interaction limits (PDG 2024) probe somewhat smaller distances - see
+  gap notes.'

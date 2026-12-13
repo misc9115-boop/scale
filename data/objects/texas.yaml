@@ -1,0 +1,32 @@
+# Texas: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: texas
+name: Texas
+kind: individual
+category: state
+part_of: contiguous-usa
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Observed
+size:
+  headline:
+    value: 1290000.0
+    unit: m
+    definition: greatest north-south length (801 mi = 1,289 km); greatest east-west width is 773 mi =
+      1,244 km
+    uncertainty:
+      type: not-quantified
+      note: about ±1% (rounded survey figures)
+    boundary:
+      type: Convention-defined
+    source:
+      citation: Texas Almanac, 'Environment' (Texas State Historical Association), 2008
+      tier: 2
+      tier_justification: 'Texas Almanac, a state historical association reference work (D-063 tier 2:
+        authoritative reference).'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: pointer-only
+notes: Seen only on Wikipedia (citing Texas Almanac). Could be re-measured from USGS boundary data.

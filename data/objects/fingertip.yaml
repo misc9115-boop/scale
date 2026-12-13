@@ -1,0 +1,32 @@
+# Fingertip: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: fingertip
+name: Fingertip
+kind: representative-type
+category: human body
+part_of: human-standing
+placement:
+  path: inward
+  role: path-stop
+knowledge_status: Observed
+size:
+  headline:
+    value: 0.016
+    unit: m
+    definition: width of an adult index fingertip
+    uncertainty:
+      type: not-quantified
+      note: roughly 1.4-2.0 cm across adults (unsourced estimate)
+    boundary:
+      type: Sharp
+    source:
+      citation: No source found in this session.
+      tier: 2
+      tier_justification: 'None yet: no source was found in draft v0.1.'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: unverified-memory
+  open_issues:
+  - No acceptable source yet (D-063); the value must not be published until one is found.
+notes: Needs an anthropometric source (e.g. a published hand-dimension survey). Start of inward path.

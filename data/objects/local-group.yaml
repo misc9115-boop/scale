@@ -1,0 +1,36 @@
+# Local Group of galaxies: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: local-group
+name: Local Group of galaxies
+kind: individual
+category: galaxy group
+part_of: laniakea
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 5.9e+22
+    unit: m
+    definition: diameter of the zero-velocity surface (2 x R0 = 2 x 0.96 Mpc)
+    derivation: 2 × the zero-velocity radius 0.96 ± 0.03 Mpc
+    uncertainty:
+      type: plus-minus
+      amount: 1.9e+21
+    boundary:
+      type: Model-defined
+    source:
+      citation: Karachentsev I.D., Kashibadze O.G., Makarov D.I., Tully R.B. 2009, 'The Hubble flow around
+        the Local Group', MNRAS, doi:10.1111/j.1365-2966.2008.14300.x (arXiv:0811.4610)
+      tier: 1
+      url: https://arxiv.org/abs/0811.4610
+      doi: 10.1111/j.1365-2966.2008.14300.x
+      arxiv: '0811.4610'
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+notes: 'Zero-velocity surface separates galaxies falling back toward the group from those moving away
+  with cosmic expansion. Display: ~6 million ly across.'

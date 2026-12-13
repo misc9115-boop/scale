@@ -1,0 +1,35 @@
+# Laniakea Supercluster: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: laniakea
+name: Laniakea Supercluster
+kind: individual
+category: supercluster
+part_of: cmb-last-scattering
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Inferred
+size:
+  headline:
+    value: 4.9e+24
+    unit: m
+    definition: diameter if approximated as round (12,000 km/s ~ 160 Mpc)
+    uncertainty:
+      type: not-quantified
+      note: approximate; boundary is a surface of diverging peculiar-velocity flows, irregular in shape
+    boundary:
+      type: Model-defined
+    source:
+      citation: Tully R.B., Courtois H., Hoffman Y., Pomarede D. 2014, 'The Laniakea supercluster of galaxies',
+        Nature 513, 71, doi:10.1038/nature13674 (arXiv:1409.0880)
+      tier: 1
+      url: https://arxiv.org/abs/1409.0880
+      doi: 10.1038/nature13674
+      arxiv: '1409.0880'
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+notes: 'Paper assumes H0 = 75 km/s/Mpc for the Mpc conversion; with Planck H0 the Mpc figure would be
+  ~10% larger. Display: ~520 million ly across.'

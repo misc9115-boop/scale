@@ -1,0 +1,36 @@
+# Cosmic web - the Sloan Great Wall: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: sloan-great-wall
+name: Cosmic web - the Sloan Great Wall
+kind: individual
+category: large-scale structure
+part_of: cmb-last-scattering
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Observed
+size:
+  headline:
+    value: 1.3e+25
+    unit: m
+    definition: length of the wall of galaxies (1.37 billion light-years)
+    uncertainty:
+      type: not-quantified
+      note: not stated; length depends on how the structure is delineated
+    boundary:
+      type: Model-defined
+    source:
+      citation: Gott J.R. III, Juric M., Schlegel D., Hoyle F., Vogeley M. et al. 2005, 'A Map of the
+        Universe', ApJ 624, 463, doi:10.1086/428890 (arXiv:astro-ph/0310571)
+      tier: 1
+      url: https://arxiv.org/abs/astro-ph/0310571
+      doi: 10.1086/428890
+      arxiv: astro-ph/0310571
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+notes: 'Represents filaments/walls of the cosmic web. Typical scale of the web for comparison: BAO sound
+  horizon r_drag = 147.09 ± 0.26 Mpc (Planck 2018 VI, seen). Claimed larger structures exist but some
+  are disputed.'

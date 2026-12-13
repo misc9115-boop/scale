@@ -1,0 +1,35 @@
+# United States (contiguous 48 states): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: contiguous-usa
+name: United States (contiguous 48 states)
+kind: individual
+category: country
+part_of: earth
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Observed
+size:
+  headline:
+    value: 4500000.0
+    unit: m
+    definition: longest great-circle distance within the contiguous US (about 2,800 mi = 4,500 km, Florida
+      to Washington)
+    uncertainty:
+      type: not-quantified
+      note: about ±2% depending on endpoints chosen
+    boundary:
+      type: Convention-defined
+    source:
+      citation: No primary source verified. Wikipedia cites C. Pickover (Univ. of Wisconsin web page)
+        for 2,802 mi; USGS 'Elevations and Distances in the United States' is the expected official source
+        (not reached).
+      tier: 2
+      tier_justification: 'None yet: no acceptable source was found in draft v0.1.'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: pointer-only
+  open_issues:
+  - No acceptable source yet (D-063); the value must not be published until one is found.
+notes: usgs.gov returned HTTP 403 (site blocks this client). Replace with USGS figure when reachable.

@@ -1,0 +1,37 @@
+# Milky Way (stellar disc): object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: milky-way
+name: Milky Way (stellar disc)
+kind: individual
+category: galaxy
+part_of: local-group
+placement:
+  path: outward
+  role: path-stop
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 8.3e+20
+    unit: m
+    definition: D25 isophotal diameter (25 B-mag per square arcsec), 26.8 kpc
+    derivation: D25 isophotal diameter 26.8 ± 1.1 kpc
+    uncertainty:
+      type: plus-minus
+      amount: 3.4e+19
+    boundary:
+      type: Convention-defined
+    source:
+      citation: Goodwin S.P., Gribbin J., Hendry M.A. 1997/98, 'The Milky Way is just an average spiral',
+        arXiv:astro-ph/9704216
+      tier: 1
+      url: https://arxiv.org/abs/astro-ph/9704216
+      arxiv: astro-ph/9704216
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+notes: 'Journal reference not shown on the arXiv page (believed The Observatory 1998 - unverified). Outer
+  edge debated: Lopez-Corredoira M. et al. 2018, A&A 612, L8 (arXiv:1804.03064, seen). The popular ''100,000
+  ly'' (~30.7 kpc) figure was NOT found on a NASA page this session. Status of the edge: Disputed. Display:
+  ~87,000 ly (D25).'

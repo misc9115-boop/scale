@@ -1,0 +1,34 @@
+# The Moon: object list draft v0.1 (D-165).
+# Approved in advance for development by D-176; content still needs the owner's review (D-154).
+id: moon
+name: The Moon
+kind: individual
+category: moon
+part_of: earth-moon-system
+placement:
+  path: outward
+  role: side-trip
+  attached_to: earth-moon-system
+knowledge_status: Measured indirectly
+size:
+  headline:
+    value: 3474800.0
+    unit: m
+    definition: mean diameter (2 x mean radius 1737.4 km)
+    derivation: 2 × the mean radius 1737.4 ± 0.1 km
+    uncertainty:
+      type: plus-minus
+      amount: 200
+    boundary:
+      type: Convention-defined
+    source:
+      citation: 'JPL Solar System Dynamics, Planetary Satellite Physical Parameters (Moon: mean radius
+        1737.4 ± 0.1 km; GM from DE440)'
+      tier: 1
+      url: https://ssd.jpl.nasa.gov/sats/phys_par/
+      retrieved: '2026-12-13'
+review:
+  last_checked: '2026-12-13'
+  checker: AI research agent, draft v0.1
+  verification: verified-official-page
+notes: NSSDC Moon Fact Sheet agrees (volumetric mean radius 1737.4 km).
