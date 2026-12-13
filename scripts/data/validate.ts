@@ -196,14 +196,16 @@ export function validateDataset(dir: string): ValidationResult {
         const host = URL.canParse(m.source.url) ? new URL(m.source.url).hostname.replace(/\.$/, '') : '';
         check(!BANNED_SOURCE_HOSTS.test(host), `${where}: ${host} may not be cited as a source (D-063)`);
         // Also catch Wikipedia pages behind archives or redirects (web.archive.org/…/wikipedia.org/…).
-        // Decode percent-escapes byte by byte, several times, so double encoding and invalid
-        // UTF-8 cannot hide the name.
+        // Decode percent-escapes byte by byte until nothing changes, so any depth of encoding and
+        // invalid UTF-8 cannot hide the name. Each pass that changes the text shortens it, so the
+        // loop ends.
         let decoded = m.source.url;
-        for (let pass = 0; pass < 4; pass += 1) {
+        for (let prev = ''; prev !== decoded; ) {
+          prev = decoded;
           decoded = decoded.replace(/%([0-9a-f]{2})/gi, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)));
         }
         check(
-          !/(wikipedia\.(org|com)|wikidata\.org|wikimedia\.org|\bw\.wiki)(?=[/:?#]|$)/i.test(decoded),
+          !/(wikipedia\.(org|com)|wikidata\.org|wikimedia\.org|\bw\.wiki)\.?(?=[/:?#]|$)/i.test(decoded),
           `${where}: the source URL leads to Wikipedia or Wikidata, which may not be cited (D-063)`,
         );
       }
@@ -269,16 +271,27 @@ export function validateDataset(dir: string): ValidationResult {
  */
 function uncertaintyStep(m: Measurement): number | null {
   const u = m.uncertainty;
+  if (u.type === 'range') return rangeStep(u.min ?? 0, u.max ?? 0);
   const amount =
-    u.type === 'plus-minus'
-      ? u.amount
-      : u.type === 'asymmetric'
-        ? Math.min(u.plus ?? 0, u.minus ?? 0)
-        : u.type === 'range'
-          ? Number((((u.max ?? 0) - (u.min ?? 0)) / 2).toPrecision(12)) // 3.3 − 1.3 is 0.99999…
-          : null;
+    u.type === 'plus-minus' ? u.amount : u.type === 'asymmetric' ? Math.min(u.plus ?? 0, u.minus ?? 0) : null;
   if (!amount || !(amount > 0)) return null;
   return Math.floor(Math.log10(amount));
+}
+
+/**
+ * Power of ten of a range's half-width, computed exactly from the bounds as written: the
+ * width is counted in units of the finer bound's last digit, so floating-point subtraction
+ * (3.3 − 1.3 is 0.99999…) cannot shift the result.
+ */
+export function rangeStep(min: number, max: number): number | null {
+  if (!(max > min)) return null;
+  const p = Math.min(leastSignificantPlace(min), leastSignificantPlace(max));
+  const units = Math.round(p < 0 ? (max - min) * 10 ** -p : (max - min) / 10 ** p);
+  const half = units / 2;
+  let k = Math.floor(Math.log10(half));
+  if (10 ** (k + 1) <= half) k += 1;
+  if (10 ** k > half) k -= 1;
+  return k + p;
 }
 
 function uncertaintyAmounts(m: Measurement): Array<[string, number]> {

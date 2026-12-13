@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { stringify } from 'yaml';
-import { leastSignificantPlace, significantDigits, validateDataset } from '../../scripts/data/validate';
+import { leastSignificantPlace, rangeStep, significantDigits, validateDataset } from '../../scripts/data/validate';
 
 type Obj = Record<string, unknown>;
 
@@ -160,6 +160,8 @@ describe('dataset validator (D-072)', () => {
       { citation: 'x', tier: 1, url: 'https://www.wikipedia.com/wiki/Proton' },
       { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https%3A%2F%2Fen.%2577ikipedia.org%2Fwiki%2FProton' },
       { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https://en.%77ikipedia.org/wiki/Proton?x=%C3%28' },
+      { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https://en.wikipedia.org./wiki/Proton' },
+      { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https%3A%2F%2Fen.%25252525252577ikipedia.org%2Fwiki%2FProton' },
     ]) {
       const o = object('a', 1);
       (o.size as { headline: Obj }).headline = measurement(1, { source });
@@ -191,6 +193,16 @@ describe('dataset validator (D-072)', () => {
     const c = object('c', 2.34);
     (c.size as { headline: Obj }).headline = measurement(2.34, { uncertainty: { type: 'range', min: 1.3, max: 3.3 } });
     expect(errorsOf(c).join()).toMatch(/more digits/);
+    // Bounds that agree in their leading digits lose precision when subtracted.
+    for (const [value, min, max] of [
+      [9.32012e-10, 9.319e-10, 9.321e-10],
+      [1.000113e-15, 1e-15, 1.0002e-15],
+      [10000.234, 10000.1, 10000.3],
+    ]) {
+      const f = object('f', value);
+      (f.size as { headline: Obj }).headline = measurement(value, { uncertainty: { type: 'range', min, max } });
+      expect(errorsOf(f).join()).toMatch(/more digits/);
+    }
     const z = object('z', 1.5);
     (z.size as { headline: Obj }).headline = measurement(1.5, { uncertainty: { type: 'range', min: 1.5, max: 1.5 } });
     expect(errorsOf(z).join()).toMatch(/min below max/);
@@ -227,6 +239,18 @@ describe('dataset validator (D-072)', () => {
 
   it('rejects unknown fields', () => {
     expect(errorsOf(object('a', 1, { colour: 'red' })).join()).toMatch(/colour/);
+  });
+});
+
+describe('rangeStep', () => {
+  it('gives the power of ten of the half-width, exactly', () => {
+    expect(rangeStep(1.3, 3.3)).toBe(0);
+    expect(rangeStep(9.319e-10, 9.321e-10)).toBe(-13);
+    expect(rangeStep(1e-15, 1.0002e-15)).toBe(-19);
+    expect(rangeStep(10000.1, 10000.3)).toBe(-1);
+    expect(rangeStep(1, 2)).toBe(-1);
+    expect(rangeStep(100, 300)).toBe(2);
+    expect(rangeStep(2, 2)).toBeNull();
   });
 });
 
