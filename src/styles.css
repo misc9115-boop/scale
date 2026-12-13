@@ -1,0 +1,22 @@
+/* Deep Space Neutral palette (D-088), dark only (D-089), Inter with tabular digits (D-090, D-170). */
+:root {
+  --bg: #0b0e14;
+  --panel: #2a3140;
+  --text: #e8ecf2;
+  --accent: #4fd1e8;
+  --text-dim: #a7b0be;
+  color-scheme: dark;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  color: var(--text);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
