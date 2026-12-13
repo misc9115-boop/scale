@@ -22,8 +22,8 @@ import { PerspectiveCamera, Vector3 } from 'three';
  *   in proportion to their distance, as in any 3D view. On 1920×1080, an object 0.15 view
  *   widths "up" the tilted ground appears about 3.6% smaller.
  * A perspective camera is needed for the 3D depth and parallax of D-033, so it cannot be
- * exact everywhere. This conflict (C-3) is recorded for the owner in
- * docs/inferred-decisions.md.
+ * exact everywhere. The owner accepted this (C-3, resolved by D-179): the 1% guarantee of
+ * D-121 holds at the focus depth inside the central circle (I-010).
  */
 export const MAX_FOV_DEG = 30;
 /** Tilt of the viewing direction away from straight down, for depth and parallax. */

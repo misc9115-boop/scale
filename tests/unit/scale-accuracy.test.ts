@@ -85,7 +85,7 @@ describe('scale accuracy of spheres (D-121)', () => {
     });
 
     it(`objects at the focus depth within a quarter of the longer side of the centre are within 1% (${w}×${h})`, () => {
-      // Inferred interpretation of D-121 (I-010, pending owner review): perspective
+      // D-121 as reworded by D-179 (region from I-010): perspective
       // stretches off-axis objects, so the 1% guarantee covers a circle around the centre
       // whose radius is ¼ of the screen's longer side (about 7.6° off axis).
       const camera = new PerspectiveCamera();
@@ -126,7 +126,7 @@ describe('scale accuracy of spheres (D-121)', () => {
   }
 
   it('objects off the focus plane change size with depth, as perspective requires (D-033)', () => {
-    // Documents C-3: with the camera tilted 28°, a point 0.15 view widths along world +y is
+    // Documents the perspective effect accepted in C-3 (D-179): with the camera tilted 28°, a point 0.15 view widths along world +y is
     // farther from the camera by 0.15·sin 28°, so it appears smaller by d / (d + 0.15·sin 28°).
     const [w, h] = [1920, 1080];
     const camera = new PerspectiveCamera();
