@@ -34,4 +34,5 @@ size:
 notes: 'Journal reference not shown on the arXiv page (believed The Observatory 1998 - unverified). Outer
   edge debated: Lopez-Corredoira M. et al. 2018, A&A 612, L8 (arXiv:1804.03064, seen). The popular ''100,000
   ly'' (~30.7 kpc) figure was NOT found on a NASA page this session. Status of the edge: Disputed. Display:
-  ~87,000 ly (D25).'
+  ~87,000 ly (D25). Uncertainty as written in the draft: ±1.1 kpc for D25; disc stars are found beyond
+  it (R > 26 kpc at 99.7% CL, R > 31 kpc at 95.4% CL), so the ''edge'' depends on definition.'

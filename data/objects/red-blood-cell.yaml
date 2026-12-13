@@ -32,5 +32,6 @@ size:
       last_checked: '2026-12-13'
       checker: AI research agent, draft v0.1
       verification: pointer-only
-notes: Seen only on Wikipedia. Frequently quoted mean ~7.8 µm (Evans & Fung 1972, Microvasc Res 4:335)
-  is from memory.
+notes: 'Seen only on Wikipedia. Frequently quoted mean ~7.8 µm (Evans & Fung 1972, Microvasc Res 4:335)
+  is from memory. Uncertainty as written in the draft: 6.2-8.2 µm; thickness 2-2.5 µm at rim, 0.8-1 µm
+  at centre.'

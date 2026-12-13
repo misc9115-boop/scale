@@ -34,4 +34,5 @@ size:
       checker: AI research agent, draft v0.1
       verification: verified-official-page
 notes: 'Infall region is much larger: zero-velocity radius 6.76 ± 0.35 Mpc (Kim Y.J. et al. 2020, ApJ,
-  arXiv:2010.01364, seen). Display: ~8 million ly deep, ~54 million ly away.'
+  arXiv:2010.01364, seen). Display: ~8 million ly deep, ~54 million ly away. Uncertainty as written in
+  the draft: ±0.4 Mpc; cluster distance 16.5 ± 0.1 (random) ± 1.1 (systematic) Mpc.'

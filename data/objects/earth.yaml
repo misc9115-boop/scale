@@ -33,4 +33,5 @@ size:
       checker: AI research agent, draft v0.1
       verification: verified-official-page
 notes: 'Display value: 12,756 km. Mean radius 6371.0084 km on same page. Boundary = reference ellipsoid
-  surface (convention).'
+  surface (convention). Uncertainty as written in the draft: ±0.2 m on the diameter (±0.0001 km on radius);
+  polar diameter is 43 km smaller.'
