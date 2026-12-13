@@ -16,6 +16,15 @@ export function App() {
   const [overlay, setOverlay] = useState<HTMLDivElement | null>(null);
   useZoomInput(stageRef, runtime);
 
+  // Follow later changes to the system's reduced-motion setting (D-091).
+  useEffect(() => {
+    const query = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!query) return;
+    const onChange = (e: MediaQueryListEvent) => runtime.setReducedMotion(e.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, [runtime]);
+
   useEffect(() => {
     stageRef.current?.focus();
   }, []);

@@ -39,16 +39,21 @@ export function useZoomInput(ref: RefObject<HTMLElement | null>, runtime: Runtim
       if (pointers.size < 2) pinchDistance = 0;
     };
 
+    // Keys work anywhere on the page except in form fields, so they keep working after a
+    // HUD button is pressed. Browser shortcuts (Ctrl/Cmd/Alt) are left alone.
     const onKey = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
-      const step = e.shiftKey ? 1 : 0.25;
-      if (e.key === '+' || e.key === '=' || e.key === 'ArrowUp') {
-        runtime.zoomBy(-step);
-        e.preventDefault();
-      } else if (e.key === '-' || e.key === '_' || e.key === 'ArrowDown') {
-        runtime.zoomBy(step);
-        e.preventDefault();
-      }
+      const t = e.target;
+      if (t instanceof HTMLInputElement || t instanceof HTMLSelectElement || t instanceof HTMLTextAreaElement) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      // "+" and "_" need Shift on many layouts, so the four character keys always take a
+      // small step; Shift with the arrow keys takes a large one.
+      const arrowStep = e.shiftKey ? 1 : 0.25;
+      if (e.key === '+' || e.key === '=') runtime.zoomBy(-0.25);
+      else if (e.key === '-' || e.key === '_') runtime.zoomBy(0.25);
+      else if (e.key === 'ArrowUp') runtime.zoomBy(-arrowStep);
+      else if (e.key === 'ArrowDown') runtime.zoomBy(arrowStep);
+      else return;
+      e.preventDefault();
     };
 
     el.addEventListener('wheel', onWheel, { passive: false });
@@ -56,14 +61,14 @@ export function useZoomInput(ref: RefObject<HTMLElement | null>, runtime: Runtim
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
     window.addEventListener('pointercancel', onUp);
-    el.addEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey);
     return () => {
       el.removeEventListener('wheel', onWheel);
       el.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', onUp);
-      el.removeEventListener('keydown', onKey);
+      window.removeEventListener('keydown', onKey);
     };
   }, [ref, runtime]);
 }

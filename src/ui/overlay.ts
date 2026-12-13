@@ -76,16 +76,24 @@ export class OverlayLayer {
     this.svg.setAttribute('viewBox', `0 0 ${viewportW} ${viewportH}`);
     const placed: Array<{ x: number; y: number; w: number; h: number }> = [];
     const chosen = items.slice(0, POOL);
-    this.labels.forEach((pooled, i) => {
-      const item = chosen[i];
-      if (!item) {
-        hide(pooled);
-        return;
+    // Each object keeps the same button while it stays labelled, so a button that has
+    // focus, or is being pressed, never changes target under the pointer or a screen
+    // reader (D-092).
+    const wanted = new Set(chosen.map((item) => item.id));
+    for (const p of this.labels) if (p.id !== null && !wanted.has(p.id)) hide(p);
+    const byId = new Map(this.labels.filter((p) => p.id !== null).map((p) => [p.id, p]));
+    const free = this.labels.filter((p) => p.id === null);
+    for (const item of chosen) {
+      let pooled = byId.get(item.id);
+      if (!pooled) {
+        pooled = free.shift();
+        if (!pooled) continue;
+        pooled.id = item.id;
       }
-      pooled.id = item.id;
-      pooled.title.textContent = item.text;
-      pooled.detail.textContent = item.detail;
-      pooled.el.setAttribute('aria-label', `${item.text}. ${item.detail}. Fly to this object.`);
+      if (pooled.title.textContent !== item.text) pooled.title.textContent = item.text;
+      if (pooled.detail.textContent !== item.detail) pooled.detail.textContent = item.detail;
+      const aria = `${item.text}. ${item.detail}. Fly to this object.`;
+      if (pooled.el.getAttribute('aria-label') !== aria) pooled.el.setAttribute('aria-label', aria);
       const w = Math.max(90, item.text.length * 7.5 + 16);
       const h = 34;
       const reach = item.r * 0.72;
@@ -114,7 +122,7 @@ export class OverlayLayer {
       pooled.dot.style.display = item.kind === 'side-trip' ? '' : 'none';
       pooled.dot.setAttribute('cx', String(item.x));
       pooled.dot.setAttribute('cy', String(item.y));
-    });
+    }
   }
 
   /** Decade rings around the focus while inside the unknown gap (D-041). */

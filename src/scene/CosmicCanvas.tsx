@@ -104,7 +104,6 @@ function World({ runtime, overlayContainer }: Props) {
       const r = rendered.get(obj.id);
       if (!r) continue;
       const diameterPx = metresToPixels(obj.sizeM, L, w);
-      // Markers and limits stay visible a little longer: they have no body to see.
       const opacity = opacityForPixelSize(diameterPx, w);
       if (opacity <= 0.001) {
         r.root.visible = false;
@@ -127,7 +126,8 @@ function World({ runtime, overlayContainer }: Props) {
       // Labels for path objects and hotspots for side trips (D-034, D-037).
       const labelled =
         (obj.role === 'path' && diameterPx >= 10 && diameterPx <= w * 1.6) ||
-        (obj.role === 'side-trip' && diameterPx >= 1 && diameterPx <= w * 1.6) ||
+        // Every side trip still visible (more than about 2 px across) gets a hotspot.
+        (obj.role === 'side-trip' && diameterPx <= w * 1.6) ||
         obj.id === runtime.overrideId;
       if (!labelled) continue;
       v.set(tmp[0], tmp[1], tmp[2]);

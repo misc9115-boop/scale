@@ -111,7 +111,7 @@ export function Hud({ runtime }: { runtime: Runtime }) {
             />
             Reduce motion
           </label>
-          {snap.overrideId && (
+          {snap.offPath && (
             <button type="button" onClick={() => runtime.returnToPath()}>
               Back to path
             </button>

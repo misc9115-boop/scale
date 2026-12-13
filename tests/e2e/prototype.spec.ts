@@ -17,6 +17,14 @@ test.describe('technical prototype (build step 2)', () => {
     await expect(page.getByTestId('fov-scientific')).toContainText('10⁸');
   });
 
+  test('zoom keys still work after a HUD button is pressed', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Zoom out' }).click();
+    const before = await page.getByTestId('fov-scientific').textContent();
+    for (let i = 0; i < 8; i += 1) await page.keyboard.press('Shift+ArrowDown');
+    await expect(page.getByTestId('fov-scientific')).not.toHaveText(before ?? '');
+  });
+
   test('the journey tape flies to the Planck length and shows the unknown-gap notice', async ({ page }) => {
     await page.goto('/');
     await page.getByTestId('tick-planck-length').click({ force: true });
