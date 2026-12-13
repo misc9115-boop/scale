@@ -43,7 +43,7 @@ Scientific Accuracy Standards (D-071).
 | Devices | Approved | Desktop browsers and phones or tablets with touch (D-010). Classroom displays and VR/AR are out of scope. |
 | Browsers tested | Approved | The latest two versions of Chrome, Edge, Firefox, Safari (macOS and iOS) and Samsung Internet (D-150). Today CI runs Chromium only (I-006). |
 | Graphics | Approved | Any device with WebGL 2 is supported (D-123). |
-| Performance | Approved | 60 frames per second on desktop, 30+ on mid-range phones from about 2021, with automatic quality reduction (D-123). |
+| Performance | Approved | 60 frames per second on desktop, 30+ on mid-range phones from about 2021, with automatic quality reduction (D-123). The owner's iPhone 14 Pro Max only partly tests the phone target, which the owner accepts (D-185, D-186). |
 | Install and offline | Approved | Installable on phones; the app, data, captions and narration work offline; imagery is cached as viewed (D-115). |
 | Quality | Approved | Automatic quality levels based on device performance, with a manual override (D-094). |
 | Theme | Approved | Dark interface only (D-089). |
@@ -94,7 +94,7 @@ Elements the overlay must contain (approved):
 | Captions for narration | D-080, D-099 |
 | Brief notice when the provenance type changes | D-039 |
 | Comparison mode, reached at least through "Add to comparison" | D-015, D-083 |
-| A way to choose between inward paths (one in Version 1.0, more later) | D-014, D-019 |
+| A way to choose between inward paths, once more than one exists (Version 1.0 has one) | D-014, D-019 |
 | A way to reach the About page and the glossary page | D-073, D-078 |
 
 **Open:** the final position of each region (UX-Q-02), where the toggles and settings live
@@ -136,7 +136,8 @@ Elements the overlay must contain (approved):
   with a cool-grey pattern. In reduced-motion mode the marker glides for 600 ms while the
   view jumps behind a 300 ms fade (I-013).
 - **Known issues:** ticks crowd together where many objects share a decade (UX-Q-08).
-  Each tick's target is 9 px wide, below WCAG's 24 × 24 px minimum (2.5.8). The unknown
+  Each tick's target is 9 px wide, below WCAG's 24 × 24 px minimum; where ticks are close
+  together they also miss the spacing exception, so they fail 2.5.8. The unknown
   region's cool-grey pattern is below the 3:1 non-text contrast it needs (section 11.1).
 
 ## 5. Objects in the scene
@@ -163,8 +164,9 @@ Elements the overlay must contain (approved):
 - **Approved:** objects fade in when a few pixels across and fade out when much larger than
   the screen; sizes are always true (D-126). When the representation changes, it
   crossfades smoothly, with a brief visible notice whenever the provenance type changes
-  (D-039). The Round 3 notes add that these notices will be frequent on the inward path,
-  so they must be brief and unobtrusive.
+  (D-039).
+- **Note (not a decision):** the Round 3 notes say these notices will be frequent on the
+  inward path, so they should be brief and unobtrusive.
 - **Prototype (I-012):** fade in from 2 to 6 px; fade out between 40× and 200× the screen
   width.
 - **Open:** how the provenance notice looks and how long it stays (UX-Q-09).
@@ -204,15 +206,16 @@ Elements the overlay must contain (approved):
 
 - **Approved:** the atmosphere is scenery only, with no labels or info panel (D-043). The
   journey starts at the University of Texas at Austin campus, near the UT Tower (D-164).
-  The Round 17 notes add that the site must not suggest the university endorses it and
-  must not use university branding.
+- **Note (not a decision):** the Round 17 notes say the university's names and logos are
+  its trademarks, so the site should not suggest the university endorses it or use its
+  branding.
 
 ### 5.7 Observed and present-day views
 
 - **Approved:** the default is the universe as observed (light-travel view). A toggle shows
-  model-based present-day positions, with an explanation (D-030). The Round 12 notes add
-  that present-day values depend on the Planck 2018 parameters (D-122) and are labelled as
-  model outputs.
+  model-based present-day positions, with an explanation (D-030).
+- **Note (not a decision):** the Round 12 notes say present-day values depend on the
+  Planck 2018 parameters (D-122) and are labelled as model outputs.
 
 ## 6. Motion and navigation
 
@@ -253,7 +256,7 @@ Elements the overlay must contain (approved):
 | --- | --- |
 | Object name, and whether it is a specific individual or a representative type, shown to users | D-046 |
 | One headline value with its definition named; every alternative definition and source | D-028 |
-| The headline "characteristic size", plus full dimensions or shape axes where known | D-052 |
+| The headline "characteristic size" for display (full dimensions or shape axes are recorded where known; whether the panel shows them is open, UX-Q-13) | D-052 |
 | Numbers, including uncertainty, always in the info panel | D-042 |
 | Typical values of representative types always shown with their range | D-065 |
 | Boundary type (Sharp, Convention-defined, Model-defined, Unknown) with a short explanation | D-058 |
@@ -274,8 +277,8 @@ Elements the overlay must contain (approved):
 | "Report an error" link that opens a pre-filled issue on the public repository | D-104 |
 | A brief note on AI assistance and the checking process | D-073 |
 
-The Round 5 notes add that the AI note must describe review honestly: AI-researched and
-owner-approved, not expert-reviewed (D-073, D-067). The last-checked date and checker are
+**Note (not a decision):** the Round 5 notes say the AI note should describe review
+honestly: AI-researched and owner-approved, not expert-reviewed (D-073, D-067). The last-checked date and checker are
 **not** shown (D-068).
 
 - **Open:** the form of the level switch (UX-Q-13) and where sharing sits (UX-Q-19).
@@ -312,7 +315,7 @@ owner-approved, not expert-reviewed (D-073, D-067). The last-checked date and ch
 | First visit | Approved | A short, skippable cinematic opening that settles on the human, then light hints on how to zoom (D-045). Length and hint content are open (UX-Q-14). |
 | About page | Approved | States the AI assistance and the checking process (D-073). |
 | Glossary page | Approved | The full glossary (D-078). |
-| Credits | Approved in part | Music is credited in a credits file (D-101), and every third-party asset has a licence and credit entry in the manifest (D-135). Whether users see a credits page, and what it lists, is open (UX-Q-04). |
+| Credits | Approved in part | Music is credited in a credits file (D-101), and every third-party asset has a licence and credit entry in the manifest (D-114, D-135). Whether users see a credits page, and what it lists, is open (UX-Q-04). |
 | Cosmological model | Approved in part | Planck 2018 ΛCDM is named in the app, and the Hubble tension is explained at advanced level (D-122). Where the model is named is open (UX-Q-04). |
 | Shareable links | Approved | Every view (scale, object or comparison) has a link that reopens exactly that view (D-084). The link format is document 8. |
 | Accounts | Approved | None; use is anonymous and preferences stay on the device (D-103). |
@@ -347,7 +350,7 @@ What follows from the numbers:
   control, or a graphic that carries meaning.
 - **Prototype:** two meaningful graphics are cool grey on near-black: the unknown region
   on the journey tape (D-020) and the ring markers in the unknown gap (D-041). Both need
-  another colour.
+  at least 3:1 (see UX-Q-06).
 - **Prototype:** secondary text uses #A7B0BE, which is not in D-088. It measures 8.83:1 on
   near-black and 5.95:1 on cool grey. See UX-Q-06.
 
@@ -374,10 +377,11 @@ for #A7B0BE (below 4.5) and 4.47:1 for cyan (below 4.5).
 
 **Text with no panel behind it.** In the prototype, the readout, the scale-bar text, the
 journey-tape labels, the speed and reduced-motion labels and "Touring…" sit directly on
-the scene. Over white, off-white text measures 1.19:1, #A7B0BE 2.19:1 and cyan 1.81:1, all
+the scene, as do the prototype badge (a border with no background) and the ring labels in
+the unknown gap. Over white, off-white text measures 1.19:1, #A7B0BE 2.19:1 and cyan 1.81:1, all
 below 3. This is the larger risk.
 
-At 80% opacity or more, every palette text colour passes AA over any scene. See UX-Q-06.
+At 80% opacity or more, every text colour used passes AA over any scene. See UX-Q-06.
 
 ### 11.3 Typography
 
@@ -393,11 +397,13 @@ At 80% opacity or more, every palette text colour passes AA over any scene. See 
 - **Approved:** thin lines, small precise type, translucent panels (D-087).
 - **Prototype:**
   - Object labels have a 1 px border in off-white at 18% (cyan at 50% for side trips), and
-    a cyan border on hover.
+    a cyan border on hover and on keyboard focus.
   - Control buttons have a 1 px border in off-white at 15%; the active autoplay button has
     a cyan border. The gap notice and the prototype badge have a solid cool-grey border.
-  - Keyboard focus: buttons and form controls show a 2 px cyan outline 2 px outside them;
-    the scene shows a 2 px cyan ring inside its edge.
+  - Keyboard focus: the control buttons, the speed selector and the reduced-motion checkbox
+    show a 2 px cyan outline 2 px outside them. Object labels show their cyan border and
+    journey-tape ticks a wider 3 px line, each with the browser's default focus outline.
+    The scene shows a 2 px cyan ring inside its edge.
 
 ## 12. Open questions for the owner
 
@@ -448,7 +454,7 @@ light-years. (d) Keep the plain line; show parsecs only in the info panel. (e) S
 line only, with the metre equivalent on demand.
 *Recommendation: (a) and (d).* WCAG sets no minimum size, but 10–11 px is hard to read on
 phones, and 15 px suits long explanations. The plain line serves an audience with no
-assumed science background (D-002); keeping parsecs in the panel keeps the readout to one
+assumed science background (D-002); keeping parsecs in the panel keeps the plain line to one
 unit while still offering them (D-036).
 
 **UX-Q-06. Secondary text colour, panel opacity and text over the scene. (D-087, D-088, D-092)**
@@ -456,7 +462,7 @@ unit while still offering them (D-036).
 give every piece of text that sits on the scene a backing panel of the same kind; draw
 meaningful graphics in off-white or cyan, not cool grey (section 11). (b) Use only
 off-white text and keep the prototype's panels.
-*Recommendation: (a).* At 80% every palette text colour passes AA over any scene; the
+*Recommendation: (a).* At 80% every text colour used passes AA over any scene; the
 prototype's surfaces and bare text fail over bright scenes.
 
 **UX-Q-07. What does the "distinct visual treatment" look like? (D-006, D-008, D-024, D-029, D-054)**
@@ -490,8 +496,8 @@ attention without constant motion.
 (a) No: the view stays centred on the path or on the chosen side trip; hotspots and the
 tape are the ways to move sideways. (b) Yes, within the current scale, with a "Back to
 path" return.
-*Recommendation: (a).* D-033 fixes the viewing angle, and the 1% guarantee holds only in
-the central circle (D-179), so keeping the object of interest centred keeps its size
+*Recommendation: (a).* D-033 fixes the viewing angle, and the 1% guarantee holds only at
+the focus depth in the central circle (D-179), so keeping the object of interest centred keeps its size
 honest.
 
 **UX-Q-12. Opening the info panel, and autoplay. (D-031, D-037, D-038)**
@@ -501,10 +507,15 @@ carries on underneath.
 *Recommendation: (a).* A panel is for reading, and a moving scene behind it competes for
 attention.
 
-**UX-Q-13. Level switch. (D-003, D-074)**
-(a) A three-part segmented control (Beginner / Intermediate / Advanced) at the top of the
-panel; the first choice also becomes the remembered default. (b) A drop-down.
-*Recommendation: (a).* All three choices are visible and one tap away.
+**UX-Q-13. Level switch, and full dimensions. (D-003, D-052, D-074)**
+Level switch: (a) a three-part segmented control (Beginner / Intermediate / Advanced) at
+the top of the panel; the first choice also becomes the remembered default. (b) A
+drop-down.
+Dimensions: (c) the panel shows full dimensions or shape axes, where recorded, at
+intermediate and advanced level. (d) The panel shows only the headline size.
+*Recommendation: (a) and (c).* All three levels are visible and one tap away. Showing
+recorded dimensions fits D-013's promise of every value with its uncertainty, while the
+beginner level stays simple.
 
 **UX-Q-14. First visit. (D-045)**
 (a) An opening of at most 15 seconds, with a visible Skip button (Escape also skips), then
@@ -581,7 +592,8 @@ The prototype (build step 2) covers the scale indicators, zoom, autoplay, speed,
 motion, labels, hotspots, flights and the journey tape. It does not yet have: the info
 panel, comparison mode, sound and narration, the first-visit opening, settings, the About
 and glossary pages, credits, sharing, offline install, provenance and status treatments,
-quality levels, the observed / present-day toggle, or a way to choose an inward path.
+quality levels, or the observed / present-day toggle.
 D-157 orders the later build steps: outward path (3), inward path (4), panels, education
-and comparison (5), audio, accessibility and polish (6). Quality levels depend on the
-benchmarks of build step 2 (D-124), which the owner has postponed (D-187).
+and comparison (5), audio, accessibility and polish (6). The star and galaxy point budgets
+for each quality tier come from the benchmarks of build step 2 (D-124), which the owner
+has postponed (D-187).
