@@ -66,7 +66,7 @@ export function Hud({ runtime }: { runtime: Runtime }) {
           <span className="scale-bar-text">{formatHuman(barM).text}</span>
         </div>
 
-        <JourneyTape runtime={runtime} logWidth={snap.logWidth} />
+        <JourneyTape runtime={runtime} logWidth={snap.logWidth} cutCount={snap.cutCount} />
 
         <div className="controls" role="toolbar" aria-label="Journey controls">
           <button type="button" onClick={() => runtime.zoomBy(-0.5)} aria-label="Zoom in">
@@ -127,7 +127,19 @@ export function Hud({ runtime }: { runtime: Runtime }) {
  * Journey tape (D-035, D-168): the whole range from the Planck length to the observable
  * universe, with the current position and a tick for every object. Tapping a tick flies there.
  */
-function JourneyTape({ runtime, logWidth }: { runtime: Runtime; logWidth: number }) {
+function JourneyTape({ runtime, logWidth, cutCount }: { runtime: Runtime; logWidth: number; cutCount: number }) {
+  // After a reduced-motion jump the marker glides along the tape while the view fades (D-127).
+  const [seenCut, setSeenCut] = useState(cutCount);
+  const [gliding, setGliding] = useState(false);
+  if (cutCount !== seenCut) {
+    setSeenCut(cutCount);
+    setGliding(true);
+  }
+  useEffect(() => {
+    if (!gliding) return;
+    const t = window.setTimeout(() => setGliding(false), 700);
+    return () => window.clearTimeout(t);
+  }, [gliding, cutCount]);
   const span = LOG_WIDTH_MAX - LOG_WIDTH_MIN;
   const pct = (log: number) => ((log - LOG_WIDTH_MIN) / span) * 100;
   const framedLog = (sizeM: number) => Math.log10(sizeM / FRAMING_FRACTION);
@@ -158,7 +170,7 @@ function JourneyTape({ runtime, logWidth }: { runtime: Runtime; logWidth: number
               data-testid={`tick-${o.id}`}
             />
           ))}
-        <div className="tape-marker" style={{ left: `${pct(logWidth)}%` }} data-testid="tape-marker" />
+        <div className={gliding ? 'tape-marker gliding' : 'tape-marker'} style={{ left: `${pct(logWidth)}%` }} data-testid="tape-marker" />
       </div>
     </div>
   );

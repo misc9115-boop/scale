@@ -245,6 +245,9 @@ body,
   background: var(--accent);
   pointer-events: none;
 }
+.tape-marker.gliding {
+  transition: left 600ms ease-in-out;
+}
 .controls {
   display: flex;
   flex-wrap: wrap;

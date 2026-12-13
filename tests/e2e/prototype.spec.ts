@@ -45,6 +45,7 @@ test.describe('technical prototype (build step 2)', () => {
     await page.getByLabel('Reduce motion').check();
     await page.getByTestId('tick-planck-length').click({ force: true });
     await expect(page.getByTestId('cut-fade')).toBeAttached();
+    await expect(page.getByTestId('tape-marker')).toHaveClass(/gliding/);
     // No flight: the readout shows the target at once, far sooner than a flight takes.
     await expect(page.getByTestId('fov-scientific')).toContainText('10⁻³⁵', { timeout: 1_000 });
   });
