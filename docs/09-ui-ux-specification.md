@@ -261,7 +261,7 @@ Elements the overlay must contain (approved):
 | --- | --- |
 | Object name, and whether it is a specific individual or a representative type, shown to users | D-046 |
 | One headline value with its definition named; every alternative definition and source | D-028 |
-| The headline "characteristic size" for display (full dimensions or shape axes are recorded where known; the panel shows them at intermediate and advanced level, UX-Q-13, D-188) | D-052 |
+| The headline "characteristic size" for display (full dimensions or shape axes are recorded where known; the panel shows them at intermediate and advanced level, UX-Q-13, D-188; shape axes await the owner's confirmation) | D-052 |
 | Numbers, including uncertainty, always in the info panel | D-042 |
 | Typical values of representative types always shown with their range | D-065 |
 | Boundary type (Sharp, Convention-defined, Model-defined, Unknown) with a short explanation | D-058 |
