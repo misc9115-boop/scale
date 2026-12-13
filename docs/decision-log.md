@@ -333,6 +333,8 @@ Version 1.0 is built engine-first in small approved tasks. Every change passes a
 
 ### UI/UX answers (D-188)
 
+Each answer gives the full recommended option. Where it says more than the summary the owner saw, or less, the difference is listed below the table and awaits the owner's confirmation.
+
 | Question | Answer |
 | --- | --- |
 | UX-Q-01 | The info panel becomes a bottom sheet below 768 CSS px of width. |
@@ -364,24 +366,26 @@ Details in the full text that the summary did not show (**awaiting the owner's c
 
 - UX-Q-02: the info panel sits on the right on desktop.
 - UX-Q-03: the settings panel holds the default level, reduced motion, quality, observed / present-day and uncertainty outlines.
-- UX-Q-04: pages open over the paused scene; the Credits page is generated from the manifest.
+- UX-Q-04: pages open over the paused scene; the Credits page lists every third-party asset with its licence and credit line, generated from the manifest; the cosmological model is also named on the About page.
 - UX-Q-05: 22 px for the scientific readout; the readout keeps its plain line.
-- UX-Q-06: #A7B0BE joins the palette as secondary text.
-- UX-Q-07: palette colours only.
+- UX-Q-06: #A7B0BE joins the palette as secondary text; panels are at least 80% opaque, in near-black; every text on the scene gets such a backing.
+- UX-Q-07: palette colours only; the dashed outline is only for Inferred, Hypothesis and Disputed objects.
 - UX-Q-08: every tick has at least a 24 × 24 px target.
 - UX-Q-09: the notice sits under the readout and is announced to screen readers.
 - UX-Q-10: at least a 24 × 24 px target; no pulse in reduced-motion mode.
+- UX-Q-11: the view stays centred on the path or the chosen side trip; hotspots and the tape are the ways to move sideways.
 - UX-Q-12: tapping or clicking a label or object opens its panel.
-- UX-Q-13: the switch sits at the top of the panel; the first choice becomes the remembered default.
+- UX-Q-13: the switch sits at the top of the panel; the first choice becomes the remembered default; where full dimensions are not recorded, the panel shows the shape axes, where recorded.
 - UX-Q-14: Escape also skips; hints disappear after the first zoom.
-- UX-Q-15: the peek state shows name, size and status.
+- UX-Q-15: the three states are named peek, half and full; the peek state shows name, size and status.
 - UX-Q-16: largest object on the right; on phones the row scrolls sideways.
 - UX-Q-17: above the journey tape, on an 80% opaque near-black box, at most two lines.
 - UX-Q-18: the sounds are quiet.
 - UX-Q-19: "Share this view" in the menu.
-- UX-Q-20: the scene is hidden from screen readers; the announcement gives the field of view and the labelled objects; every object is reachable as a button on the tape and in the label list.
+- UX-Q-20: the scene is hidden from screen readers; the announcement is polite (it does not interrupt) and gives the field of view and the labelled objects; every object is reachable as a button on the tape and in the label list.
+- UX-Q-21: the 44 × 44 px minimum applies on touch screens only (the summary did not give this condition).
 - UX-Q-22: the page suggests updating the browser and links to the About and glossary pages.
-- UX-Q-23: the progress line is cyan; "Loading" for screen readers; the opening starts when the scene is ready.
+- UX-Q-23: the progress line is cyan and sits at the top; "Loading" for screen readers; the opening starts when the scene is ready.
 - UX-Q-24: the note reads "Image not available offline".
 
 ## Implications and notes — Conflict resolutions

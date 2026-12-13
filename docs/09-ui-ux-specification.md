@@ -121,7 +121,8 @@ Elements the overlay must contain (approved):
     (I-035).
   - From 0.1 light-year up, the parsec equivalent (pc, kpc, Mpc) follows on the plain
     line, for example "4.24 ly · 1.3 pc".
-- **Approved (D-188):** the plain line stays; parsecs move to the info panel (UX-Q-05).
+- **Approved (D-188):** parsecs move to the info panel (UX-Q-05). That the readout keeps
+  its plain line awaits the owner's confirmation (see D-188 in the decision log).
 
 ### 4.2 Scale bar
 
