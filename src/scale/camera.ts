@@ -15,8 +15,9 @@ import { PerspectiveCamera, Vector3 } from 'three';
  * - At the focus depth (in the focus plane, which faces the camera), every object inside a
  *   circle around the centre whose radius is ¼ of the screen's longer side is within 1% of
  *   its true size. A sphere framed at 30% of the width at the centre appears 0.3% too wide.
- * - Towards the edges, perspective stretches objects radially: by about 3.5% at the midpoint
- *   of the longer edge, and by about 4.5% in the corners.
+ * - Towards the edges, perspective stretches objects radially (by 1/cos θ − 1 at θ off axis):
+ *   about 3.5% at the midpoint of the longer edge on every screen shape, and in the corners
+ *   about 4.5% on 16:9 screens, 5.5% on 4:3 and up to about 7% on square screens.
  * - Objects nearer to or farther from the camera than the focus plane look larger or smaller
  *   in proportion to their distance, as in any 3D view. On 1920×1080, an object 0.15 view
  *   widths "up" the tilted ground appears about 3.6% smaller.
