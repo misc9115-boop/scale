@@ -10,7 +10,7 @@ Until a document is written and approved, the decision log is the authority.
 | 3 | Software Requirements Specification | Not yet written | — |
 | 4 | Scientific Accuracy Standards | Not yet written | — |
 | 5 | Object Dataset Specification | Not yet written | — |
-| 6 | Math and Rendering Specification | Not yet written. The prototype engine follows D-118 to D-129, plus inferred decisions I-008 to I-014. | — |
+| 6 | Math and Rendering Specification | Draft for owner approval (D-128) | [`06-math-and-rendering-specification.md`](06-math-and-rendering-specification.md) |
 | 7 | Technical Design and System Architecture | Not yet written | — |
 | 8 | Data and URL Interfaces | Not yet written | — |
 | 9 | UI/UX Specification | Not yet written | — |
