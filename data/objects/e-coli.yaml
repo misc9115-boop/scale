@@ -21,16 +21,18 @@ size:
     boundary:
       type: Sharp
     source:
-      citation: 'Encyclopaedia Britannica, ''Bacteria: Diversity of structure of bacteria'' (as cited
-        on Wikipedia)'
+      citation: 'Encyclopaedia Britannica, ''Bacteria: Diversity of structure of bacteria'' (not yet seen
+        directly)'
       tier: 2
       tier_justification: 'None yet: an encyclopedia entry seen only through Wikipedia. A microbiology
         source is needed.'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
 review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: pointer-only
   open_issues:
   - No acceptable source yet (D-063); the value must not be published until one is found.
 notes: Weak source; replace with a peer-reviewed measurement (e.g. Taheri-Araghi et al. 2015 Curr Biol
-  - from memory, not checked).
+  - from memory, not checked). Part of this citation was located through Wikipedia, which is a pointer
+  only (D-063); see the research draft.

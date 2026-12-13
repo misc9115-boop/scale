@@ -27,8 +27,8 @@ size:
       doi: 10.1051/0004-6361/202039498
       arxiv: '2012.02061'
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: 'Display: ~650 light-years across. Radius chosen by the catalogue; there is no physical boundary.'

@@ -23,9 +23,9 @@ size:
     source:
       citation: 'US Census Bureau, 2019 Gazetteer Files (Austin city, TX: 326.51 sq mi total area)'
       tier: 1
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: pointer-only
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
 notes: Area seen only on Wikipedia (citing the Census Gazetteer); census.gov not reachable. Size derived
   in this draft.

@@ -28,9 +28,9 @@ size:
       doi: 10.1111/j.1365-2966.2008.14300.x
       arxiv: '0811.4610'
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: 'Zero-velocity surface separates galaxies falling back toward the group from those moving away
   with cosmic expansion. Display: ~6 million ly across.'

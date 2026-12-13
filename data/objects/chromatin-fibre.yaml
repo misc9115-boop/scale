@@ -25,9 +25,9 @@ size:
       tier: 1
       url: https://doi.org/10.1016/j.ceb.2019.02.003
       doi: 10.1016/j.ceb.2019.02.003
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: pointer-only
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
 notes: Seen only on Wikipedia ('Chromatin'). Good teaching example of a Disputed status. 'Beads-on-a-string'
   fibre is ~10-11 nm.

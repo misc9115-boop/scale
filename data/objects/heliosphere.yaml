@@ -29,10 +29,10 @@ size:
       doi: 10.1029/2019GL083924
       arxiv: '1907.03425'
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: Crossings measured in situ at two points; the overall shape and size are inferred (the heliosphere
   is not a sphere). Dates of crossings confirmed on NASA Voyager mission pages (25 Aug 2012; 5/10 Dec
   2018 per NASA pages).

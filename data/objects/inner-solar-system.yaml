@@ -26,8 +26,8 @@ size:
       tier: 1
       url: https://ssd.jpl.nasa.gov/planets/approx_pos.html
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: 'Display: ~3.05 au across. ''Inner Solar System'' boundary is a convention.'

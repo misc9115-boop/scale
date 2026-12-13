@@ -30,10 +30,11 @@ size:
       doi: 10.1051/0004-6361/202142465
       arxiv: '2112.07478'
       retrieved: '2026-12-13'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
   open_issues:
   - Size is derived in this draft from the verified mass and the Schwarzschild radius; spin would make
     the horizon smaller.

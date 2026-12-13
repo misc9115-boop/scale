@@ -28,8 +28,8 @@ size:
       url: https://arxiv.org/abs/1510.07674
       arxiv: '1510.07674'
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: iau.org resolution PDF URL returned 404; the arXiv copy of the resolution was used.

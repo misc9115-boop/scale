@@ -24,9 +24,9 @@ size:
       tier: 2
       url: https://tower.utexas.edu/history/
       tier_justification: 'The university''s own page about its building (D-063 tier 2: university resource).'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: pointer-only
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
 notes: '307 ft seen only in Wikipedia''s infobox (which cites the UT page). Coordinates on Wikipedia:
   30.2861 N, 97.7393 W. Could be checked independently with 3DEP lidar later.'

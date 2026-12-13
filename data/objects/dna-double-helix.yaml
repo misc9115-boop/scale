@@ -24,9 +24,9 @@ size:
         Drew H.R. et al. 1981, 'Structure of a B-DNA dodecamer', PNAS 78:2179 (PDB 1BNA)
       tier: 1
       url: https://www.rcsb.org/structure/1BNA
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: pointer-only
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
 notes: '2.0 nm seen only on Wikipedia. Consistency check in this draft: PDB 1BNA atom-centre extents across
   the helix are 2.1-2.3 nm.'

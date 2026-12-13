@@ -32,9 +32,9 @@ size:
       tier: 1
       url: https://doi.org/10.1111/jdv.18123
       doi: 10.1111/jdv.18123
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: pointer-only
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
 notes: Seen only on Wikipedia citing this meta-analysis; paper not opened (publisher blocked). A fingertip-specific
   value should be taken from the meta-analysis tables.

@@ -28,9 +28,9 @@ size:
       url: https://arxiv.org/abs/astro-ph/9704216
       arxiv: astro-ph/9704216
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: Same D25 convention as the Milky Way entry, so the two are directly comparable (M31 ~1.7x larger).
   Wikipedia quotes 46.56 kpc (via NED/RC3). Stellar halo extends much further.

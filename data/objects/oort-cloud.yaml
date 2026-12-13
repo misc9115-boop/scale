@@ -24,9 +24,9 @@ size:
       tier: 1
       url: https://science.nasa.gov/solar-system/oort-cloud/facts/
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: 'Never observed directly (NASA: no direct images); inferred from long-period comet orbits. Show
   edge as fuzzy. Display: up to ~1.6 light-years across (outer-edge range 0.3-3e16 m diameter).'

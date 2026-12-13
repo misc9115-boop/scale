@@ -26,10 +26,11 @@ size:
       url: https://arxiv.org/abs/1604.01280
       arxiv: '1604.01280'
       retrieved: '2026-12-13'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
   open_issues:
   - Shown as an upper limit on the effective radius (I-017). The draft headline of 8.6e-19 m was 2 × this
     limit.

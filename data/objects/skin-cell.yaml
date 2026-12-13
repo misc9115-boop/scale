@@ -29,10 +29,11 @@ size:
       tier: 1
       url: https://doi.org/10.2147/CCID.S77027
       doi: 10.2147/CCID.S77027
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
 review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: pointer-only
   open_issues:
   - Corneocytes (outer skin cells) have no nucleus, but the next path stop is a cell nucleus. Consider
     a living keratinocyte instead; its size needs a source.

@@ -29,9 +29,9 @@ size:
       url: https://arxiv.org/abs/astro-ph/0702510
       arxiv: astro-ph/0702510
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: 'Infall region is much larger: zero-velocity radius 6.76 ± 0.35 Mpc (Kim Y.J. et al. 2020, ApJ,
   arXiv:2010.01364, seen). Display: ~8 million ly deep, ~54 million ly away.'

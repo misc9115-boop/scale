@@ -25,8 +25,8 @@ size:
       tier: 2
       tier_justification: 'Texas Almanac, a state historical association reference work (D-063 tier 2:
         authoritative reference).'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: pointer-only
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
 notes: Seen only on Wikipedia (citing Texas Almanac). Could be re-measured from USGS boundary data.

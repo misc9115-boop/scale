@@ -28,10 +28,10 @@ size:
       doi: 10.3847/1538-3881/abfaff
       arxiv: '2104.10086'
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: 'Proxima Centauri is slightly closer: 1.3008 ± 0.0006 pc (Benedict et al. 1999, as adopted in Kervella,
   Thevenin & Lovis 2017, A&A 598, L7, arXiv:1611.03495 - seen). Proxima orbits AB at ~13,000 au (Kervella
   2017). Gaia DR3 Proxima parallax 768.07 mas is from memory (SIMBAD was unavailable). Display: ~4.3-4.4

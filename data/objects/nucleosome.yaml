@@ -24,13 +24,14 @@ size:
       citation: 'Structure: Davey C.A., Sargent D.F., Luger K., Maeder A.W., Richmond T.J. 2002, ''Solvent
         mediated interactions in the structure of the nucleosome core particle at 1.9 A resolution'',
         J Mol Biol 319:1097, doi:10.1016/S0022-2836(02)00386-8 (PDB 1KX5). Dimension 11 x 5.5 nm: Luger
-        K. et al. 1997, Nature 389:251 (via Wikipedia).'
+        K. et al. 1997, Nature 389:251 (not yet seen directly).'
       tier: 1
       url: https://www.rcsb.org/structure/1KX5
       doi: 10.1016/S0022-2836(02
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: pointer-only
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
 notes: PDB entry and its citation verified on files.rcsb.org; the 11 nm figure itself only seen on Wikipedia.
-  This is the inward path's 'protein from the PDB' (histone octamer + 147 bp DNA).
+  This is the inward path's 'protein from the PDB' (histone octamer + 147 bp DNA). Part of this citation
+  was located through Wikipedia, which is a pointer only (D-063); see the research draft.

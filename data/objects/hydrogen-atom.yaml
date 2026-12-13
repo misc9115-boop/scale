@@ -25,8 +25,8 @@ size:
       tier: 1
       url: https://physics.nist.gov/cgi-bin/cuu/Value?bohrrada0
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: Its nucleus is a single proton - links to the proton entry.

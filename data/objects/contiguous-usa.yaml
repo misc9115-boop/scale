@@ -21,15 +21,17 @@ size:
     boundary:
       type: Convention-defined
     source:
-      citation: No primary source verified. Wikipedia cites C. Pickover (Univ. of Wisconsin web page)
-        for 2,802 mi; USGS 'Elevations and Distances in the United States' is the expected official source
-        (not reached).
+      citation: 'None yet. Expected official source: USGS, ''Elevations and Distances in the United States''
+        (not reached from this environment).'
       tier: 2
       tier_justification: 'None yet: no acceptable source was found in draft v0.1.'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
 review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: pointer-only
   open_issues:
   - No acceptable source yet (D-063); the value must not be published until one is found.
 notes: usgs.gov returned HTTP 403 (site blocks this client). Replace with USGS figure when reachable.
+  Part of this citation was located through Wikipedia, which is a pointer only (D-063); see the research
+  draft.

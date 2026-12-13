@@ -28,10 +28,11 @@ size:
       url: https://arxiv.org/abs/astro-ph/0310571
       arxiv: astro-ph/0310571
       retrieved: '2026-12-13'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
   open_issues:
   - Second outer endpoint next to the observable universe; owner to decide whether it stays (I-018).
 notes: 'Label: ''limit of what can be seen'' - before this the universe was opaque to light. Gott''s 14.0

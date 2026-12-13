@@ -21,15 +21,17 @@ size:
     boundary:
       type: Convention-defined
     source:
-      citation: The University of Texas at Austin, campus size 431 acres (as given in the university infobox
-        on Wikipedia, citing institutional data)
+      citation: The University of Texas at Austin, campus size 431 acres (institutional figure; the primary
+        university page has not been located yet)
       tier: 2
       tier_justification: 'None yet: the figure was only seen in a Wikipedia infobox. A university or
         land-survey source is needed.'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
 review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: pointer-only
   open_issues:
   - No acceptable source yet (D-063); the value must not be published until one is found.
-notes: 'Size derived in this draft from area. Better: measure the campus outline on NAIP imagery.'
+notes: 'Size derived in this draft from area. Better: measure the campus outline on NAIP imagery. Part
+  of this citation was located through Wikipedia, which is a pointer only (D-063); see the research draft.'

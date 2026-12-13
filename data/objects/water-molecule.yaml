@@ -22,15 +22,17 @@ size:
       type: Model-defined
     source:
       citation: 'No source verified for the diameter. Bond angle 104.48 deg: Hoy A.R., Bunker P.R. 1979,
-        J. Mol. Spectrosc. 74:1 (via Wikipedia).'
+        J. Mol. Spectrosc. 74:1 (not yet seen directly).'
       tier: 2
       tier_justification: 'None yet: no source was found for the diameter in draft v0.1.'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: unverified-memory
 review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: unverified-memory
   open_issues:
   - No acceptable source yet (D-063); the value must not be published until one is found.
   - 'Moved off the main path: smaller than the carbon atom it would follow (I-016).'
 notes: Needs a proper source (e.g. a liquid-water X-ray/neutron diffraction paper). About the same size
-  as one carbon atom.
+  as one carbon atom. Part of this citation was located through Wikipedia, which is a pointer only (D-063);
+  see the research draft.

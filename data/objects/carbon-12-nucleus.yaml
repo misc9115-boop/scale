@@ -29,10 +29,10 @@ size:
       doi: 10.1038/s41467-025-60280-9
       arxiv: '2507.05680'
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: Value read from Table II of the arXiv PDF; table layout in text extraction was ambiguous - confirm
   column assignment. Standard compilation (Angeli & Marinova 2013, ADNDT 99:69) gives 2.4702(22) fm -
   from memory, not seen.

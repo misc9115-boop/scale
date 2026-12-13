@@ -25,10 +25,11 @@ size:
       tier: 1
       url: https://physics.nist.gov/cgi-bin/cuu/Value?plkl
       retrieved: '2026-12-13'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
   open_issues:
   - part_of places the marker inside the quark stop for positioning only; it is a theoretical scale, not
     a part (I-021).

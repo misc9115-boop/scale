@@ -23,10 +23,11 @@ size:
       citation: No source found in this session.
       tier: 2
       tier_justification: 'None yet: no source was found in draft v0.1.'
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: unverified-memory
 review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: unverified-memory
   open_issues:
   - No acceptable source yet (D-063); the value must not be published until one is found.
 notes: Needs an anthropometric source (e.g. a published hand-dimension survey). Start of inward path.

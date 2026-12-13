@@ -28,9 +28,9 @@ size:
       tier: 2
       tier_justification: 'Standard textbook (D-063 tier 2: textbook); no standards body publishes this
         value.'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: pointer-only
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
 notes: Seen only on Wikipedia. Frequently quoted mean ~7.8 µm (Evans & Fung 1972, Microvasc Res 4:335)
   is from memory.

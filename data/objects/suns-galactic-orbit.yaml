@@ -28,10 +28,10 @@ size:
       doi: 10.1051/0004-6361/202040208
       arxiv: '2101.12098'
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: 'Value seen both in the paper (R0 = 8275 ± 9 stat ± 33 sys pc) and in the PDG 2024 table. Later
   GRAVITY paper (A&A 657, L12, arXiv:2112.07478) gives 8277 ± 9 (stat) pc, systematics ~30 pc. Diameter
   derived in this draft. Display: ~54,000 ly across.'

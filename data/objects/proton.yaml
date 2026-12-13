@@ -28,9 +28,9 @@ size:
       url: https://physics.nist.gov/cgi-bin/cuu/Value?rp
       arxiv: '2409.03787'
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: 'Unchanged from CODATA 2018. A proton has no hard edge; the charge radius is a defined average.
   Neutron: similar size (not separately listed).'

@@ -26,13 +26,15 @@ size:
     source:
       citation: 'Distance: Kaplan D.L. et al. 2008, ''A Precise Proper Motion for the Crab Pulsar...'',
         ApJ 677:1201 (arXiv:0801.1142) quoting Trimble 1973 range 1.4-2.7 kpc and nominal 2 kpc. Angular
-        size 420 x 290 arcsec: Trimble V. 1973, PASP 85:579 (via Wikipedia).'
+        size 420 x 290 arcsec: Trimble V. 1973, PASP 85:579 (not yet seen directly).'
       tier: 1
       url: https://arxiv.org/abs/0801.1142
       arxiv: '0801.1142'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: pointer-only
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
 notes: Distance verified; angular size only seen on Wikipedia, so the headline is pointer-only. Placed
   off the solar neighbourhood (it is ~2 kpc away, i.e. outside 100 pc - parent chosen for size, not location).
+  Part of this citation was located through Wikipedia, which is a pointer only (D-063); see the research
+  draft.

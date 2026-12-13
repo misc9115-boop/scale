@@ -27,8 +27,8 @@ size:
       tier: 1
       url: https://ssd.jpl.nasa.gov/planets/phys_par.html
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: A gas giant has no solid surface; the 1-bar pressure level is the convention.

@@ -24,9 +24,9 @@ size:
       tier: 1
       url: https://doi.org/10.1021/j100785a001
       doi: 10.1021/j100785a001
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: pointer-only
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: pointer-only
 notes: 'Seen only on Wikipedia. Note for designers: a water molecule (~0.28 nm) is about the same size
   as one carbon atom, so water is placed as a side trip rather than between DNA and atom.'

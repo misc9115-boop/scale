@@ -27,9 +27,9 @@ size:
       doi: 10.1038/nature13674
       arxiv: '1409.0880'
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: 'Paper assumes H0 = 75 km/s/Mpc for the Mpc conversion; with Planck H0 the Mpc figure would be
   ~10% larger. Display: ~520 million ly across.'

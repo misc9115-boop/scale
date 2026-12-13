@@ -29,8 +29,8 @@ size:
       url: https://arxiv.org/abs/2003.12886
       arxiv: '2003.12886'
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: 'Primary measurement: Zhu N. et al. 2020, NEJM 382:727 (quoted inside Bar-On et al.; not opened).'

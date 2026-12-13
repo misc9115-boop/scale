@@ -27,8 +27,8 @@ size:
       tier: 1
       url: https://ssd.jpl.nasa.gov/sats/phys_par/
       retrieved: '2026-12-13'
-review:
-  last_checked: '2026-12-13'
-  checker: AI research agent, draft v0.1
-  verification: verified-official-page
+    check:
+      last_checked: '2026-12-13'
+      checker: AI research agent, draft v0.1
+      verification: verified-official-page
 notes: NSSDC Moon Fact Sheet agrees (volumetric mean radius 1737.4 km).
