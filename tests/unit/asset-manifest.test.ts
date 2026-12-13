@@ -1,4 +1,5 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 /** D-135: every third-party asset shipped with the site has a license and credit entry. */
@@ -23,9 +24,16 @@ describe('asset manifest (D-135)', () => {
     }
   });
 
-  it('lists every asset package the app imports', () => {
-    const source = readFileSync('src/main.tsx', 'utf8');
-    const imported = new Set([...source.matchAll(/from '(@fontsource\/[^/']+)|import '(@fontsource\/[^/']+)/g)].map((m) => m[1] ?? m[2]));
+  it('lists every asset package imported anywhere in src (code or CSS)', () => {
+    const files = (readdirSync('src', { recursive: true }) as string[])
+      .filter((f) => /\.(ts|tsx|css)$/.test(f))
+      .map((f) => join('src', f));
+    const imported = new Set<string>();
+    for (const file of files) {
+      for (const m of readFileSync(file, 'utf8').matchAll(/['"](@fontsource(?:-variable)?\/[^/'"]+)/g)) {
+        imported.add(m[1] as string);
+      }
+    }
     for (const name of imported) expect(manifest.assets.map((a) => a.package)).toContain(name);
     expect(imported.size).toBeGreaterThan(0);
   });
