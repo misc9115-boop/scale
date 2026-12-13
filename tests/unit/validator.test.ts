@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { stringify } from 'yaml';
-import { leastSignificantPlace, rangeStep, significantDigits, validateDataset } from '../../scripts/data/validate';
+import { embeddedHosts, leastSignificantPlace, rangeStep, significantDigits, validateDataset } from '../../scripts/data/validate';
 
 type Obj = Record<string, unknown>;
 
@@ -169,6 +169,14 @@ describe('dataset validator (D-072)', () => {
       { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https://en.wiki%09pedia.org/wiki/Proton' },
       { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https://en.%EF%BD%97ikipedia.org/wiki/Proton' },
       { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https://en.%E2%93%A6ikipedia.org/wiki/Proton' },
+      // Caught only by the text check (the parsed host ends in "&sa=d").
+      { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https://en.wiki%C2%ADpedia.org&sa=D' },
+      { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https://en.wiki%EF%B8%8Fpedia.org&sa=D' },
+      { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https://en.wiki%F3%A0%84%80pedia.org&sa=D' },
+      // Caught by reading the embedded host as a browser does, with no literal "//".
+      { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https:en.wiki%EF%B8%8Fpedia.org/wiki/Proton' },
+      { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https:%5C%5Cen.wiki%EF%B8%8Fpedia.org/wiki/Proton' },
+      { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https:/%09/en.wiki%EF%B8%8Fpedia.org/wiki/Proton' },
       { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https%3A%2F%2Fen.%25252525252577ikipedia.org%2Fwiki%2FProton' },
     ]) {
       const o = object('a', 1);
@@ -277,6 +285,17 @@ describe('dataset validator (D-072)', () => {
 
   it('rejects unknown fields', () => {
     expect(errorsOf(object('a', 1, { colour: 'red' })).join()).toMatch(/colour/);
+  });
+});
+
+describe('embeddedHosts', () => {
+  it('reads embedded hosts as a browser does, with or without "//"', () => {
+    const hosts = (t: string) => embeddedHosts(t);
+    expect(hosts('https://web.archive.org/web/2020/https://en.wiki\u00ADpedia.org/x')).toContain('en.wikipedia.org');
+    expect(hosts('https://web.archive.org/web/2020/https:en.\uFF57ikipedia.org/x')).toContain('en.wikipedia.org');
+    expect(hosts('https://web.archive.org/web/2020/https:\\\\en.wikipedia.org/x')).toContain('en.wikipedia.org');
+    expect(hosts('https://a.example/?u=//user@EN.Wikipedia.org:443/x')).toContain('en.wikipedia.org');
+    expect(hosts('https://example.org/data/wikipedia.csv')).toEqual(['example.org']);
   });
 });
 

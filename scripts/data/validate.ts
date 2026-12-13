@@ -63,17 +63,25 @@ const BANNED_SOURCE_HOSTS = /(^|\.)(wikipedia\.(org|com)|wikidata\.org|wikimedia
 const BANNED_SOURCE_WORDS = /wikipedia|wikidata|wikimedia/i;
 
 /**
- * Host names of every URL embedded in a text (after "//"), as the WHATWG URL parser reads
- * them. The parser applies the same mapping a browser does, so no spelling trick that a
- * browser would resolve to a banned host can hide it.
+ * Host names of every URL embedded in a text, as the WHATWG URL parser reads them. A URL
+ * is looked for after every "//" and after every "http:" or "https:", because the parser
+ * also accepts "https:host", "https:/host" and "https:\\host". The parser applies the
+ * mapping a browser does to each host it finds.
  */
-function embeddedHosts(text: string): string[] {
-  const hosts: string[] = [];
-  for (let i = text.indexOf('//'); i !== -1; i = text.indexOf('//', i + 2)) {
-    const candidate = `https:${text.slice(i)}`;
-    if (URL.canParse(candidate)) hosts.push(new URL(candidate).hostname.replace(/\.$/, ''));
+export function embeddedHosts(text: string): string[] {
+  const starts = new Set<number>();
+  for (const m of text.matchAll(/https?:|\/\//gi)) starts.add(m.index);
+  const hosts = new Set<string>();
+  for (const i of starts) {
+    const rest = text.slice(i);
+    const candidate = /^https?:/i.test(rest) ? rest : `https:${rest}`;
+    try {
+      hosts.add(new URL(candidate).hostname.replace(/\.$/, ''));
+    } catch {
+      // Not a URL from here on.
+    }
   }
-  return hosts;
+  return [...hosts];
 }
 
 /** Values with no ± figure may show at most this many significant digits (I-028). */
@@ -234,8 +242,8 @@ export function validateDataset(dir: string): ValidationResult {
             /(wikipedia\.(org|com)|wikidata\.org|wikimedia\.org|\bw\.wiki)\.?(?![a-z0-9_-]|\.[a-z0-9])/i.test(
               r
                 .normalize('NFKC')
-                .replace(/[\t\n\r\u00AD\u200B-\u200D\u2060\uFEFF]/g, '')
-                .replace(/\u034F/g, '')
+                .replace(/[\t\n\r]/g, '')
+                .replace(/\p{Default_Ignorable_Code_Point}/gu, '')
                 .replace(/\\/g, '/')
                 .replace(/[\u3002\uFF0E\uFF61]/g, '.'),
             ) || embeddedHosts(r).some((h) => BANNED_SOURCE_HOSTS.test(h)),
