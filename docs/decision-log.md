@@ -330,8 +330,8 @@ Version 1.0 is built engine-first in small approved tasks. Every change passes a
 - **Two kinds of commits (D-180).** Human contributors still sign off with `git commit -s`. AI-written commits are identified by `Co-Authored-By`, and the owner's merge approval stands in place of a sign-off.
 - **New conflict C-6 (D-180 versus D-154).** D-154 lets internal-only changes merge after checks and AI review, without the owner. D-180 says AI-written commits merge only with the owner's approval. Almost all code is AI-written, so both cannot hold as written. Recorded as C-6 in `inferred-decisions.md` for the owner to resolve. **Resolved by D-182:** option (b).
 - **The phone is newer than D-123's reference phone (D-185).** D-123 sets 30 fps on mid-range phones from about 2021. The iPhone 14 Pro Max (2022) is a flagship model, faster than such phones, so reaching 30 fps on it does not show that a 2021 mid-range phone does. The phone target is only partly tested, as the Round 17 note warned. This is unresolved: the owner may accept it or name another device.
-- **Only Apple's browser engine is tested on a real phone (D-185, D-150).** Every browser on an iPhone uses Apple's WebKit engine. Android phones, their browsers and their graphics hardware are covered only by automated tests and emulation.
-- **The computer is a conservative desktop test (D-185).** The i5-6600K and GTX 1070 are 2015–2016 parts. If the 60 fps desktop target holds there, newer desktops with dedicated graphics should generally do at least as well; computers with integrated graphics are not covered.
+- **Only Apple's browser engine is tested on a real phone (D-185, D-150).** Browsers on iPhones use Apple's WebKit engine almost without exception; Apple has allowed other engines only in some regions, starting with the EU in 2024. Android browsers are covered only by automated tests and emulation, and Android graphics hardware is not tested on a real device: emulation runs on the computer's own graphics card.
+- **What the computer tests (D-185).** The i5-6600K (2015, 4 cores) is an older processor, but the GTX 1070 (2016) was an upper-tier graphics card, and many later entry-level cards are slower. An estimate, not a measurement: if the 60 fps desktop target holds on this computer, that shows it on mid-to-upper desktop graphics, not on low-end graphics cards or integrated graphics.
 - **Mirror ban needs a list (D-181).** The validator can only reject domains it names. Mirrors not on the list are caught only in review.
 
 ## Implications and scientific notes — Round 1
@@ -489,6 +489,7 @@ No contradictions remain after Round 17. These items are unresolved and will be 
 - [ ] Exact path stops and Version 1.0 side trips: an AI draft for owner approval (D-165), in progress
 - [x] Gap notes: 3–4 at key thresholds (D-166); the wording comes with the path draft
 - [x] Benchmark devices: Intel Core i5-6600K with a GeForce GTX 1070, and an iPhone 14 Pro Max (D-185)
+- [ ] Phone target (D-123): the iPhone 14 Pro Max is newer than a 2021 mid-range phone, so the 30 fps target is only partly tested; accept this, or name another device
 - [x] Repository visibility: public during development (D-178)
 - [x] Scale accuracy region: central circle at the focus depth (D-179)
 - [x] DCO sign-off: human contributors only (D-180)
