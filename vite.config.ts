@@ -4,17 +4,16 @@ import react from '@vitejs/plugin-react';
 
 /**
  * Content security policy (D-151). Added only to production builds, because the
- * development server injects inline scripts. Hosting headers in public/_headers
- * repeat it, adding the directives a meta tag cannot carry.
+ * development server injects inline scripts. public/_headers repeats it for the host,
+ * adding directives a meta tag cannot carry; a unit test keeps the two in step.
  */
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
   "script-src 'self'",
-  "style-src 'self' 'unsafe-inline'",
+  "style-src 'self'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
   "connect-src 'self'",
-  "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'none'",
@@ -35,10 +34,9 @@ function cspMeta(): Plugin {
 
 export default defineConfig({
   plugins: [react(), cspMeta()],
-  build: { sourcemap: true, target: 'es2022' },
+  build: { sourcemap: false, target: 'es2022' },
   test: {
     include: ['tests/unit/**/*.test.ts'],
-    passWithNoTests: true,
     environment: 'node',
   },
 });

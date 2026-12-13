@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// D-150: the full browser matrix runs in CI; locally Chromium is enough.
+// Chromium only for now. The full D-150 matrix (Chrome, Edge, Firefox, Safari, Samsung Internet)
+// is a follow-up task: WebGL in headless Firefox and WebKit on CI runners needs checking first.
 // PW_CHROMIUM_PATH lets a machine with a preinstalled browser point Playwright at it.
 const executablePath = process.env.PW_CHROMIUM_PATH || undefined;
 
