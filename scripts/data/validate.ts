@@ -178,9 +178,16 @@ export function validateDataset(dir: string): ValidationResult {
       const u = m.uncertainty;
       if (u.type === 'range') {
         check((u.min as number) <= m.value && m.value <= (u.max as number), `${where}: value lies outside its range`);
+        check((u.min as number) < (u.max as number), `${where}: a range needs min below max`);
       }
       if (m.variation) {
         check(m.variation.min <= m.value && m.value <= m.variation.max, `${where}: value lies outside its variation`);
+        for (const [label, bound] of [['min', m.variation.min], ['max', m.variation.max]] as const) {
+          const digits = significantDigits(bound);
+          if (digits > MAX_DIGITS_WITHOUT_UNCERTAINTY) {
+            warnings.push({ file, message: `${where}: variation ${label} ${bound} shows ${digits} significant digits; check D-066 (I-028)` });
+          }
+        }
       }
       if (u.type === 'not-quantified') warnings.push({ file, message: `${where}: uncertainty not yet quantified` });
 
@@ -189,14 +196,14 @@ export function validateDataset(dir: string): ValidationResult {
         const host = URL.canParse(m.source.url) ? new URL(m.source.url).hostname.replace(/\.$/, '') : '';
         check(!BANNED_SOURCE_HOSTS.test(host), `${where}: ${host} may not be cited as a source (D-063)`);
         // Also catch Wikipedia pages behind archives or redirects (web.archive.org/…/wikipedia.org/…).
+        // Decode percent-escapes byte by byte, several times, so double encoding and invalid
+        // UTF-8 cannot hide the name.
         let decoded = m.source.url;
-        try {
-          decoded = decodeURIComponent(m.source.url);
-        } catch {
-          // Keep the raw URL if it is not valid percent-encoding.
+        for (let pass = 0; pass < 4; pass += 1) {
+          decoded = decoded.replace(/%([0-9a-f]{2})/gi, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)));
         }
         check(
-          !/wikipedia\.|wikidata\.|wikimedia\.|\bw\.wiki\//i.test(decoded),
+          !/(wikipedia\.(org|com)|wikidata\.org|wikimedia\.org|\bw\.wiki)(?=[/:?#]|$)/i.test(decoded),
           `${where}: the source URL leads to Wikipedia or Wikidata, which may not be cited (D-063)`,
         );
       }
@@ -268,7 +275,7 @@ function uncertaintyStep(m: Measurement): number | null {
       : u.type === 'asymmetric'
         ? Math.min(u.plus ?? 0, u.minus ?? 0)
         : u.type === 'range'
-          ? ((u.max ?? 0) - (u.min ?? 0)) / 2
+          ? Number((((u.max ?? 0) - (u.min ?? 0)) / 2).toPrecision(12)) // 3.3 − 1.3 is 0.99999…
           : null;
   if (!amount || !(amount > 0)) return null;
   return Math.floor(Math.log10(amount));

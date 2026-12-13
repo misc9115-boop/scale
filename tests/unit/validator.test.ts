@@ -158,11 +158,21 @@ describe('dataset validator (D-072)', () => {
       { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https://en.wikipedia.org/wiki/Proton' },
       { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FProton' },
       { citation: 'x', tier: 1, url: 'https://www.wikipedia.com/wiki/Proton' },
+      { citation: 'x', tier: 1, url: 'https://www.google.com/url?q=https%3A%2F%2Fen.%2577ikipedia.org%2Fwiki%2FProton' },
+      { citation: 'x', tier: 1, url: 'https://web.archive.org/web/2020/https://en.%77ikipedia.org/wiki/Proton?x=%C3%28' },
     ]) {
       const o = object('a', 1);
       (o.size as { headline: Obj }).headline = measurement(1, { source });
       expect(errorsOf(o).join()).toMatch(/D-063/);
     }
+  });
+
+  it('does not mistake other URLs for Wikipedia', () => {
+    const o = object('a', 1);
+    (o.size as { headline: Obj }).headline = measurement(1, {
+      source: { citation: 'x', tier: 1, published: '2024', retrieved: '2026-12-13', url: 'https://example.org/data/wikipedia.csv' },
+    });
+    expect(errorsOf(o)).toEqual([]);
   });
 
   it('checks precision against a range and the digits of the uncertainty itself (D-066)', () => {
@@ -177,6 +187,13 @@ describe('dataset validator (D-072)', () => {
       uncertainty: { type: 'range', min: 1.23456789e-15, max: 2.1e-15 },
     });
     expect(errorsOf(b).join()).toMatch(/range min .* more digits/);
+    // A half-width of exactly a power of ten (3.3 − 1.3 = 0.99999… in floating point).
+    const c = object('c', 2.34);
+    (c.size as { headline: Obj }).headline = measurement(2.34, { uncertainty: { type: 'range', min: 1.3, max: 3.3 } });
+    expect(errorsOf(c).join()).toMatch(/more digits/);
+    const z = object('z', 1.5);
+    (z.size as { headline: Obj }).headline = measurement(1.5, { uncertainty: { type: 'range', min: 1.5, max: 1.5 } });
+    expect(errorsOf(z).join()).toMatch(/min below max/);
   });
 
   it('warns when a value without a ± figure shows more than 3 digits (I-028)', () => {
