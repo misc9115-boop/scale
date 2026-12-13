@@ -15,7 +15,7 @@ Until a document is written and approved, the decision log is the authority.
 | 8 | Data and URL Interfaces | Not yet written | — |
 | 9 | UI/UX Specification | Not yet written | — |
 | 10 | Accessibility Requirements | Not yet written | — |
-| 11 | Security Specification | Not yet written. The baseline (D-151) is in CI, `vite.config.ts` and `public/_headers`. | — |
+| 11 | Security Specification | Not yet written. The baseline (D-151) is in the CI workflow, `vite.config.ts` and `public/_headers` (added by PR #1). | — |
 | 12 | Content Management Plan | Not yet written | — |
 | 13 | QA and Test Plan | Not yet written | — |
 | 14 | Infrastructure and Deployment Plan | Not yet written | — |
