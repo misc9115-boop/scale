@@ -467,7 +467,7 @@ The Round 14 decisions are consistent with earlier rounds. One trade-off will su
 
 ## Implications and notes — Round 15–16
 
-The Round 15–16 decisions are consistent with the earlier rounds. Approving tasks up front (D-160) fits with merging internal changes automatically (D-154): the owner approves what will be done, then sees only the visible results.
+The Round 15–16 decisions are consistent with the earlier rounds. Approving tasks up front (D-160) fits with merging internal changes automatically (D-154; see C-6 in `inferred-decisions.md`): the owner approves what will be done, then sees only the visible results.
 
 - **The owner has many approvals to give (D-132, D-154, D-160).** Every task, visible change and object needs a decision. If this becomes a bottleneck, task approvals can still be batched per milestone.
 - **An AI review is not a human code review (D-152).** It lowers risk, but it shares blind spots with code written by AI. This goes in the risk register.
@@ -575,7 +575,7 @@ All fourteen items are in the open-questions list above. They are grouped by the
 | Financial | The $0 plan depends on free tiers whose limits can change; large assets press on hosting file-size limits. | Host-agnostic build (D-111); each cost approved item by item (D-141); launch budget decided at launch (D-142). |
 | Legal | Third-party licenses are mixed (AMNH restrictive terms, PDG editions before 2024 non-commercial, ESA mixed). | Openly licensed sources only (D-095). The build refuses to publish any asset without its license or credit (D-135). Third-party licenses are listed per item (D-146), and a complete license manifest is required for 1.0 (D-159). |
 | Legal | The name "Cosmic Scale" may conflict with existing marks; Kokoro's training-data terms are unverified. | Trademark search before launch (D-148); Kokoro re-check (open item). |
-| Operational | A single approver: many approvals, and the project depends on one person. | Small tasks; internal changes merge automatically; weekly summary (D-154, D-160). |
+| Operational | A single approver: many approvals, and the project depends on one person. | Small tasks; internal changes merge automatically (see C-6); weekly summary (D-154, D-160). |
 
 ### 4. Conflicting requirements
 
