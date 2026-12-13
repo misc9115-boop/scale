@@ -47,8 +47,9 @@ is listed under "Open points".
   inside a circle around the screen centre whose radius is ¼ of the screen's longer side.
   The focus plane is the plane through the focus that faces the camera.
 - **Outside the guarantee.**
-  - Toward the edges, perspective makes objects larger than true: about 3.5% at the
-    longer-edge midpoints, and about 4.5% in the corners.
+  - Toward the edges, perspective makes objects larger than true (by 1/cos θ − 1 at θ off
+    axis): about 3.5% at the longer-edge midpoints on every screen shape, and in the
+    corners about 4.5% on 16:9 screens, 5.5% on 4:3 and up to about 7% on square screens.
   - Objects nearer to or farther from the camera than the focus plane look larger or
     smaller with depth, as in any 3D view. An object 0.15 view widths up the tilted ground
     is about 3.6% smaller.
