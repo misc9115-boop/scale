@@ -62,6 +62,28 @@ const validateSchema = ajv.compile(schema);
 const BANNED_SOURCE_HOSTS = /(^|\.)(wikipedia\.(org|com)|wikidata\.org|wikimedia\.org|w\.wiki)$/i;
 const BANNED_SOURCE_WORDS = /wikipedia|wikidata|wikimedia/i;
 
+/**
+ * Host names of every URL embedded in a text, as the WHATWG URL parser reads them. A URL
+ * is looked for after every "//" and after every "http:" or "https:", because the parser
+ * also accepts "https:host", "https:/host" and "https:\\host". The parser applies the
+ * mapping a browser does to each host it finds.
+ */
+export function embeddedHosts(text: string): string[] {
+  const starts = new Set<number>();
+  for (const m of text.matchAll(/https?:|\/\//gi)) starts.add(m.index);
+  const hosts = new Set<string>();
+  for (const i of starts) {
+    const rest = text.slice(i);
+    const candidate = /^https?:/i.test(rest) ? rest : `https:${rest}`;
+    try {
+      hosts.add(new URL(candidate).hostname.replace(/\.$/, ''));
+    } catch {
+      // Not a URL from here on.
+    }
+  }
+  return [...hosts];
+}
+
 /** Values with no ± figure may show at most this many significant digits (I-028). */
 const MAX_DIGITS_WITHOUT_UNCERTAINTY = 3;
 
@@ -211,13 +233,20 @@ export function validateDataset(dir: string): ValidationResult {
         if (![...decoded].some((c) => c.charCodeAt(0) > 0xff)) {
           readings.push(new TextDecoder().decode(Uint8Array.from(decoded, (c) => c.charCodeAt(0))));
         }
-        // URL parsers read a backslash as a slash and ideographic or full-width full stops
-        // as dots, so treat them the same here. The name must end the host: it may not be
-        // followed by more host characters (wikipedia.organic.example is fine).
-        const leadsToWikipedia = readings.some((r) =>
-          /(wikipedia\.(org|com)|wikidata\.org|wikimedia\.org|\bw\.wiki)\.?(?![a-z0-9-]|\.[a-z0-9])/i.test(
-            r.replace(/\\/g, '/').replace(/[\u3002\uFF0E\uFF61]/g, '.'),
-          ),
+        // URL parsers read a backslash as a slash, ideographic and full-width full stops as
+        // dots, compatibility characters (ｗ, ⓦ) as their plain forms, and drop tabs, line
+        // breaks and invisible characters, so do the same here. The name must end the host:
+        // it may not be followed by more host characters (wikipedia.organic.example is fine).
+        const leadsToWikipedia = readings.some(
+          (r) =>
+            /(wikipedia\.(org|com)|wikidata\.org|wikimedia\.org|\bw\.wiki)\.?(?![a-z0-9_-]|\.[a-z0-9])/i.test(
+              r
+                .normalize('NFKC')
+                .replace(/[\t\n\r]/g, '')
+                .replace(/\p{Default_Ignorable_Code_Point}/gu, '')
+                .replace(/\\/g, '/')
+                .replace(/[\u3002\uFF0E\uFF61]/g, '.'),
+            ) || embeddedHosts(r).some((h) => BANNED_SOURCE_HOSTS.test(h)),
         );
         check(
           !leadsToWikipedia,
