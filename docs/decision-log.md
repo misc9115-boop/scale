@@ -323,7 +323,7 @@ Version 1.0 is built engine-first in small approved tasks. Every change passes a
 | D-184 | Benchmark computer (D-171, partial) | The owner's computer is an older PC. The owner does not know its exact parts; the graphics card is "like a 1070 or something like that" (presumably an NVIDIA GeForce GTX 1070, unconfirmed). The phone model has not been named. **Superseded by D-185.** |
 | D-185 | Benchmark devices (D-171) | Computer: Intel Core i5-6600K at 3.5 GHz with an NVIDIA GeForce GTX 1070. Phone: iPhone 14 Pro Max. These are the owner's own devices for the benchmarks of D-123 and D-124. This answers D-171 and resolves C-5. |
 | D-186 | Phone target coverage | The owner accepts that the iPhone 14 Pro Max (D-185) only partly tests the 30 fps target for mid-range phones from about 2021 (D-123). No other phone is added. |
-| D-187 | Benchmark timing | The owner postpones the benchmark tooling and benchmark runs to a later time of the owner's choosing. Under D-157 (and I-036), build step 3 still waits for step 2's benchmarks. |
+| D-187 | Benchmark timing | The owner postpones the benchmark tooling and benchmark runs to a later time of the owner's choosing. (Consequence, not part of the decision: D-157 puts the benchmarks in build step 2, so by D-157 and I-036, build step 3 waits for them unless the owner decides otherwise.) |
 
 ## Implications and notes — Conflict resolutions
 
