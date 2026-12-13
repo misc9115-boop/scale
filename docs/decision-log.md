@@ -6,7 +6,7 @@ Dec 13, 2026
 
 ## Status
 
-Round 1 (Product vision and core experience), Round 2 (Scientific scope), Round 3 (Core visualization), Round 4 (Object database), Round 5 (Scientific accuracy), Round 6 (Education), Round 7 (Exploration), Round 8–9 (Visual design and assets), Round 10 (Accounts and community), Round 11 (Architecture), Round 12 (Math and rendering), Round 13 (Content management), Round 14 (Financial and operational) and Round 15–16 (Testing, development and release) are complete. Rounds 8–9 and 15–16 were merged. The interview is finished. The owner approved the final review package (D-161). Round 17 settled the open questions (D-164 to D-174). The owner authorized development on 2026-12-13 (D-175 to D-177), and work is under way in misc9115-boop/scale.
+Round 1 (Product vision and core experience), Round 2 (Scientific scope), Round 3 (Core visualization), Round 4 (Object database), Round 5 (Scientific accuracy), Round 6 (Education), Round 7 (Exploration), Round 8–9 (Visual design and assets), Round 10 (Accounts and community), Round 11 (Architecture), Round 12 (Math and rendering), Round 13 (Content management), Round 14 (Financial and operational) and Round 15–16 (Testing, development and release) are complete. Rounds 8–9 and 15–16 were merged. The interview is finished. The owner approved the final review package (D-161). Round 17 settled the open questions (D-164 to D-174). The owner authorized development on 2026-12-13 (D-175 to D-177), and work is under way in misc9115-boop/scale. Conflicts C-1, C-3 and C-4 were resolved the same day (D-178 to D-180), and Wikipedia mirrors were banned (D-181).
 
 - Only decisions the project owner has explicitly approved are recorded as approved.
 - Undecided items stay listed as open. They are never filled in with defaults.
@@ -29,7 +29,7 @@ Cosmic Scale is a curiosity-led, cinematic but scientifically rigorous journey. 
 | D-009 | Guidance | Free exploration by default, with optional curated guided tours. |
 | D-010 | Devices | Desktop browsers and phones/tablets (touch) are both required. Classroom displays and VR/AR are not in scope. |
 | D-011 | Availability | Private for now, at zero cost. Intended to be hosted publicly later. |
-| D-012 | Licensing intent | Fully open source (code and scientific dataset), released under open licenses at public launch. Developed privately until then. |
+| D-012 | Licensing intent | Fully open source (code and scientific dataset), released under open licenses at public launch. Developed privately until then. **Amended by D-178:** development stays public. |
 | D-013 | Differentiators | Every value sourced with its uncertainty and ranges; layered explanations; expansion beyond size; a rich, continuous 3D experience; objects shown in context, not floating on blank backgrounds. |
 | D-014 | Journey structure | Starts at a human. One main outward path and user-selectable inward paths (refined by D-019), with side trips to nearby or related objects at each scale and a return to the path. |
 | D-015 | Comparisons | A separate comparison mode for side-by-side views. The main world stays contextual. |
@@ -108,7 +108,7 @@ Science is checked by AI research, automated checks and the owner's approval, wi
 | ID | Topic | Decision |
 | --- | --- | --- |
 | D-062 | Interview process | Rounds 8 and 9 (visual design; images and models) are merged, as are Rounds 15 and 16 (testing; development and release). Rounds run with fewer questions. |
-| D-063 | Acceptable sources | Tier 1: standards bodies, official agency data and peer-reviewed papers. Tier 2: authoritative reviews, textbooks and university resources, with justification. Wikipedia and Wikidata are used only to find primary sources, never cited. |
+| D-063 | Acceptable sources | Tier 1: standards bodies, official agency data and peer-reviewed papers. Tier 2: authoritative reviews, textbooks and university resources, with justification. Wikipedia and Wikidata are used only to find primary sources, never cited. **Extended by D-181** to Wikipedia mirror and chapter sites. |
 | D-064 | Headline rule | Standards-body value if one exists (CODATA, IAU, PDG), then the most recent authoritative review or consensus, then the most recent major measurement. The reason is written down. |
 | D-065 | Typical values | Representative types use a published typical value or the centre of a published range, always shown with the range. A documented reference specimen is used where one exists. |
 | D-066 | Precision | Never more digits than the uncertainty supports. Rounded at beginner level; full precision with uncertainty at advanced level and in sources. |
@@ -192,7 +192,7 @@ Cosmic Scale is a fully static TypeScript web app built on three.js (WebGL 2), R
 | D-109 | Graphics API | WebGL 2 now; move to WebGPU when three.js marks its WebGPU renderer stable. |
 | D-110 | Interface framework | TypeScript with React and react-three-fiber. Animation state is kept outside React for performance. |
 | D-111 | Launch hosting | The build works on any static host; the launch host is chosen in Round 14. |
-| D-112 | Repository | GitHub: private during development, public at launch. Created only after development is authorized. |
+| D-112 | Repository | GitHub: private during development, public at launch. Created only after development is authorized. **Amended by D-178:** the repository is public during development. |
 | D-113 | Data storage | One human-readable file per object, validated against a schema on every change. The build generates the app's data and the downloadable dataset (Frictionless Data Package v2). Git provides the change history. |
 | D-114 | Large files | Imagery, terrain, star data, audio and music are stored outside git; a manifest with license records stays in the repository. |
 | D-115 | Offline | Installable on phones; works offline for the app, data, captions and narration; imagery cached as viewed. |
@@ -208,7 +208,7 @@ The 62-orders-of-magnitude zoom uses nested scale frames with camera-relative re
 | D-118 | Coordinates | Nested scale frames: each object is positioned relative to its parent as a local value plus a power of ten (after Fu & Hanson 2007 and OpenSpace 2017). Rendering is camera-relative. |
 | D-119 | Depth | Reversed-Z depth where the device supports it; logarithmic depth otherwise. |
 | D-120 | Levels drawn | The current scale level plus its nearest neighbours (about 2–4 levels). |
-| D-121 | Scale accuracy | Each object's on-screen size matches its headline value within 1%, checked by automated tests at many zoom levels. |
+| D-121 | Scale accuracy | Each object's on-screen size matches its headline value within 1%, checked by automated tests at many zoom levels. **Reworded by D-179:** the 1% applies at the focus depth inside the central circle. |
 | D-122 | Cosmological model | Planck 2018 ΛCDM parameters (e.g. H0 = 67.4 ± 0.5 km/s/Mpc), named in the app. The Hubble-tension (other methods give \~73) is explained at advanced level. |
 | D-123 | Performance | Any device with WebGL 2 is supported. Targets: 60 frames per second on desktop, 30+ on mid-range phones from about 2021, with automatic quality reduction. |
 | D-124 | Star and galaxy point budgets | Set per quality tier from benchmarks on real devices. |
@@ -248,7 +248,7 @@ Development costs $0, with every cost approved item by item. The site launches o
 | D-144 | Monetization | None in Version 1.0; optional donations may be considered later if costs appear. No ads. |
 | D-145 | Code license | MIT. |
 | D-146 | Dataset license | CC BY 4.0. Third-party items keep their own licenses, listed per item. |
-| D-147 | Contribution terms | Contributions are accepted under the project's licenses, with a Developer Certificate of Origin sign-off. No contributor agreement. |
+| D-147 | Contribution terms | Contributions are accepted under the project's licenses, with a Developer Certificate of Origin sign-off. No contributor agreement. **Amended by D-180:** the sign-off applies to human contributors. |
 | D-148 | Name | "Cosmic Scale" stays the working name; a name and trademark search happens before public launch. |
 
 ## Approved decisions — Round 15–16
@@ -306,9 +306,25 @@ Version 1.0 is built engine-first in small approved tasks. Every change passes a
 
 | ID | Topic | Decision |
 | --- | --- | --- |
-| D-175 | Development authorized | The owner explicitly authorized development on 2026-12-13, in the existing GitHub repository misc9115-boop/scale. That repository is **public**, which conflicts with D-012 and D-112 (private development). The owner chose this repository; the conflict is flagged for the owner to resolve. |
+| D-175 | Development authorized | The owner explicitly authorized development on 2026-12-13, in the existing GitHub repository misc9115-boop/scale. That repository is **public**, which conflicts with D-012 and D-112 (private development). The owner chose this repository; the conflict is flagged for the owner to resolve. **Resolved by D-178.** |
 | D-176 | Overnight delegation | The owner approved the path-stop draft in advance (D-165). Overnight, the AI may make undecided choices itself, recording each one as "Inferred, pending owner review" for a morning report. |
 | D-177 | Budget | Absolutely $0 is spent on the project for now. No paid services, accounts, purchases or trials. This tightens D-141. |
+
+## Approved decisions — Conflict resolutions (2026-12-13)
+
+| ID | Topic | Decision |
+| --- | --- | --- |
+| D-178 | Repository visibility | The repository misc9115-boop/scale stays **public** during development. This amends D-012 and D-112 and resolves conflict C-1. |
+| D-179 | Scale accuracy region | D-121 is reworded: each object's on-screen size matches its headline value within 1% **at the focus depth, inside the central circle** (the region defined in I-010). Toward the screen edges, and off the focus plane, sizes differ by perspective as measured in C-3. Tests measure those differences too. The 3D perspective view (D-033) is kept. This resolves conflict C-3. |
+| D-180 | DCO sign-off | D-147 is amended: the Developer Certificate of Origin sign-off applies to **human contributors**. Commits written by an AI agent carry a `Co-Authored-By` line instead and merge only with the owner's approval. This resolves conflict C-4. |
+| D-181 | Wikipedia mirrors | D-063 is extended: sites that mirror Wikipedia or Wikidata content, and Wikipedia chapter sites (for example wikiwand.com and wikipedia.de), are never cited either. The data validator rejects a named list of these domains. The exact list is still to be approved by the owner. |
+
+## Implications and notes — Conflict resolutions
+
+- **Everything pushed is public (D-178).** The decision log, documents, data and history can be read by anyone. Personal details stay out of the repository. GitHub Actions minutes stay free and unlimited for a public repository, which fits D-177.
+- **The 1% promise is narrower (D-179).** The guarantee covers the central circle at the focus depth. Elsewhere, objects can be up to about 7% larger in the corners of square screens. Any public wording about accuracy must describe the guarantee this way (D-066).
+- **Two kinds of commits (D-180).** Human contributors still sign off with `git commit -s`. AI-written commits are identified by `Co-Authored-By`, and the owner's merge approval stands in place of a sign-off.
+- **Mirror ban needs a list (D-181).** The validator can only reject domains it names. Mirrors not on the list are caught only in review.
 
 ## Implications and scientific notes — Round 1
 
@@ -465,6 +481,11 @@ No contradictions remain after Round 17. These items are unresolved and will be 
 - [ ] Exact path stops and Version 1.0 side trips: an AI draft for owner approval (D-165), in progress
 - [x] Gap notes: 3–4 at key thresholds (D-166); the wording comes with the path draft
 - [ ] Benchmark devices: the owner's own (D-171); the exact models are still to be named
+- [x] Repository visibility: public during development (D-178)
+- [x] Scale accuracy region: central circle at the focus depth (D-179)
+- [x] DCO sign-off: human contributors only (D-180)
+- [ ] Wikipedia mirrors banned (D-181); the exact list of domains is still to be approved
+- [ ] Build order: whether the documents (D-162) come before build step 3 (conflict C-2)
 - [x] Browsing: ticks on the journey tape (D-168)
 - [x] Label layout: beside objects with leader lines (D-169)
 - [x] Font: Inter (D-170)
@@ -824,6 +845,7 @@ three.js on WebGL 2 is the most mature, widely supported basis, and the 62-order
 
 | Date | Change |
 | --- | --- |
+| 2026-12-13 | Conflict resolutions recorded: D-178 to D-181. C-1, C-3 and C-4 resolved; D-012, D-112, D-121 and D-147 amended; D-063 extended. |
 | 2026-12-13 | Round 13 recorded: D-130 to D-140; Round 14: D-141 to D-148; Round 15–16: D-149 to D-160. Interview complete. Final review package added and approved: D-161 to D-163. Round 17 recorded: D-164 to D-174. Resolved the deferred private-preview question (D-138). |
 | 2026-12-13 | Round 12 recorded: D-118 to D-129. Resolved the pacing-versus-duration mismatch (D-129). |
 | 2026-12-13 | Round 11 recorded: D-107 to D-117. Research added on web stack, hosting, data and 3D rendering. |

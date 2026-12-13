@@ -58,7 +58,8 @@ is listed under "Open points".
   - Objects nearer to or farther from the camera than the focus plane look larger or
     smaller with depth, as in any 3D view. On a landscape screen, an object 0.15 view
     widths up the tilted ground is about 3.6% smaller (the test uses 1920×1080).
-  - This is conflict **C-3**, for the owner to resolve.
+  - This was conflict **C-3**. The owner accepted 1% at the focus depth in the central
+    circle (D-179).
 - **Tests.** Expected pixel sizes are written out by hand. Measured sizes come from
   projecting sampled points on a sphere's surface through the real camera, after the
   float32 conversion. The tests cover:
@@ -146,9 +147,8 @@ is listed under "Open points".
 
 ## Open points for the owner
 
-1. **C-3: 1% everywhere versus 3D perspective.** Choose: (a) 1% at the focus depth in the
-   central circle only, (b) a narrower field of view and less tilt, or (c) a flat
-   orthographic projection.
+1. **C-3: resolved (D-179).** The owner chose option (a): 1% at the focus depth in the
+   central circle. The perspective view is kept.
 2. **D-120: levels drawn.** The prototype draws every object whose opacity is above zero.
    It has not been limited to the current scale level and its neighbours. Benchmarks on
    the owner's own devices (D-171) will show whether the limit is needed.
