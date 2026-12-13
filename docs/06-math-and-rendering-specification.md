@@ -1,8 +1,9 @@
 # 6. Math and Rendering Specification
 
 **Status: draft for owner approval (D-128).** This document describes what the prototype
-engine does (PRs #2 and #3). Every number that the decision log does not fix comes from an
-inferred decision (I-xxx in `inferred-decisions.md`). Each one is marked where it is used.
+engine does (PRs #2 and #3). Numbers that the decision log does not fix are inferred
+decisions (I-xxx in `inferred-decisions.md`), marked where they are used. I-033 to I-035
+were added with this document to cover numbers that had no entry before.
 The owner approves the technical details as a whole (D-128). Anything a user would notice
 is listed under "Open points".
 
@@ -17,8 +18,9 @@ is listed under "Open points".
   "local value plus a power of ten" is read here.
 - **Vectors between objects** are summed only below their lowest common ancestor. The large
   offsets above it never enter the sum, so the result keeps the precision of the small
-  offsets. Tests place a Planck-length offset inside a tree with 10²⁴ m offsets and get it
-  back to about 5 × 10⁻³¹ m.
+  offsets. Tests recover a 2 × 10⁻¹⁵ m offset exactly in a tree with 3 × 10²⁴ m offsets,
+  and keep a 2 × 10⁻¹⁶ m offset correct to within 5 × 10⁻³¹ m while the view is framed at
+  the Planck length.
 
 ## 2. View units and the camera (D-033, D-118, D-121)
 
@@ -32,7 +34,8 @@ is listed under "Open points".
 - **Tilt (I-009).** The camera looks down at the focus at a fixed 28° from the
   perpendicular, which gives depth and parallax (D-033). Users cannot rotate it.
 - **Clipping.** The near plane is at 10⁻⁴ and the far plane at 10⁴ times the focus
-  distance. Objects more than 10⁴ view widths from the focus are not drawn (I-014).
+  distance. Objects more than 10⁴ view widths from the focus along any axis are not drawn
+  (I-014).
 - **Depth (D-119).** Reversed-Z is used where the device has `EXT_clip_control`; otherwise
   a logarithmic depth buffer.
 
@@ -51,8 +54,8 @@ is listed under "Open points".
     axis): about 3.5% at the longer-edge midpoints on every screen shape, and in the
     corners about 4.5% on 16:9 screens, 5.5% on 4:3 and up to about 7% on square screens.
   - Objects nearer to or farther from the camera than the focus plane look larger or
-    smaller with depth, as in any 3D view. An object 0.15 view widths up the tilted ground
-    is about 3.6% smaller.
+    smaller with depth, as in any 3D view. On a landscape screen, an object 0.15 view
+    widths up the tilted ground is about 3.6% smaller (the test uses 1920×1080).
   - This is conflict **C-3**, for the owner to resolve.
 - **Tests.** Expected pixel sizes are written out by hand. Measured sizes come from
   projecting sampled points on a sphere's surface through the real camera, after the
@@ -71,30 +74,41 @@ is listed under "Open points".
 ## 4. Focus along a path (D-014, D-125)
 
 - A path is a list of stops from smallest to largest. Their sizes must be positive,
-  finite and ascending.
+  finite and never decreasing (two stops may have the same size).
 - **Gliding.** As the view widens from one stop's framing to the next, the focus glides
   from the smaller stop's centre to the larger one's. It holds still for the first and
-  last 30% of each interval, and glides with a smoothstep curve in between (I-012). The
+  last 30% of each interval, and glides with a smoothstep curve in between (I-033). The
   smaller stop therefore stays centred while it is being looked at.
-- **Side trips (D-034, D-127).** The focus blends from the path towards the side-trip
-  object with weight b. Each part is measured from a nearby object, never as a difference
-  of two huge vectors, so a side trip in another galaxy stays exact.
+- **Side trips (D-034, D-127, I-032).** The camera's focus is a weighted mix of anchors:
+  the moving path focus and fixed objects. A flight blends from the mix on screen to the
+  target's mix. Each part is measured from a nearby object, never as a difference of two
+  huge vectors, so a side trip in another galaxy stays exact. Once a flight lands, the
+  target object sits exactly at the origin.
 
 ## 5. Motion (D-031, D-032, D-125, D-127, D-129)
 
 - **Free zoom.** The wheel, a pinch, the keys or the + and − buttons move L directly. Any
-  of these cancels a flight.
+  of these ends a flight. During a flight to or between side trips, the camera stops where
+  it is and "Back to path" stays on offer (I-032).
 - **Autoplay.**
   - **Pace.** The tour moves at a constant 0.15 decades per second, times the speed
     setting (0.25× to 4×).
   - **Easing (I-012).** Within about ±0.35 decades of a key object the tour slows,
     reaching half speed at the key size. The easing factor is 1 − 0.5·exp(−(d/0.35)²).
-    No easing applies far from key objects, so the unknown gap is never sped up or
-    slowed.
-  - **Tour lengths (D-129),** measured by driving the controller: outward from the person,
-    about 178 s; inward, about 233 s, including about 110 s in the unknown gap.
-- **Fly-to (I-012).** The flight lasts between 1.2 s and 6 s (the distance divided by 4
-  decades per second), with smoothstep easing.
+    The tour is never sped up anywhere, which is what D-125 requires of the unknown gap.
+    Inside the gap there are no key objects, so the tour runs at full pace, except within
+    about 0.35 decades of its two ends (the quark limit and the Planck length), where it
+    eases as at any key object (to 0.54 of full pace 0.1 decades inside).
+  - **Tour lengths (D-129),** measured by driving the controller before easing, as D-129
+    specifies: outward from the person, about 178 s; inward, about 233 s, including about
+    110 s in the unknown gap. Easing adds time near each key object.
+- **Fly-to (I-012).** Between path stops, the flight is a plain zoom lasting between 1.2 s
+  and 6 s (the distance divided by 4 decades per second), with smoothstep easing.
+- **Flights to and between side trips, and back to the path (I-032).** The camera zooms
+  and pans together along the path of van Wijk and Nuij (IEEE InfoVis 2003), with ρ = √2.
+  It zooms out far enough to see both ends, moves across, and zooms in. Its duration uses
+  the same rule, counting the path's length in equivalent decades. The hyperbolic terms are
+  evaluated in log form, so a flight across 62 decades neither overflows nor cancels.
 - **Reduced motion (D-091, D-127, I-013).** There is no flight. The view changes at once
   behind a 300 ms fade, and the journey-tape marker glides for 600 ms. The autoplay tour
   still zooms continuously.
@@ -106,19 +120,24 @@ is listed under "Open points".
 - **Opacity** depends only on the object's diameter on screen. An object fades in between
   2 and 6 px, and fades out between 40× and 200× the screen width.
 - **Size** is never altered to make something visible.
-- **Labels** go on path objects between 10 px and 1.6 screen widths across, and on
-  side-trip hotspots from 1 px.
+- **Labels (I-034)** go on path objects between 10 px and 1.6 screen widths across, and on
+  every visible side-trip hotspot up to 1.6 screen widths across (in practice from about
+  2 px, where the object starts to fade in).
 
 ## 7. Display of numbers (D-035, D-036, D-066)
 
-- **Scientific readout.** Three significant figures and a superscript exponent, for
+- **Scientific readout (I-035).** Two significant figures and a superscript exponent, for
   example 4.2 × 10⁷ m.
-- **Human readout.**
+- **Human readout (I-035).** Three significant figures.
+  - Below 10⁻³⁰ m, scientific notation (smaller than the smallest SI prefix).
   - SI prefixes from quecto to kilo, then kilometres up to 10⁷ km.
   - Then astronomical units up to 0.1 light-year, then light-years, million ly and
     billion ly.
   - Parsecs (pc, kpc, Mpc) are shown alongside at astronomical scales.
-  - A rounded value never reads "1,000" of a unit: it moves up to the next prefix or band.
+  - Below a kilometre, a value that rounds to 1,000 moves up to the next prefix
+    (999.9 m reads "1 km"), and the light-year bands work the same way (999,999.9 ly reads
+    "1 million ly"). Kilometres and astronomical units can read 1,000 or more, for example
+    "1,000 km" or "1,000 au".
 - **Invalid lengths** show a dash, never zero.
 
 ## Open points for the owner
